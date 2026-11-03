@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Trắc Nghiệm Lịch Sử 6 - THCS Hoàng Quế</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .highlight-yellow {
+            background-color: #fef08a !important; /* yellow-200 */
+            border-color: #eab308 !important;     /* yellow-500 */
+            color: #854d0e !important;            /* yellow-800 */
+            font-weight: 600;
+        }
+        .correct-selected {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #15803d;
+        }
+        .wrong-selected {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-white text-xl font-bold shadow-md">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-slate-800 leading-tight">ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ 6</h1>
+                    <p class="text-xs text-slate-500">Trường THCS Hoàng Quế • Giữa Học Kỳ I</p>
+                </div>
+            </div>
+
+            <!-- Global Action Controls -->
+            <div class="flex items-center flex-wrap gap-2 w-full md:w-auto justify-end">
+                <button id="btn-toggle-answer" onclick="toggleAnswers()" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="btn-toggle-text">Hiện đáp án (Màu vàng)</span>
+                </button>
+                <button onclick="shuffleCurrentTab()" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span>Đảo đáp án</span>
+                </button>
+                <button onclick="resetAnswers()" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Làm lại</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-5xl mx-auto px-4 mt-1 flex border-b border-slate-200">
+            <button id="tab-btn-1" onclick="switchTab(1)" class="py-2.5 px-5 text-sm font-semibold border-b-2 border-amber-500 text-amber-600 flex items-center gap-2 transition">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Trang 1: Trắc nghiệm (4 Lựa chọn)</span>
+                <span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full">11 câu</span>
+            </button>
+            <button id="tab-btn-2" onclick="switchTab(2)" class="py-2.5 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition">
+                <i class="fa-solid fa-square-check"></i>
+                <span>Trang 2: Trắc nghiệm Đúng / Sai</span>
+                <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full">3 câu (12 ý)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6">
+
+        <!-- Announcement / Score bar -->
+        <div class="mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-600 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-amber-500 text-base"></i>
+                <span>Ghi chú: Khi bấm <b>"Hiện đáp án"</b>, đáp án đúng sẽ được <b>tô màu vàng</b> nổi bật.</span>
+            </div>
+            <div id="score-display" class="hidden text-sm font-bold px-4 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Đã trả lời: <span id="answered-count">0</span>/<span id="total-count">0</span>
+            </div>
+        </div>
+
+        <!-- TAB 1: TRẮC NGHIỆM 4 LỰA CHỌN -->
+        <section id="tab-content-1" class="space-y-6">
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                <h2 class="font-bold text-amber-900 text-base">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN</h2>
+                <p class="text-xs text-amber-700 mt-0.5">Chọn một phương án trả lời đúng nhất cho mỗi câu hỏi dưới đây.</p>
+            </div>
+
+            <!-- List of Multiple Choice Questions -->
+            <div id="mcq-container" class="space-y-6">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: TRẮC NGHIỆM ĐÚNG / SAI -->
+        <section id="tab-content-2" class="hidden space-y-6">
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-xl">
+                <h2 class="font-bold text-indigo-900 text-base">PHẦN II. TRẮC NGHIỆM ĐÚNG SAI</h2>
+                <p class="text-xs text-indigo-700 mt-0.5">Trong mỗi ý a, b, c, d ở mỗi câu, chọn Đúng hoặc Sai.</p>
+            </div>
+
+            <!-- List of True/False Questions -->
+            <div id="tf-container" class="space-y-6">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8 text-center text-xs text-slate-500">
+        <p>© 2026 THCS Hoàng Quế - Ứng dụng Ôn tập Lịch sử 6 Giữa Học Kỳ I</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // DATA DEFINITIONS FROM SPECIFICATION
+        const originalMCQData = [
+            {
+                id: 1,
+                question: "Trong nhà trường phổ thông, Lịch sử là môn học",
+                options: [
+                    "Ghi lại các sự kiện đã diễn ra theo trình tự thời gian.",
+                    "Tìm hiểu những tấm gương anh hùng trong quá khứ.",
+                    "Tìm hiểu quá trình hình thành và phát triển của xã hội loài người.",
+                    "Tìm hiểu các cuộc chiến tranh của nhân loại."
+                ],
+                correctIndex: 2 // C
+            },
+            {
+                id: 2,
+                question: "Nội dung nào dưới đây đúng về ưu điểm nổi bật của tư liệu hiện vật?",
+                options: [
+                    "Phản ánh khá cụ thể và trung thực về đời sống của người xưa;",
+                    "Cho biết toàn cảnh các sự kiện đã xảy ra;",
+                    "Không cho biết thời gian xảy ra sự kiện;",
+                    "Mang ý thức chủ quan của tác giả tư liệu."
+                ],
+                correctIndex: 0 // A
+            },
+            {
+                id: 3,
+                question: "Khoảng 3500 năm TCN, người nguyên thủy đã phát hiện ra:",
+                options: [
+                    "Đồng đỏ.",
+                    "Đồng thau.",
+                    "Sắt.",
+                    "Nhựa."
+                ],
+                correctIndex: 0 // A
+            },
+            {
+                id: 4,
+                question: "Khoảng 2000 năm TCN, người nguyên thủy đã biết dùng nguyên liệu nào dưới đây để chế tạo công cụ lao động?",
+                options: [
+                    "Thép.",
+                    "Đồng thau.",
+                    "Sắt.",
+                    "Nhựa."
+                ],
+                correctIndex: 1 // B
+            },
+            {
+                id: 5,
+                question: "Nền văn hóa Gò Mun, Đồng Nai ở Việt Nam có niên đại cách ngày nay khoảng:",
+                options: [
+                    "2000 TCN.",
+                    "1500 TCN.",
+                    "1000 TCN.",
+                    "500 TCN."
+                ],
+                correctIndex: 2 // C
+            },
+            {
+                id: 6,
+                question: "Nội dung nào dưới đây KHÔNG ĐÚNG khi mô tả những chuyển biến trong đời sống kinh tế của con người ở cuối thời nguyên thủy?",
+                options: [
+                    "Nghề luyện kim, dệt vải, làm gốm… trở thành ngành sản xuất riêng.",
+                    "Năng suất lao động tăng cao, tạo ra một lượng của cải dư thừa thường xuyên.",
+                    "Diện tích trồng trọt được mở rộng do con người khai hoang nhiều vùng đất mới.",
+                    "Địa bàn cư trú của con người chuyển từ vùng đồng bằng lên vùng núi cao."
+                ],
+                correctIndex: 3 // D
+            },
+            {
+                id: 7,
+                question: "Việc học lịch sử giúp chúng ta điều gì sau đây?",
+                options: [
+                    "Biết được cội nguồn của bản thân, gia đình, dòng họ, dân tộc và nhân loại",
+                    "Chỉ để vượt qua các kỳ thi trên lớp",
+                    "Dự đoán chính xác 100% các sự kiện ngày mai",
+                    "Quay ngược thời gian trở về quá khứ"
+                ],
+                correctIndex: 0 // A
+            },
+            {
+                id: 8,
+                question: "Đâu là thông tin KHÔNG ĐÚNG về tư liệu gốc?",
+                options: [
+                    "Cung cấp những thông tin đầu tiên về sự kiện hoặc thời kì lịch sử nào đó.",
+                    "Cung cấp những thông tin trực tiếp về sự kiện hoặc thời kì lịch sử nào đó.",
+                    "Là nguồn tư liệu đáng tin cậy nhất khi tìm hiểu lịch sử.",
+                    "Là những câu chuyện do người xưa tưởng tượng ra."
+                ],
+                correctIndex: 3 // D
+            },
+            {
+                id: 9,
+                question: "Nền văn hóa khảo cổ nào ở Việt Nam mở đầu cho thời đại kim loại (thời đại đồ đồng)?",
+                options: [
+                    "Văn hóa Sơn Vi;",
+                    "Văn hóa Hòa Bình;",
+                    "Văn hóa Phùng Nguyên;",
+                    "Văn hóa Đông Sơn."
+                ],
+                correctIndex: 2 // C
+            },
+            {
+                id: 10,
+                question: "Nguyên nhân sâu xa dẫn đến sự tan rã của xã hội nguyên thuỷ là gì?",
+                options: [
+                    "Do các cuộc chiến tranh giành giật thức ăn giữa các bầy người;",
+                    "Do thiên tai, dịch bệnh xảy ra liên tiếp làm số dân suy giảm;",
+                    "Do công cụ kim loại xuất hiện làm tăng năng suất, tạo của cải dư thừa, dẫn đến tư hữu và phân hóa giàu - nghèo;",
+                    "Do sự sụp đổ của quan hệ thị tộc mẫu hệ."
+                ],
+                correctIndex: 2 // C
+            },
+            {
+                id: 11,
+                question: "Những tấm bia ghi tên người đỗ Tiến sĩ thời xưa ở Văn Miếu (Hà Nội) thuộc loại tư liệu lịch sử nào?",
+                options: [
+                    "Tư liệu chữ viết;",
+                    "Tư liệu truyền miệng;",
+                    "Tư liệu hiện vật;",
+                    "Cả tư liệu hiện vật và chữ viết."
+                ],
+                correctIndex: 3 // D
+            }
+        ];
+
+        const originalTFData = [
+            {
+                id: 12,
+                title: "Câu 12. Quan sát hình ảnh tiến hóa loài người:",
+                hasImage: true,
+                items: [
+                    {
+                        key: "a",
+                        text: "Ở Việt Nam không phát hiện ra các dấu tích của người tối cổ.",
+                        isTrue: false
+                    },
+                    {
+                        key: "b",
+                        text: "Cơ thể Người tối cổ còn mang nhiều đặc điểm của loài vượn, cơ thể còn mang lớp lông dày.",
+                        isTrue: true
+                    },
+                    {
+                        key: "c",
+                        text: "Con người trải qua ba giai đoạn trong quá trình tiến hóa: Vượn người, Người tối cổ; Người tinh khôn.",
+                        isTrue: true
+                    },
+                    {
+                        key: "d",
+                        text: "Người tinh khôn có vẻ ngoài giống với con người hiện nay, cơ thể linh hoạt, tư thế thích hợp với các động tác phức tạp.",
+                        isTrue: true
+                    }
+                ]
+            },
+            {
+                id: 13,
+                title: "Câu 13. Đời sống và công cụ lao động của Người tối cổ:",
+                hasImage: false,
+                items: [
+                    {
+                        key: "a",
+                        text: "Công cụ lao động đầu tiên của Người tối cổ là những chiếc rìu sắt và cuốc sắt sắc bén.",
+                        isTrue: false
+                    },
+                    {
+                        key: "b",
+                        text: "Người tối cổ đã biết chế tạo và sử dụng lửa vào mục đích sưởi ấm, nấu chín thức ăn và xua đuổi thú dữ.",
+                        isTrue: true
+                    },
+                    {
+                        key: "c",
+                        text: "Người tối cổ kiếm sống chủ yếu bằng hình thức hái lượm và săn bắt.",
+                        isTrue: true
+                    },
+                    {
+                        key: "d",
+                        text: "Người tối cổ đã biết làm đồ gốm và dệt vải.",
+                        isTrue: false
+                    }
+                ]
+            },
+            {
+                id: 14,
+                title: "Câu 14. Cho các nhận định sau về đời sống và tổ chức xã hội nguyên thủy:",
+                hasImage: false,
+                items: [
+                    {
+                        key: "a",
+                        text: "Lao động chính là yếu tố quyết định giúp biến vượn người thành người và thúc đẩy sự phát triển của xã hội nguyên thủy.",
+                        isTrue: true
+                    },
+                    {
+                        key: "b",
+                        text: "Thị tộc là tổ chức xã hội gồm nhiều bộ lạc tập hợp lại dưới sự lãnh đạo của tộc trưởng.",
+                        isTrue: false
+                    },
+                    {
+                        key: "c",
+                        text: "Nguyên tắc vàng trong xã hội nguyên thuỷ là bình đẳng, hưởng chung, làm chung mọi của cải.",
+                        isTrue: true
+                    },
+                    {
+                        key: "d",
+                        text: "Người nguyên thuỷ trên đất nước Việt Nam đã biết mài đá tinh xảo, làm đồ gốm, cư trú lâu dài trong các hang động và biết làm đẹp bằng vỏ ốc.",
+                        isTrue: true
+                    }
+                ]
+            }
+        ];
+
+        // State variables
+        let mcqQuestions = JSON.parse(JSON.stringify(originalMCQData));
+        let tfQuestions = JSON.parse(JSON.stringify(originalTFData));
+        
+        let showAnswers = false;
+        let currentTab = 1;
+
+        // User answers stored here: { questionId: selectedOptionIndex }
+        let userMCQAnswers = {};
+        // User TF answers stored here: { `${questionId}_${itemKey}`: true/false }
+        let userTFAnswers = {};
+
+        // DOM Elements
+        const mcqContainer = document.getElementById('mcq-container');
+        const tfContainer = document.getElementById('tf-container');
+        const btnToggleText = document.getElementById('btn-toggle-text');
+
+        // Initialize App
+        window.onload = function() {
+            renderMCQ();
+            renderTF();
+        };
+
+        // Tab Switching Logic
+        function switchTab(tabNum) {
+            currentTab = tabNum;
+            const tabBtn1 = document.getElementById('tab-btn-1');
+            const tabBtn2 = document.getElementById('tab-btn-2');
+            const tabContent1 = document.getElementById('tab-content-1');
+            const tabContent2 = document.getElementById('tab-content-2');
+
+            if (tabNum === 1) {
+                tabContent1.classList.remove('hidden');
+                tabContent2.classList.add('hidden');
+                tabBtn1.className = "py-2.5 px-5 text-sm font-semibold border-b-2 border-amber-500 text-amber-600 flex items-center gap-2 transition";
+                tabBtn2.className = "py-2.5 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition";
+            } else {
+                tabContent1.classList.add('hidden');
+                tabContent2.classList.remove('hidden');
+                tabBtn2.className = "py-2.5 px-5 text-sm font-semibold border-b-2 border-amber-500 text-amber-600 flex items-center gap-2 transition";
+                tabBtn1.className = "py-2.5 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition";
+            }
+        }
+
+        // Toggle Answers Mode (Highlighting correct ones yellow)
+        function toggleAnswers() {
+            showAnswers = !showAnswers;
+            if (showAnswers) {
+                btnToggleText.innerText = "Giấu đáp án";
+            } else {
+                btnToggleText.innerText = "Hiện đáp án (Màu vàng)";
+            }
+            renderMCQ();
+            renderTF();
+        }
+
+        // Render MCQ Questions
+        function renderMCQ() {
+            mcqContainer.innerHTML = '';
+
+            mcqQuestions.forEach((q, idx) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md';
+
+                let html = `
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="inline-flex items-center justify-center bg-amber-100 text-amber-800 text-sm font-extrabold w-8 h-8 rounded-lg shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="font-semibold text-slate-800 text-base pt-1">${q.question}</h3>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5 pl-0 md:pl-11">
+                `;
+
+                const optionPrefixes = ['A', 'B', 'C', 'D'];
+
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userMCQAnswers[q.id] === optIdx;
+                    const isCorrect = optIdx === q.correctIndex;
+
+                    let highlightClass = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+
+                    // Apply yellow highlight when "Show Answers" is active AND option is correct
+                    if (showAnswers && isCorrect) {
+                        highlightClass = 'highlight-yellow shadow-sm';
+                    } else if (userMCQAnswers[q.id] !== undefined) {
+                        if (isSelected && isCorrect) {
+                            highlightClass = 'correct-selected';
+                        } else if (isSelected && !isCorrect) {
+                            highlightClass = 'wrong-selected';
+                        }
+                    }
+
+                    html += `
+                        <button onclick="selectMCQOption(${q.id}, ${optIdx})" 
+                                class="w-full text-left p-3 rounded-lg border text-sm transition flex items-center justify-between ${highlightClass}">
+                            <div class="flex items-start gap-2.5">
+                                <span class="font-bold shrink-0">${optionPrefixes[optIdx]}.</span>
+                                <span>${opt}</span>
+                            </div>
+                            ${showAnswers && isCorrect ? '<i class="fa-solid fa-circle-check text-amber-600 text-base"></i>' : ''}
+                        </button>
+                    `;
+                });
+
+                html += `</div>`;
+                qCard.innerHTML = html;
+                mcqContainer.appendChild(qCard);
+            });
+        }
+
+        // Render True / False Questions
+        function renderTF() {
+            tfContainer.innerHTML = '';
+
+            tfQuestions.forEach((q) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4';
+
+                let html = `
+                    <h3 class="font-bold text-slate-800 text-base border-b pb-2 border-slate-100">${q.title}</h3>
+                `;
+
+                // Add evolutionary diagram image for Question 12
+                if (q.hasImage) {
+                    html += `
+                        <div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center">
+                            <div class="w-full max-w-lg bg-white p-3 rounded-lg border border-slate-200 flex justify-around items-end text-center">
+                                <!-- Vượn người -->
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-16 h-24 text-slate-700" viewBox="0 0 100 120">
+                                        <circle cx="50" cy="30" r="14" fill="#64748b" />
+                                        <path d="M 35 45 Q 50 42 65 45 L 60 80 L 40 80 Z" fill="#64748b" />
+                                        <path d="M 30 50 L 20 85 M 70 50 L 80 85" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+                                        <path d="M 42 80 L 35 110 M 58 80 L 65 110" stroke="#64748b" stroke-width="7" stroke-linecap="round" />
+                                    </svg>
+                                    <span class="text-xs font-semibold text-slate-600 mt-2">Vượn người</span>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-slate-400 mb-8"></i>
+                                <!-- Người tối cổ -->
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-16 h-28 text-slate-800" viewBox="0 0 100 140">
+                                        <circle cx="50" cy="25" r="13" fill="#475569" />
+                                        <path d="M 38 40 L 62 40 L 58 85 L 42 85 Z" fill="#475569" />
+                                        <path d="M 35 45 L 25 75 L 15 90 M 65 45 L 75 70 L 85 60" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+                                        <path d="M 43 85 L 40 130 M 57 85 L 60 130" stroke="#475569" stroke-width="7" stroke-linecap="round" />
+                                    </svg>
+                                    <span class="text-xs font-semibold text-slate-600 mt-2">Người tối cổ</span>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-slate-400 mb-8"></i>
+                                <!-- Người tinh khôn -->
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-16 h-32 text-amber-700" viewBox="0 0 100 160">
+                                        <circle cx="50" cy="20" r="12" fill="#0284c7" />
+                                        <path d="M 40 34 L 60 34 L 56 90 L 44 90 Z" fill="#0284c7" />
+                                        <path d="M 38 38 L 28 75 M 62 38 L 72 75" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+                                        <path d="M 45 90 L 45 150 M 55 90 L 55 150" stroke="#0284c7" stroke-width="6" stroke-linecap="round" />
+                                    </svg>
+                                    <span class="text-xs font-semibold text-slate-800 mt-2">Người tinh khôn</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2 italic">Hình 1. Các dạng người trong quá trình tiến hóa</p>
+                        </div>
+                    `;
+                }
+
+                html += `<div class="space-y-3">`;
+
+                q.items.forEach((item) => {
+                    const userVal = userTFAnswers[`${q.id}_${item.key}`];
+                    const isItemTrue = item.isTrue;
+
+                    // Requirements:
+                    // Câu hỏi đúng sai tô màu vàng là đúng, không tô là sai
+                    let yellowHighlight = (showAnswers && isItemTrue) ? 'highlight-yellow' : 'bg-slate-50 border-slate-200';
+
+                    html += `
+                        <div class="p-3.5 rounded-xl border ${yellowHighlight} transition flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-start gap-2.5 text-sm">
+                                <span class="font-bold text-slate-700 shrink-0">${item.key})</span>
+                                <span class="text-slate-800">${item.text}</span>
+                            </div>
+                            
+                            <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
+                                <!-- Nút ĐÚNG -->
+                                <button onclick="selectTFAnswer(${q.id}, '${item.key}', true)" 
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                                            userVal === true 
+                                            ? (isItemTrue ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600')
+                                            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                                        }">
+                                    ĐÚNG
+                                </button>
+                                
+                                <!-- Nút SAI -->
+                                <button onclick="selectTFAnswer(${q.id}, '${item.key}', false)" 
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                                            userVal === false 
+                                            ? (!isItemTrue ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600')
+                                            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                                        }">
+                                    SAI
+                                </button>
+
+                                ${showAnswers ? `
+                                    <span class="ml-1 text-xs font-extrabold px-2 py-1 rounded ${isItemTrue ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-700'}">
+                                        ${isItemTrue ? 'ĐÚNG' : 'SAI'}
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                qCard.innerHTML = html;
+                tfContainer.appendChild(qCard);
+            });
+        }
+
+        // Selection handlers
+        function selectMCQOption(qId, optIdx) {
+            userMCQAnswers[qId] = optIdx;
+            renderMCQ();
+        }
+
+        function selectTFAnswer(qId, itemKey, val) {
+            userTFAnswers[`${qId}_${itemKey}`] = val;
+            renderTF();
+        }
+
+        // Shuffle Answers / Options Feature
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function shuffleCurrentTab() {
+            if (currentTab === 1) {
+                // Shuffle options inside MCQ while keeping track of correctIndex
+                mcqQuestions.forEach(q => {
+                    const currentCorrectText = q.options[q.correctIndex];
+                    shuffleArray(q.options);
+                    q.correctIndex = q.options.indexOf(currentCorrectText);
+                });
+                renderMCQ();
+            } else {
+                // Shuffle items inside TF
+                tfQuestions.forEach(q => {
+                    shuffleArray(q.items);
+                });
+                renderTF();
+            }
+        }
+
+        // Reset user selections
+        function resetAnswers() {
+            userMCQAnswers = {};
+            userTFAnswers = {};
+            showAnswers = false;
+            btnToggleText.innerText = "Hiện đáp án (Màu vàng)";
+            renderMCQ();
+            renderTF();
+        }
+    </script>
+</body>
+</html>
