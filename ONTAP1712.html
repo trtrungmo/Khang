@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Cuối Học Kì I — Môn Toán 5 (17/12/2026)</title>
+  <!-- Google Font: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FFFDF8;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F4F9F8;
+      --bg-amber-soft: #FFF8EB;
+      --primary: #1B6B63;
+      --primary-dark: #134E48;
+      --primary-light: #E2F1EF;
+      --accent: #D97706;
+      --accent-dark: #B45309;
+      --accent-light: #FEF3C7;
+      --text-main: #1F2937;
+      --text-muted: #52606D;
+      --border: #E5E2D9;
+      --shadow: 0 4px 18px rgba(27, 107, 99, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(27, 107, 99, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1B6B63 0%, #14534D 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: 0 10px 28px rgba(27, 107, 99, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .badge-teacher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-date {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #D7EFEA;
+      margin-bottom: 14px;
+    }
+
+    .teacher-note {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #FBBF24;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #FFFDF8;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #FFF;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(27, 107, 99, 0.2);
+    }
+
+    .btn-amber {
+      background: var(--accent-light);
+      border-color: #FCD34D;
+      color: var(--accent-dark);
+    }
+
+    .btn-amber:hover {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+
+    .btn-print {
+      background: var(--primary-dark);
+      color: #FFF;
+      border-color: var(--primary-dark);
+    }
+
+    .btn-print:hover {
+      background: var(--primary);
+      color: #FFF;
+    }
+
+    /* Quick Cheat Sheet */
+    .memory-box {
+      background: var(--bg-amber-soft);
+      border: 2px solid #F5D08A;
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .memory-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .memory-content {
+      padding: 0 20px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .memory-box.collapsed .memory-content {
+      display: none;
+    }
+
+    .formula-item {
+      background: #FFFFFF;
+      border: 1px solid #F3E2BA;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .formula-item h4 {
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2.5px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .section-title span.tag {
+      background: var(--primary);
+      color: #FFF;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: none;
+    }
+
+    /* Problem Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .problem-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .problem-num {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .toggle-sol-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-sol-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .problem-statement {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    /* Illustration Area */
+    .svg-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      background: #FAFCFB;
+      border: 1.5px dashed #CBE0DC;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0 16px;
+    }
+
+    .svg-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .svg-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Solution Area */
+    .solution-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin-top: 10px;
+    }
+
+    .solution-box.hidden {
+      display: none;
+    }
+
+    .sol-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .ans-highlight {
+      color: #0F5C54;
+      font-weight: 800;
+    }
+
+    .final-answer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #B9D4CF;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .teacher-tip {
+      margin-top: 10px;
+      background: var(--bg-amber-soft);
+      border: 1px solid #F3D9A4;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      color: #7C4A03;
+    }
+
+    .teacher-tip strong {
+      color: var(--accent-dark);
+    }
+
+    /* Stacked Fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.9em;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-weight: 600;
+    }
+
+    .frac .num {
+      border-bottom: 1.6px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    /* Grids for Bài 1, 2, 3, 5, 6 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .math-cell {
+      background: #FFFFFF;
+      border: 1px solid #DCE8E5;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+    }
+
+    .row-label {
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-right: 4px;
+    }
+
+    .col-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE8E5;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .col-card h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--primary-light);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+
+    .col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.93rem;
+    }
+
+    /* Bài 4: Vertical Arithmetic (Đặt tính chuẩn Tiểu học VN) */
+    .arith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .arith-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE8E5;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .arith-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .arith-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .v-calc {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      column-gap: 4px;
+      text-align: right;
+    }
+
+    .v-calc .op {
+      padding-right: 4px;
+      color: var(--accent-dark);
+    }
+
+    .v-calc .line {
+      grid-column: 1 / -1;
+      border-top: 2px solid var(--text-main);
+      margin: 2px 0;
+    }
+
+    .v-calc .res {
+      color: #0F5C54;
+    }
+
+    .div-box {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.4;
+      display: inline-flex;
+      align-items: flex-start;
+    }
+
+    .div-left {
+      text-align: right;
+      padding-right: 10px;
+      min-width: 72px;
+    }
+
+    .div-right {
+      border-left: 2px solid var(--text-main);
+      padding-left: 10px;
+      min-width: 68px;
+    }
+
+    .div-divisor {
+      border-bottom: 2px solid var(--text-main);
+      padding-bottom: 2px;
+      margin-bottom: 2px;
+      color: var(--text-main);
+    }
+
+    .div-quotient {
+      color: #0F5C54;
+    }
+
+    /* Step-by-step expressions */
+    .step-block {
+      background: #FFFFFF;
+      border: 1px solid #DCE8E5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-line {
+      padding-left: 14px;
+    }
+
+    /* Word problem steps */
+    .sol-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .footer-note {
+      background: var(--bg-amber-soft);
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      text-align: center;
+      margin: 28px 0 18px;
+      color: #78350F;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .hero-header {
+        padding: 20px 18px;
+      }
+      .toolbar {
+        position: static;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 16px;
+      }
+      .card-header {
+        flex-direction: column;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        font-size: 12px;
+      }
+      .container {
+        max-width: 100%;
+      }
+      .toolbar,
+      .toggle-sol-btn,
+      .memory-toggle::after {
+        display: none !important;
+      }
+      .hero-header {
+        background: #1B6B63 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+      }
+      .memory-box.collapsed .memory-content {
+        display: grid !important;
+      }
+      .solution-box.hidden {
+        display: block !important;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #CCC;
+        margin-bottom: 12px;
+        padding: 12px 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .section-title {
+        margin-top: 16px;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="badge-teacher">🎓 CHỮA ĐỀ</div>
+      <h1>ÔN TẬP CUỐI HỌC KÌ I</h1>
+      <div class="hero-date">📅 Thứ Năm, ngày 17/12/2026 &nbsp;|&nbsp; Đầy đủ 16 bài kèm hình minh họa SVG</div>
+      <div class="teacher-note">
+        <strong>Lời dặn:</strong> Hãy đọc kỹ từng bài, chú ý vị trí dấu phẩy khi tính toán và đổi đơn vị đo thật cẩn thận! Mỗi bài đều có nút ẩn/hiện lời giải riêng để tự luyện trước khi so đáp án!
+      </div>
+    </header>
+
+    <!-- TOOLBAR -->
+    <nav class="toolbar" aria-label="Thanh công cụ điều khiển">
+      <div class="filter-group" id="filterButtons">
+        <button class="btn active" data-filter="all">Tất cả (16 bài)</button>
+        <button class="btn" data-filter="part1">Số thập phân &amp; Đơn vị (Bài 1–6)</button>
+        <button class="btn" data-filter="part2">Hình tròn (Bài 7–9)</button>
+        <button class="btn" data-filter="part3">Tam giác &amp; Hình thang (Bài 10–15)</button>
+        <button class="btn" data-filter="part4">Tổng – Hiệu (Bài 16)</button>
+      </div>
+      <div class="action-group">
+        <button class="btn btn-amber" id="toggleAllBtn">🙈 Ẩn tất cả lời giải</button>
+        <button class="btn btn-print" onclick="window.print()">🖨️ In phiếu</button>
+      </div>
+    </nav>
+
+    <!-- MEMORY BOX -->
+    <section class="memory-box" id="memoryBox">
+      <button class="memory-toggle" id="memoryToggle" aria-expanded="true">
+        <span>📌 Góc ghi nhớ nhanh của lớp 5 (Nhấn để thu gọn / mở rộng)</span>
+        <span id="memoryArrow">▲</span>
+      </button>
+      <div class="memory-content">
+        <div class="formula-item">
+          <h4>1. Nhân / chia nhẩm số thập phân</h4>
+          <div>• × 10; 100; 1000 hoặc : 0,1; 0,01; 0,001 → lùi dấu phẩy sang <strong>phải</strong>.</div>
+          <div>• × 0,1; 0,01; 0,001 hoặc : 10; 100; 1000 → lùi dấu phẩy sang <strong>trái</strong>.</div>
+        </div>
+        <div class="formula-item">
+          <h4>2. Hình tròn</h4>
+          <div>• Chu vi: <strong>C = d × 3,14 = r × 2 × 3,14</strong></div>
+          <div>• Diện tích: <strong>S = r × r × 3,14</strong></div>
+        </div>
+        <div class="formula-item">
+          <h4>3. Hình tam giác &amp; Hình thang</h4>
+          <div>• Tam giác: <strong>S = a × h : 2</strong></div>
+          <div>• Hình thang: <strong>S = (a + b) × h : 2</strong></div>
+        </div>
+        <div class="formula-item">
+          <h4>4. Toán Tổng – Hiệu</h4>
+          <div>• Số lớn = <strong>(Tổng + Hiệu) : 2</strong></div>
+          <div>• Số bé = <strong>(Tổng − Hiệu) : 2</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN I -->
+    <section class="section-group" data-part="part1">
+      <h2 class="section-title">Phần I: Số thập phân &amp; Đổi đơn vị <span class="tag">Bài 1–6</span></h2>
+
+      <!-- BÀI 1 -->
+      <article class="card" data-part="part1">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 1</span> Tính nhẩm</div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Tính nhẩm kết quả các phép nhân, phép chia sau:
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Lời giải</div>
+          <div class="grid-3">
+            <div class="math-cell"><span class="row-label">a)</span> 34,09 × 10 = <span class="ans-highlight">340,9</span></div>
+            <div class="math-cell">45,89 × 100 = <span class="ans-highlight">4589</span></div>
+            <div class="math-cell">38,94 × 1000 = <span class="ans-highlight">38 940</span></div>
+
+            <div class="math-cell"><span class="row-label">b)</span> 0,26 × 0,1 = <span class="ans-highlight">0,026</span></div>
+            <div class="math-cell">2,84 × 0,01 = <span class="ans-highlight">0,0284</span></div>
+            <div class="math-cell">65,47 × 0,001 = <span class="ans-highlight">0,06547</span></div>
+
+            <div class="math-cell"><span class="row-label">c)</span> 15,9 × 0,001 = <span class="ans-highlight">0,0159</span></div>
+            <div class="math-cell">31,25 × 10000 = <span class="ans-highlight">312 500</span></div>
+            <div class="math-cell">34,09 : 0,001 = <span class="ans-highlight">34 090</span></div>
+
+            <div class="math-cell"><span class="row-label">d)</span> 4,6 : 10 = <span class="ans-highlight">0,46</span></div>
+            <div class="math-cell">45,89 : 1000 = <span class="ans-highlight">0,04589</span></div>
+            <div class="math-cell">34,89 : 100 = <span class="ans-highlight">0,3489</span></div>
+
+            <div class="math-cell"><span class="row-label">e)</span> 31,45 : 0,1 = <span class="ans-highlight">314,5</span></div>
+            <div class="math-cell">15,89 : 0,01 = <span class="ans-highlight">1589</span></div>
+            <div class="math-cell">62,03 : 0,001 = <span class="ans-highlight">62 030</span></div>
+          </div>
+          <div class="teacher-tip">
+            <strong>💡 Mẹo nhỏ giáo viên:</strong> Nhân với 10; 100; 1000 hoặc chia cho 0,1; 0,01; 0,001 thì lùi dấu phẩy sang phải. Nhân với 0,1; 0,01; 0,001 hoặc chia cho 10; 100; 1000 thì lùi dấu phẩy sang trái.
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 2 -->
+      <article class="card" data-part="part1">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 2</span> Đổi đơn vị đo dưới dạng số thập phân</div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Lời giải</div>
+          <div class="grid-3">
+            <div class="col-card">
+              <h4>Độ dài</h4>
+              <ul class="col-list">
+                <li>725 m = <span class="ans-highlight">0,725</span> km</li>
+                <li>125 cm = <span class="ans-highlight">1,25</span> m</li>
+                <li>75 mm = <span class="ans-highlight">0,075</span> m</li>
+                <li>8 cm = <span class="ans-highlight">0,08</span> m</li>
+                <li>12,5 cm = <span class="ans-highlight">0,125</span> m</li>
+                <li>0,75 m = <span class="ans-highlight">0,00075</span> km</li>
+                <li>5,8 mm = <span class="ans-highlight">0,0058</span> m</li>
+              </ul>
+            </div>
+            <div class="col-card">
+              <h4>Khối lượng</h4>
+              <ul class="col-list">
+                <li>785 kg = <span class="ans-highlight">0,785</span> tấn</li>
+                <li>225 kg = <span class="ans-highlight">2,25</span> tạ</li>
+                <li>57 g = <span class="ans-highlight">0,057</span> kg</li>
+                <li>9 kg = <span class="ans-highlight">0,009</span> tấn</li>
+                <li>35,8 kg = <span class="ans-highlight">0,358</span> tạ</li>
+                <li>0,14 kg = <span class="ans-highlight">0,00014</span> tấn</li>
+                <li>8,5 g = <span class="ans-highlight">0,0085</span> kg</li>
+              </ul>
+            </div>
+            <div class="col-card">
+              <h4>Diện tích</h4>
+              <ul class="col-list">
+                <li>867 dm² = <span class="ans-highlight">8,67</span> m²</li>
+                <li>675 cm² = <span class="ans-highlight">0,0675</span> m²</li>
+                <li>89 m² = <span class="ans-highlight">0,0089</span> ha</li>
+                <li>17 ha = <span class="ans-highlight">0,17</span> km²</li>
+                <li>76,5 dm² = <span class="ans-highlight">0,765</span> m²</li>
+                <li>0,075 m² = <span class="ans-highlight">0,0000075</span> ha</li>
+                <li>9,18 cm² = <span class="ans-highlight">0,000918</span> m²</li>
+              </ul>
+            </div>
+          </div>
+          <div class="teacher-tip">
+            <strong>⚠️ Lưu ý ngắn:</strong> Chú ý hai dòng dễ nhầm số 0: 1 ha = 10 000 m² nên 0,075 m² = 0,0000075 ha (5 chữ số 0 sau dấu phẩy); 1 m² = 10 000 cm² nên 9,18 cm² = 0,000918 m².
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 3 -->
+      <article class="card" data-part="part1">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 3</span> Điền đơn vị đo thích hợp vào chỗ chấm</div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Lời giải</div>
+          <div class="grid-2">
+            <ul class="col-list col-card">
+              <li>5,25 m² = 525 <strong class="ans-highlight">dm²</strong> <em>(× 100)</em></li>
+              <li>3,05 km² = 305 <strong class="ans-highlight">ha</strong> <em>(× 100)</em></li>
+              <li>0,007 m² = 7000 <strong class="ans-highlight">mm²</strong> <em>(× 1 000 000)</em></li>
+            </ul>
+            <ul class="col-list col-card">
+              <li>0,75 ha = 7500 <strong class="ans-highlight">m²</strong> <em>(× 10 000)</em></li>
+              <li>12,08 dm² = 1208 <strong class="ans-highlight">cm²</strong> <em>(× 100)</em></li>
+              <li>5,008 ha = 50 080 <strong class="ans-highlight">m²</strong> <em>(× 10 000)</em></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 4 -->
+      <article class="card" data-part="part1">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 4</span> Đặt tính rồi tính</div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          a) 9,8 × 21 &nbsp;|&nbsp; 6,32 × 7,4 &nbsp;|&nbsp; 14,7 : 0,35 &nbsp;|&nbsp; 107,1 : 8,5
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Lời giải (Đặt tính chuẩn tiểu học)</div>
+          <div class="arith-grid">
+            <!-- 9,8 × 21 -->
+            <div class="arith-card">
+              <div class="arith-title">1) 9,8 × 21</div>
+              <div class="arith-sub">1 chữ số thập phân ở kết quả</div>
+              <div class="v-calc">
+                <span class="op"></span><span>9,8</span>
+                <span class="op">×</span><span>21</span>
+                <span class="line"></span>
+                <span class="op"></span><span>98</span>
+                <span class="op"></span><span>196&nbsp;</span>
+                <span class="line"></span>
+                <span class="op"></span><span class="res">205,8</span>
+              </div>
+            </div>
+
+            <!-- 6,32 × 7,4 -->
+            <div class="arith-card">
+              <div class="arith-title">2) 6,32 × 7,4</div>
+              <div class="arith-sub">2 + 1 = 3 chữ số thập phân</div>
+              <div class="v-calc">
+                <span class="op"></span><span>6,32</span>
+                <span class="op">×</span><span>7,4</span>
+                <span class="line"></span>
+                <span class="op"></span><span>2528</span>
+                <span class="op"></span><span>4424&nbsp;</span>
+                <span class="line"></span>
+                <span class="op"></span><span class="res">46,768</span>
+              </div>
+            </div>
+
+            <!-- 14,7 : 0,35 -->
+            <div class="arith-card">
+              <div class="arith-title">3) 14,7 : 0,35</div>
+              <div class="arith-sub">Dịch 2 chữ số → 1470 : 35</div>
+              <div class="div-box">
+                <div class="div-left">
+                  <div>1470</div>
+                  <div>70</div>
+                  <div>0</div>
+                </div>
+                <div class="div-right">
+                  <div class="div-divisor">35</div>
+                  <div class="div-quotient">42</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 107,1 : 8,5 -->
+            <div class="arith-card">
+              <div class="arith-title">4) 107,1 : 8,5</div>
+              <div class="arith-sub">Dịch 1 chữ số → 1071 : 85</div>
+              <div class="div-box">
+                <div class="div-left">
+                  <div>1071</div>
+                  <div>221</div>
+                  <div>510</div>
+                  <div>0</div>
+                </div>
+                <div class="div-right">
+                  <div class="div-divisor">85</div>
+                  <div class="div-quotient">12,6</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 5 -->
+      <article class="card" data-part="part1">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 5</span> Tính giá trị biểu thức</div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Lời giải</div>
+          <div class="grid-2">
+            <div>
+              <div class="row-label" style="margin-bottom:6px;">Câu a)</div>
+              <div class="step-block">
+                <div>43,2 : 12 − 2,76</div>
+                <div class="step-line">= 3,6 − 2,76</div>
+                <div class="step-line">= <span class="ans-highlight">0,84</span></div>
+              </div>
+              <div class="step-block">
+                <div>0,84 : 1,2 × 3,5</div>
+                <div class="step-line">= 0,7 × 3,5</div>
+                <div class="step-line">= <span class="ans-highlight">2,45</span></div>
+              </div>
+              <div class="step-block">
+                <div>16,8 : (3,9 + 1,7)</div>
+                <div class="step-line">= 16,8 : 5,6</div>
+                <div class="step-line">= <span class="ans-highlight">3</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="row-label" style="margin-bottom:6px;">Câu b)</div>
+              <div class="step-block">
+                <div>100 − 12,6 × 5</div>
+                <div class="step-line">= 100 − 63</div>
+                <div class="step-line">= <span class="ans-highlight">37</span></div>
+              </div>
+              <div class="step-block">
+                <div>27,83 − 14,56 : 4,16</div>
+                <div class="step-line">= 27,83 − 3,5</div>
+                <div class="step-line">= <span class="ans-highlight">24,33</span></div>
+              </div>
+              <div class="step-block">
+                <div>13,6 + 3,4 : 17</div>
+                <div class="step-line">= 13,6 + 0,2</div>
+                <div class="step-line">= <span class="ans-highlight">13,8</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="teacher-tip">
+            <strong>💡 Lưu ý:</strong> Trong ngoặc trước; nhân/chia trước, cộng/trừ sau; cùng cấp tính từ trái sang phải.
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 6 -->
+      <article class="card" data-part="part1">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 6</span> Tính bằng cách thuận tiện</div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Lời giải</div>
+          <div class="grid-2">
+            <div class="step-block">
+              <div><span class="row-label">a)</span> 0,15 × 0,23 + 0,23 × 0,85</div>
+              <div class="step-line">= 0,23 × (0,15 + 0,85)</div>
+              <div class="step-line">= 0,23 × 1 = <span class="ans-highlight">0,23</span></div>
+            </div>
+            <div class="step-block">
+              <div><span class="row-label">b)</span> 2,4 × 10 + 5,6 : 0,1 + 2 : <span class="frac"><span class="num">1</span><span class="den">10</span></span></div>
+              <div class="step-line">= 2,4 × 10 + 5,6 × 10 + 2 × 10</div>
+              <div class="step-line">= (2,4 + 5,6 + 2) × 10 = 10 × 10 = <span class="ans-highlight">100</span></div>
+            </div>
+            <div class="step-block">
+              <div><span class="row-label">c)</span> 1,45 × 0,36 − 0,36 × 0,45</div>
+              <div class="step-line">= 0,36 × (1,45 − 0,45)</div>
+              <div class="step-line">= 0,36 × 1 = <span class="ans-highlight">0,36</span></div>
+            </div>
+            <div class="step-block">
+              <div><span class="row-label">d)</span> 3,47 × 0,5 − 2,47 : 2 + 0,5</div>
+              <div class="step-line">= 3,47 × 0,5 − 2,47 × 0,5 + 0,5 × 1</div>
+              <div class="step-line">= 0,5 × (3,47 − 2,47 + 1) = 0,5 × 2 = <span class="ans-highlight">1</span></div>
+            </div>
+            <div class="step-block">
+              <div><span class="row-label">e)</span> 36,7 × 0,01 + 46,6 : 100 + 16,7 × <span class="frac"><span class="num">1</span><span class="den">100</span></span></div>
+              <div class="step-line">= 36,7 × 0,01 + 46,6 × 0,01 + 16,7 × 0,01</div>
+              <div class="step-line">= (36,7 + 46,6 + 16,7) × 0,01 = 100 × 0,01 = <span class="ans-highlight">1</span></div>
+            </div>
+            <div class="step-block">
+              <div><span class="row-label">g)</span> 0,9 × 95 + 1,8 × 2 + 0,45 : <span class="frac"><span class="num">1</span><span class="den">2</span></span></div>
+              <div class="step-line">= 0,9 × 95 + 0,9 × 2 × 2 + 0,45 × 2</div>
+              <div class="step-line">= 0,9 × 95 + 0,9 × 4 + 0,9 × 1</div>
+              <div class="step-line">= 0,9 × (95 + 4 + 1) = 0,9 × 100 = <span class="ans-highlight">90</span></div>
+            </div>
+          </div>
+          <div class="teacher-tip">
+            <strong>💡 Chú thích câu g:</strong> 1,8 = 0,9 × 2 và 0,45 : <span class="frac"><span class="num">1</span><span class="den">2</span></span> = 0,45 × 2 = 0,9.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PHẦN II -->
+    <section class="section-group" data-part="part2">
+      <h2 class="section-title">Phần II: Hình tròn <span class="tag">Bài 7–9</span></h2>
+
+      <!-- BÀI 7 -->
+      <article class="card" data-part="part2">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 7</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Biết chu vi một tấm bìa hình tròn là 6,28 cm. Tính diện tích tấm bìa đó.
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="240" height="190" viewBox="0 0 240 190" aria-label="Hình tròn chu vi 6,28 cm">
+              <circle cx="120" cy="95" r="65" fill="#E2F1EF" stroke="#1B6B63" stroke-width="3"/>
+              <line x1="120" y1="95" x2="185" y2="95" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <circle cx="120" cy="95" r="4" fill="#134E48"/>
+              <text x="108" y="90" font-size="14" font-weight="700" fill="#134E48">O</text>
+              <text x="133" y="87" font-size="13" font-weight="700" fill="#B45309">r = ? cm</text>
+              <text x="120" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1B6B63">C = 6,28 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Bán kính tấm bìa hình tròn là: 6,28 : 3,14 : 2 = <span class="ans-highlight">1 (cm)</span></li>
+            <li>Diện tích tấm bìa hình tròn là: 1 × 1 × 3,14 = <span class="ans-highlight">3,14 (cm²)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 3,14 cm²</div>
+        </div>
+      </article>
+
+      <!-- BÀI 8 -->
+      <article class="card" data-part="part2">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 8</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Tính diện tích của hình tròn có đường kính là 8 cm.
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="260" height="190" viewBox="0 0 260 190" aria-label="Hình tròn đường kính 8 cm">
+              <defs>
+                <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+                  <path d="M0,1 L8,4 L0,7 Z" fill="#1B6B63"/>
+                </marker>
+              </defs>
+              <circle cx="130" cy="95" r="68" fill="#E2F1EF" stroke="#1B6B63" stroke-width="3"/>
+              <line x1="65" y1="95" x2="195" y2="95" stroke="#1B6B63" stroke-width="2.5" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+              <circle cx="130" cy="95" r="4" fill="#134E48"/>
+              <text x="130" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#134E48">O</text>
+              <text x="130" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#134E48">d = 8 cm</text>
+              <text x="165" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">r = 4 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Bán kính hình tròn là: 8 : 2 = <span class="ans-highlight">4 (cm)</span></li>
+            <li>Diện tích hình tròn là: 4 × 4 × 3,14 = <span class="ans-highlight">50,24 (cm²)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 50,24 cm²</div>
+        </div>
+      </article>
+
+      <!-- BÀI 9 -->
+      <article class="card" data-part="part2">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 9</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Bánh xe đạp của Nam có bán kính 0,3 m. Nam tính rằng, từ nhà đến trường, bánh xe đạp của Nam quay 800 vòng. Tính khoảng cách từ nhà Nam đến trường.
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="420" height="145" viewBox="0 0 420 145" aria-label="Bánh xe đạp quay 800 vòng từ nhà Nam đến trường">
+              <defs>
+                <marker id="arrOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L8,4 L0,7 Z" fill="#D97706"/>
+                </marker>
+              </defs>
+              <!-- Bánh xe -->
+              <circle cx="95" cy="58" r="42" fill="#FFF8EB" stroke="#1B6B63" stroke-width="5"/>
+              <circle cx="95" cy="58" r="36" fill="none" stroke="#1B6B63" stroke-width="1"/>
+              <!-- Nan hoa -->
+              <g stroke="#94A3B8" stroke-width="1.5">
+                <line x1="95" y1="18" x2="95" y2="98"/>
+                <line x1="55" y1="58" x2="135" y2="58"/>
+                <line x1="67" y1="30" x2="123" y2="86"/>
+                <line x1="123" y1="30" x2="67" y2="86"/>
+              </g>
+              <line x1="95" y1="58" x2="136" y2="58" stroke="#D97706" stroke-width="3"/>
+              <circle cx="95" cy="58" r="4" fill="#134E48"/>
+              <rect x="142" y="34" width="76" height="22" rx="6" fill="#FEF3C7"/>
+              <text x="180" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">r = 0,3 m</text>
+
+              <!-- Đường từ nhà đến trường -->
+              <line x1="25" y1="120" x2="395" y2="120" stroke="#475569" stroke-width="2"/>
+              <circle cx="48" cy="120" r="6" fill="#1B6B63"/>
+              <text x="48" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">Nhà Nam</text>
+              <line x1="85" y1="108" x2="335" y2="108" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrOrange)"/>
+              <text x="225" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">800 vòng</text>
+              <circle cx="372" cy="120" r="6" fill="#D97706"/>
+              <text x="372" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Trường</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Chu vi bánh xe đạp (quãng đường lăn 1 vòng) là: 0,3 × 2 × 3,14 = <span class="ans-highlight">1,884 (m)</span></li>
+            <li>Khoảng cách từ nhà Nam đến trường là: 1,884 × 800 = <span class="ans-highlight">1507,2 (m) = 1,5072 (km)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 1507,2 m (hay 1,5072 km)</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PHẦN III -->
+    <section class="section-group" data-part="part3">
+      <h2 class="section-title">Phần III: Hình tam giác &amp; Hình thang <span class="tag">Bài 10–15</span></h2>
+
+      <!-- BÀI 10 -->
+      <article class="card" data-part="part3">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 10</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Một phòng học thông minh ghép 6 chiếc bàn hình thang cân giống hệt nhau thành một cụm bàn học nhóm hình lục giác (mỗi mặt bàn có kích thước như hình vẽ).<br>
+          <strong>a)</strong> Tính tổng diện tích mặt gỗ của cả cụm 6 chiếc bàn (theo cm² và đổi sang m²).<br>
+          <strong>b)</strong> Biết giá gỗ là 450 000 đồng cho 1 m². Tính số tiền mua gỗ để làm 6 mặt bàn đó.
+        </div>
+        <div class="svg-wrap">
+          <!-- Hình trái: Cụm 6 bàn lục giác -->
+          <div class="svg-figure">
+            <svg width="260" height="230" viewBox="0 0 260 230" aria-label="Ghép 6 mặt bàn hình thang cân">
+              <!-- Outer hex vertices R=100 center(130,115):
+                   V0(180,28.4) V1(230,115) V2(180,201.6) V3(80,201.6) V4(30,115) V5(80,28.4)
+                   Inner hex vertices r=48 center(130,115):
+                   v0(154,73.4) v1(178,115) v2(154,156.6) v3(106,156.6) v4(82,115) v5(106,73.4) -->
+              <polygon points="80,28.4 180,28.4 154,73.4 106,73.4" fill="#CBE7F8" stroke="#1E3A5F" stroke-width="2"/>
+              <polygon points="180,28.4 230,115 178,115 154,73.4" fill="#E6F4FC" stroke="#1E3A5F" stroke-width="2"/>
+              <polygon points="230,115 180,201.6 154,156.6 178,115" fill="#CBE7F8" stroke="#1E3A5F" stroke-width="2"/>
+              <polygon points="180,201.6 80,201.6 106,156.6 154,156.6" fill="#E6F4FC" stroke="#1E3A5F" stroke-width="2"/>
+              <polygon points="80,201.6 30,115 82,115 106,156.6" fill="#CBE7F8" stroke="#1E3A5F" stroke-width="2"/>
+              <polygon points="30,115 80,28.4 106,73.4 82,115" fill="#E6F4FC" stroke="#1E3A5F" stroke-width="2"/>
+              <!-- Center empty -->
+              <polygon points="106,73.4 154,73.4 178,115 154,156.6 106,156.6 82,115" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+              <text x="130" y="111" text-anchor="middle" font-size="12" font-style="italic" fill="#64748B">Trống</text>
+              <text x="130" y="126" text-anchor="middle" font-size="12" font-style="italic" fill="#64748B">giữa</text>
+              <!-- Labels -->
+              <text x="130" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">Bàn 2</text>
+              <text x="186" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">Bàn 1</text>
+              <text x="186" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">Bàn 6</text>
+              <text x="130" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">Bàn 5</text>
+              <text x="74" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">Bàn 4</text>
+              <text x="74" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">Bàn 3</text>
+            </svg>
+            <div class="svg-caption">Ghép 6 mặt bàn hình thang cân</div>
+          </div>
+
+          <!-- Hình phải: Kích thước 1 mặt bàn hình thang -->
+          <div class="svg-figure">
+            <svg width="280" height="200" viewBox="0 0 280 200" aria-label="Kích thước 1 mặt bàn hình thang">
+              <defs>
+                <marker id="arrDark" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse">
+                  <path d="M0,1 L7,3.5 L0,6 Z" fill="#1E3A5F"/>
+                </marker>
+              </defs>
+              <polygon points="80,55 200,55 255,155 25,155" fill="#FFF2CC" stroke="#B45309" stroke-width="2.5"/>
+              <!-- Top dimension 40 cm -->
+              <line x1="82" y1="36" x2="198" y2="36" stroke="#1E3A5F" stroke-width="1.8" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+              <text x="140" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">40 cm</text>
+              <!-- Height 35 cm -->
+              <line x1="80" y1="55" x2="80" y2="155" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,4"/>
+              <rect x="80" y="143" width="12" height="12" fill="none" stroke="#DC2626" stroke-width="2"/>
+              <text x="88" y="110" font-size="13" font-weight="700" fill="#B91C1C">35 cm</text>
+              <!-- Bottom dimension 80 cm -->
+              <line x1="27" y1="175" x2="253" y2="175" stroke="#1E3A5F" stroke-width="1.8" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+              <text x="140" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A5F">80 cm</text>
+            </svg>
+            <div class="svg-caption">Kích thước 1 mặt bàn hình thang</div>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li><strong>a)</strong> Diện tích 1 mặt bàn hình thang là: (40 + 80) × 35 : 2 = <span class="ans-highlight">2100 (cm²)</span></li>
+            <li>Tổng diện tích mặt gỗ của cụm 6 chiếc bàn là: 2100 × 6 = <span class="ans-highlight">12 600 (cm²) = 1,26 (m²)</span></li>
+            <li><strong>b)</strong> Số tiền mua gỗ để làm 6 mặt bàn đó là: 1,26 × 450 000 = <span class="ans-highlight">567 000 (đồng)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: a) 12 600 cm²; 1,26 m² &nbsp;|&nbsp; b) 567 000 đồng</div>
+          <div class="teacher-tip">
+            <strong>⚠️ Lưu ý ngắn:</strong> Chú ý đổi đúng: 1 m² = 10 000 cm² nên 12 600 cm² = 1,26 m².
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 11 -->
+      <article class="card" data-part="part3">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 11</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Tính diện tích tam giác AMC biết: BM = 9 cm; MC = 4 cm; Diện tích hình tam giác ABM = 27,9 cm².
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="340" height="190" viewBox="0 0 340 190" aria-label="Tam giác ABC với M trên BC">
+              <!-- ABM: (125,30), (30,150), (225,150) -->
+              <polygon points="125,30 30,150 225,150" fill="#FEF3C7" stroke="#1F2937" stroke-width="2"/>
+              <!-- AMC: (125,30), (225,150), (312,150) -->
+              <polygon points="125,30 225,150 312,150" fill="#E2F1EF" stroke="#1F2937" stroke-width="2"/>
+              <!-- Height AH -->
+              <line x1="125" y1="30" x2="125" y2="150" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4"/>
+              <rect x="125" y="138" width="12" height="12" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="131" y="96" font-size="11.5" font-weight="700" fill="#B91C1C">h (chung)</text>
+              <!-- Vertices -->
+              <text x="125" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2937">A</text>
+              <text x="20" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2937">B</text>
+              <text x="125" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">H</text>
+              <text x="225" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2937">M</text>
+              <text x="320" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2937">C</text>
+              <!-- Areas -->
+              <text x="95" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">27,9 cm²</text>
+              <text x="242" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">? cm²</text>
+              <!-- Bottom dims -->
+              <text x="128" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">9 cm</text>
+              <text x="268" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">4 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Hai tam giác ABM và AMC có chung chiều cao hạ từ đỉnh A xuống đáy BC.</li>
+            <li>Chiều cao chung hạ từ đỉnh A xuống đáy BC là: 27,9 × 2 : 9 = <span class="ans-highlight">6,2 (cm)</span></li>
+            <li>Diện tích tam giác AMC là: 6,2 × 4 : 2 = <span class="ans-highlight">12,4 (cm²)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 12,4 cm²</div>
+          <div class="teacher-tip">
+            <strong>💡 Mẹo nhanh:</strong> Vì chung chiều cao nên tỉ số diện tích bằng tỉ số đáy → S<sub>AMC</sub> = 27,9 × 4 : 9 = 12,4 cm².
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 12 -->
+      <article class="card" data-part="part3">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 12</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Tính độ dài cạnh đáy của hình tam giác có chiều cao là <span class="frac"><span class="num">2</span><span class="den">5</span></span> m và diện tích là 1200 cm².
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="280" height="175" viewBox="0 0 280 175" aria-label="Hình tam giác chiều cao 2/5 m">
+              <defs>
+                <marker id="arrDark12" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse">
+                  <path d="M0,1 L7,3.5 L0,6 Z" fill="#1B6B63"/>
+                </marker>
+              </defs>
+              <polygon points="115,24 35,140 245,140" fill="#E2F1EF" stroke="#1B6B63" stroke-width="2.5"/>
+              <line x1="115" y1="24" x2="115" y2="140" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,4"/>
+              <rect x="115" y="128" width="12" height="12" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="122" y="75" font-size="12" font-weight="700" fill="#B91C1C">2/5 m = 40 cm</text>
+              <text x="155" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">S = 1200 cm²</text>
+              <line x1="37" y1="158" x2="243" y2="158" stroke="#1B6B63" stroke-width="1.8" marker-start="url(#arrDark12)" marker-end="url(#arrDark12)"/>
+              <text x="140" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">Đáy = ? cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Đổi: <span class="frac"><span class="num">2</span><span class="den">5</span></span> m = 0,4 m = <span class="ans-highlight">40 cm</span></li>
+            <li>Độ dài cạnh đáy của hình tam giác là: 1200 × 2 : 40 = <span class="ans-highlight">60 (cm)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 60 cm</div>
+        </div>
+      </article>
+
+      <!-- BÀI 13 -->
+      <article class="card" data-part="part3">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 13</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Một thửa ruộng hình thang có trung bình cộng hai đáy là 36 m. Diện tích thửa ruộng đó bằng diện tích mảnh đất hình vuông có chu vi 96 m. Tính chiều cao của thửa ruộng hình thang.
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="390" height="160" viewBox="0 0 390 160" aria-label="Hình thang bằng diện tích hình vuông">
+              <!-- Hình thang -->
+              <polygon points="48,38 148,38 178,124 18,124" fill="#FFF8EB" stroke="#D97706" stroke-width="2.5"/>
+              <line x1="60" y1="38" x2="60" y2="124" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4"/>
+              <rect x="60" y="112" width="11" height="11" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="98" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">TBC 2 đáy = 36 m</text>
+              <text x="108" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">h = ? m</text>
+              <text x="98" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="#52606D">Hình thang</text>
+
+              <!-- Dấu = -->
+              <text x="214" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="#1B6B63">=</text>
+              <text x="214" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#1B6B63">Diện tích</text>
+
+              <!-- Hình vuông -->
+              <rect x="255" y="34" width="94" height="94" fill="#E2F1EF" stroke="#1B6B63" stroke-width="2.5"/>
+              <!-- Dấu bằng cạnh -->
+              <line x1="302" y1="29" x2="302" y2="39" stroke="#1B6B63" stroke-width="2"/>
+              <line x1="302" y1="123" x2="302" y2="133" stroke="#1B6B63" stroke-width="2"/>
+              <line x1="250" y1="81" x2="260" y2="81" stroke="#1B6B63" stroke-width="2"/>
+              <line x1="344" y1="81" x2="354" y2="81" stroke="#1B6B63" stroke-width="2"/>
+              <text x="302" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#134E48">Chu vi = 96 m</text>
+              <text x="302" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="#52606D">Hình vuông</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Cạnh mảnh đất hình vuông là: 96 : 4 = <span class="ans-highlight">24 (m)</span></li>
+            <li>Diện tích mảnh đất hình vuông (cũng là diện tích thửa ruộng hình thang) là: 24 × 24 = <span class="ans-highlight">576 (m²)</span></li>
+            <li>Tổng độ dài hai đáy hình thang là: 36 × 2 = <span class="ans-highlight">72 (m)</span></li>
+            <li>Chiều cao thửa ruộng hình thang là: 576 × 2 : 72 = <span class="ans-highlight">16 (m)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 16 m</div>
+          <div class="teacher-tip">
+            <strong>💡 Mẹo nhanh:</strong> Vì S = trung bình cộng 2 đáy × chiều cao nên h = 576 : 36 = 16 m.
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 14 -->
+      <article class="card" data-part="part3">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 14</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Tính diện tích hình thang vuông ABCD có hai đáy là AB và DC, hai góc vuông là A và D, biết: AB = 13,4 cm; DC = 27 cm; AD = 18 cm.
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="300" height="185" viewBox="0 0 300 185" aria-label="Hình thang vuông ABCD">
+              <polygon points="75,38 175,38 255,148 75,148" fill="#E2F1EF" stroke="#1B6B63" stroke-width="2.5"/>
+              <!-- Góc vuông tại A và D -->
+              <rect x="75" y="38" width="14" height="14" fill="none" stroke="#DC2626" stroke-width="2"/>
+              <rect x="75" y="134" width="14" height="14" fill="none" stroke="#DC2626" stroke-width="2"/>
+              <!-- Labels đỉnh -->
+              <text x="64" y="36" font-size="14" font-weight="700" fill="#134E48">A</text>
+              <text x="180" y="36" font-size="14" font-weight="700" fill="#134E48">B</text>
+              <text x="260" y="156" font-size="14" font-weight="700" fill="#134E48">C</text>
+              <text x="60" y="156" font-size="14" font-weight="700" fill="#134E48">D</text>
+              <!-- Kích thước -->
+              <text x="125" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">13,4 cm</text>
+              <text x="165" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">27 cm</text>
+              <text x="42" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#B91C1C">18 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Vì hình thang ABCD vuông tại A và D nên cạnh bên AD chính là chiều cao của hình thang.</li>
+            <li>Diện tích hình thang vuông ABCD là: (13,4 + 27) × 18 : 2 = <span class="ans-highlight">363,6 (cm²)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 363,6 cm²</div>
+        </div>
+      </article>
+
+      <!-- BÀI 15 -->
+      <article class="card" data-part="part3">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 15</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Cho hình thang ABCD có đáy nhỏ AB dài 10 cm có diện tích 210 cm². Kéo dài đáy lớn CD về phía C một đoạn CE = 8 cm thì diện tích tăng thêm 60 cm². Tính độ dài đáy lớn CD.
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="360" height="190" viewBox="0 0 360 190" aria-label="Hình thang ABCD kéo dài đáy CD thêm CE">
+              <!-- Hình thang ABCD -->
+              <polygon points="80,38 205,38 245,148 35,148" fill="#E2F1EF" stroke="#1B6B63" stroke-width="2.5"/>
+              <!-- Tam giác tăng thêm BCE -->
+              <polygon points="205,38 245,148 325,148" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+              <!-- Đường cao chung từ B vuông góc CD -->
+              <line x1="205" y1="38" x2="205" y2="148" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4"/>
+              <rect x="205" y="136" width="12" height="12" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="198" y="98" text-anchor="end" font-size="11.5" font-weight="700" fill="#B91C1C">h (chung)</text>
+              <!-- Đỉnh -->
+              <text x="72" y="34" font-size="14" font-weight="700" fill="#134E48">A</text>
+              <text x="205" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#134E48">B</text>
+              <text x="24" y="156" font-size="14" font-weight="700" fill="#134E48">D</text>
+              <text x="245" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#134E48">C</text>
+              <text x="334" y="156" font-size="14" font-weight="700" fill="#B45309">E</text>
+              <!-- Nhãn -->
+              <text x="142" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">10 cm</text>
+              <text x="128" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">S = 210 cm²</text>
+              <text x="268" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">S tăng =</text>
+              <text x="268" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">60 cm²</text>
+              <text x="140" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#134E48">? cm</text>
+              <text x="285" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">8 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Phần diện tích tăng thêm là tam giác BCE có đáy CE = 8 cm và chiều cao bằng chiều cao hình thang ABCD.</li>
+            <li>Chiều cao của hình thang ABCD là: 60 × 2 : 8 = <span class="ans-highlight">15 (cm)</span></li>
+            <li>Tổng độ dài hai đáy hình thang ABCD là: 210 × 2 : 15 = <span class="ans-highlight">28 (cm)</span></li>
+            <li>Độ dài đáy lớn CD là: 28 − 10 = <span class="ans-highlight">18 (cm)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: 18 cm</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PHẦN IV -->
+    <section class="section-group" data-part="part4">
+      <h2 class="section-title">Phần IV: Toán Tổng – Hiệu <span class="tag">Bài 16</span></h2>
+
+      <!-- BÀI 16 -->
+      <article class="card" data-part="part4">
+        <div class="card-header">
+          <div class="problem-title"><span class="problem-num">Bài 16</span></div>
+          <button class="toggle-sol-btn">Ẩn lời giải</button>
+        </div>
+        <div class="problem-statement">
+          Hai bao gạo cân nặng 98,4 kg, bao thứ nhất nặng hơn bao thứ hai 3,6 kg. Hỏi mỗi bao chứa bao nhiêu ki-lô-gam gạo?
+        </div>
+        <div class="svg-wrap">
+          <div class="svg-figure">
+            <svg width="420" height="125" viewBox="0 0 420 125" aria-label="Sơ đồ đoạn thẳng Toán Tổng - Hiệu">
+              <!-- Bao thứ nhất -->
+              <text x="10" y="42" font-size="13" font-weight="700" fill="#134E48">Bao thứ nhất:</text>
+              <line x1="115" y1="37" x2="315" y2="37" stroke="#1B6B63" stroke-width="6" stroke-linecap="round"/>
+              <!-- Bao thứ hai -->
+              <text x="10" y="88" font-size="13" font-weight="700" fill="#B45309">Bao thứ hai:</text>
+              <line x1="115" y1="83" x2="255" y2="83" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+              <!-- Phần chênh lệch -->
+              <line x1="255" y1="83" x2="315" y2="83" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+              <line x1="255" y1="37" x2="255" y2="90" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="315" y1="37" x2="315" y2="90" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <text x="285" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">3,6 kg</text>
+              <!-- Ngoặc nhọn tổng -->
+              <path d="M 332 25 Q 345 25 345 45 L 345 52 Q 345 60 356 60 Q 345 60 345 68 L 345 76 Q 345 96 332 96" fill="none" stroke="#1F2937" stroke-width="2"/>
+              <text x="362" y="65" font-size="13.5" font-weight="800" fill="#134E48">98,4 kg</text>
+            </svg>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="sol-label">Bài giải</div>
+          <ul class="sol-steps">
+            <li>Bao thứ nhất chứa số ki-lô-gam gạo là: (98,4 + 3,6) : 2 = <span class="ans-highlight">51 (kg)</span></li>
+            <li>Bao thứ hai chứa số ki-lô-gam gạo là: 51 − 3,6 = <span class="ans-highlight">47,4 (kg)</span></li>
+          </ul>
+          <div class="final-answer">Đáp số: Bao thứ nhất: 51 kg; Bao thứ hai: 47,4 kg.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-note">
+      🌟 Chúc em ôn tập thật chắc tay, kiểm tra cẩn thận dấu phẩy và đơn vị khi làm bài thi cuối học kì I! 🌟
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Toggle Góc ghi nhớ nhanh
+      const memoryBox = document.getElementById('memoryBox');
+      const memoryToggle = document.getElementById('memoryToggle');
+      const memoryArrow = document.getElementById('memoryArrow');
+
+      memoryToggle.addEventListener('click', function () {
+        const isCollapsed = memoryBox.classList.toggle('collapsed');
+        memoryToggle.setAttribute('aria-expanded', String(!isCollapsed));
+        memoryArrow.textContent = isCollapsed ? '▼' : '▲';
+      });
+
+      // 2. Filter theo phần
+      const filterButtons = document.querySelectorAll('#filterButtons .btn');
+      const sectionGroups = document.querySelectorAll('.section-group');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          const target = btn.getAttribute('data-filter');
+          sectionGroups.forEach(function (sec) {
+            if (target === 'all' || sec.getAttribute('data-part') === target) {
+              sec.classList.remove('is-hidden');
+            } else {
+              sec.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      // 3. Ẩn / Hiện lời giải từng bài
+      const toggleSolBtns = document.querySelectorAll('.toggle-sol-btn');
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+      function updateAllButtonLabel() {
+        const allSolBoxes = document.querySelectorAll('.solution-box');
+        const anyVisible = Array.from(allSolBoxes).some(function (box) {
+          return !box.classList.contains('hidden');
+        });
+        if (anyVisible) {
+          toggleAllBtn.textContent = '🙈 Ẩn tất cả lời giải';
+          toggleAllBtn.dataset.state = 'shown';
+        } else {
+          toggleAllBtn.textContent = '👁️ Hiện tất cả lời giải';
+          toggleAllBtn.dataset.state = 'hidden';
+        }
+      }
+
+      toggleSolBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.card');
+          const solBox = card.querySelector('.solution-box');
+          const isHidden = solBox.classList.toggle('hidden');
+          btn.textContent = isHidden ? 'Hiện lời giải' : 'Ẩn lời giải';
+          updateAllButtonLabel();
+        });
+      });
+
+      // 4. Nút Ẩn tất cả / Hiện tất cả lời giải
+      toggleAllBtn.dataset.state = 'shown';
+      toggleAllBtn.addEventListener('click', function () {
+        const shouldHide = toggleAllBtn.dataset.state === 'shown';
+        document.querySelectorAll('.solution-box').forEach(function (box) {
+          box.classList.toggle('hidden', shouldHide);
+        });
+        toggleSolBtns.forEach(function (btn) {
+          btn.textContent = shouldHide ? 'Hiện lời giải' : 'Ẩn lời giải';
+        });
+        updateAllButtonLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
