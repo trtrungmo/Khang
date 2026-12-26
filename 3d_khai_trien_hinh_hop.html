@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mô Phỏng 3D: Khai Triển & Diện Tích Toàn Phần</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --font-main: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-main);
+      background-color: #f4f4f5;
+      color: #171717;
+      user-select: none;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      touch-action: none;
+      cursor: grab;
+    }
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    /* Flat crisp 2D projected dimension label with pure black text */
+    .dim-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #171717;
+      color: #000000;
+      transition: opacity 0.15s ease;
+    }
+    /* Flat solid minimalist panel */
+    .flat-panel {
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    /* Custom monochrome range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: #d4d4d4;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #171717;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #171717;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #171717;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #171717;
+      cursor: pointer;
+    }
+    /* Monochrome scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #d4d4d4;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #a3a3a3;
+    }
+    .step-card {
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .step-card:hover {
+      background-color: #f4f4f5;
+    }
+    .step-card.active-highlight {
+      border: 2px solid #000000;
+      background-color: #ffffff;
+    }
+    @media (max-width: 768px) {
+      #side-panel {
+        width: calc(100% - 24px);
+        max-width: 360px;
+        max-height: 58vh;
+        top: 68px;
+        right: 12px;
+      }
+      #bottom-bar {
+        width: calc(100% - 24px);
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- 2D Projected Labels Layer -->
+  <div id="labels-layer"></div>
+
+  <!-- TOP BAR: Shape Selector -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <div class="flat-panel rounded-xl px-3.5 py-2 flex items-center gap-2.5 pointer-events-auto">
+      <div class="w-8 h-8 rounded-lg bg-[#171717] flex items-center justify-center text-white shrink-0">
+        <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+        </svg>
+      </div>
+      <div class="hidden sm:block">
+        <h1 class="text-sm font-bold leading-tight text-[#000000]">Mô Phỏng Hình Học 3D</h1>
+        <p class="text-[11px] font-medium text-[#525252] leading-tight">Khai triển & Diện tích toàn phần</p>
+      </div>
+    </div>
+
+    <nav class="flat-panel rounded-xl p-1 flex items-center gap-1 pointer-events-auto mx-auto sm:mx-0">
+      <button data-shape="box" class="shape-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-[#171717] text-white">
+        Hình hộp chữ nhật
+      </button>
+      <button data-shape="cube" class="shape-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-transparent text-[#404040] hover:bg-[#e5e5e5]">
+        Hình lập phương
+      </button>
+      <button data-shape="cylinder" class="shape-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-transparent text-[#404040] hover:bg-[#e5e5e5]">
+        Hình trụ
+      </button>
+    </nav>
+
+    <!-- Toggle Right Panel Button -->
+    <button id="toggle-panel-btn" class="flat-panel rounded-xl px-3 py-2 text-xs font-bold text-[#171717] hover:bg-[#f4f4f5] pointer-events-auto flex items-center gap-1.5 transition-colors">
+      <svg id="toggle-panel-icon" class="w-4 h-4 text-[#171717]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+      </svg>
+      <span id="toggle-panel-text">Ẩn bảng</span>
+    </button>
+  </header>
+
+  <!-- RIGHT PANEL: Controls & Surface Area Steps -->
+  <aside id="side-panel" class="flat-panel fixed top-16 right-3 z-20 w-[345px] max-h-[calc(100vh-148px)] rounded-xl flex flex-col overflow-hidden transition-all duration-200">
+    <div class="px-4 py-3 border-b border-[#d4d4d4] flex items-center justify-between shrink-0">
+      <h2 id="panel-title" class="text-sm font-bold text-[#000000]">Hình hộp chữ nhật</h2>
+      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#f4f4f5] text-[#171717] border border-[#d4d4d4]">Đơn vị: cm</span>
+    </div>
+
+    <div class="p-4 overflow-y-auto custom-scroll space-y-4 flex-1">
+      <!-- Dimension Sliders -->
+      <section class="space-y-3" id="sliders-container">
+        <!-- Populated dynamically by JS -->
+      </section>
+
+      <!-- Cylinder Pi Mode Toggle -->
+      <div id="pi-mode-container" class="hidden rounded-lg border border-[#d4d4d4] bg-[#f4f4f5] px-3 py-2 flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-[#171717]">Quy ước π</span>
+        <div class="flex items-center gap-1 bg-white p-0.5 rounded-md border border-[#d4d4d4]">
+          <button id="pi-approx-btn" class="px-2 py-1 rounded text-[10px] font-bold bg-[#171717] text-white transition-colors">
+            π = 3,14
+          </button>
+          <button id="pi-exact-btn" class="px-2 py-1 rounded text-[10px] font-bold text-[#404040] hover:text-[#000000] transition-colors">
+            Theo ký hiệu π
+          </button>
+        </div>
+      </div>
+
+      <!-- Highlight Filter Chips -->
+      <section>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#525252]">Làm nổi bật mặt</span>
+          <span class="text-[10px] text-[#525252]">Chạm để soi rõ</span>
+        </div>
+        <div id="highlight-chips" class="flex flex-wrap gap-1.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <hr class="border-[#d4d4d4]" />
+
+      <!-- 3-Step Surface Area Calculation -->
+      <section class="space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#171717] flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#171717]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          Cách tính diện tích toàn phần (S<sub>tp</sub>)
+        </h3>
+
+        <div id="steps-container" class="space-y-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Intuitive Geometric Note -->
+      <section id="geometry-note" class="rounded-lg bg-[#f4f4f5] border border-[#d4d4d4] p-3 text-xs text-[#171717] leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </section>
+    </div>
+  </aside>
+
+  <!-- BOTTOM BAR: Animation & Camera Controls -->
+  <div id="bottom-bar" class="flat-panel fixed bottom-3 left-1/2 -translate-x-1/2 z-20 rounded-xl px-3.5 py-2.5 w-[min(96vw,780px)] flex flex-col gap-2">
+    <!-- Row 1: Play + Progress Slider + Status -->
+    <div class="flex items-center gap-3">
+      <button id="play-btn" class="shrink-0 bg-[#171717] hover:bg-[#000000] active:scale-95 text-white font-bold text-xs px-3.5 py-2 rounded-lg transition-all flex items-center gap-1.5 min-w-[116px] justify-center">
+        <span id="play-icon">▶</span>
+        <span id="play-text">Khai triển</span>
+      </button>
+
+      <div class="flex-1 flex flex-col gap-1">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span id="unfold-status" class="text-[#171717]">Khối 3D kín</span>
+          <span id="unfold-percent" class="text-[#000000] tabular-nums">0%</span>
+        </div>
+        <input id="unfold-slider" type="range" min="0" max="1" step="0.005" value="0" class="w-full" />
+      </div>
+    </div>
+
+    <!-- Row 2: Quick Milestones, Camera Views, Toggles -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#e5e5e5]">
+      <div class="flex items-center gap-1">
+        <button data-t="0" class="t-preset px-2 py-1 rounded-md text-[11px] font-semibold bg-[#f4f4f5] hover:bg-[#e5e5e5] border border-[#d4d4d4] text-[#171717] transition-colors">3D kín (0%)</button>
+        <button data-t="0.5" class="t-preset px-2 py-1 rounded-md text-[11px] font-semibold bg-[#f4f4f5] hover:bg-[#e5e5e5] border border-[#d4d4d4] text-[#171717] transition-colors">Mở nửa (50%)</button>
+        <button data-t="1" class="t-preset px-2 py-1 rounded-md text-[11px] font-semibold bg-[#f4f4f5] hover:bg-[#e5e5e5] border border-[#d4d4d4] text-[#171717] transition-colors">Phẳng (100%)</button>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <button data-cam="iso" class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-white border border-[#d4d4d4] hover:bg-[#f4f4f5] text-[#171717] transition-colors">Góc 3D</button>
+        <button data-cam="top" class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-white border border-[#d4d4d4] hover:bg-[#f4f4f5] text-[#171717] transition-colors">Trên xuống</button>
+        <button data-cam="front" class="cam-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-white border border-[#d4d4d4] hover:bg-[#f4f4f5] text-[#171717] transition-colors">Mặt trước</button>
+      </div>
+
+      <div class="flex items-center gap-3 text-[11px] font-semibold text-[#171717]">
+        <label class="flex items-center gap-1 cursor-pointer">
+          <input id="chk-transparent" type="checkbox" class="rounded accent-[#171717]" />
+          <span>Trong suốt</span>
+        </label>
+        <label class="flex items-center gap-1 cursor-pointer">
+          <input id="chk-labels" type="checkbox" checked class="rounded accent-[#171717]" />
+          <span>Kích thước</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TIỆN ÍCH ĐỊNH DẠNG SỐ TIẾNG VIỆT & TOÁN HỌC
+    // =========================================================================
+    const PI_CALC = 3.14;
+
+    function roundCalc(val) {
+      return Math.round(val * 10000) / 10000;
+    }
+
+    function fmtNum(val, decimals = 4) {
+      const cleaned = roundCalc(Number(val));
+      const fixed = cleaned.toFixed(decimals);
+      const trimmed = fixed.replace(/\.?0+$/, '');
+      return trimmed.replace('.', ',');
+    }
+
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    // Bảng màu xám đậm / vừa / nhạt tương phản rõ nét với chữ đen tuyền #000000
+    const COLORS = {
+      base: 0x787878,           // Xám đậm (2 đáy cho mọi hình)
+      baseHex: '#787878',
+      frontBack: 0xa6a6a6,      // Xám vừa (Trước/Sau hình hộp chữ nhật)
+      frontBackHex: '#a6a6a6',
+      leftRight: 0xd4d4d4,      // Xám nhạt (Trái/Phải hình hộp chữ nhật)
+      leftRightHex: '#d4d4d4',
+      lateralLight: 0xc9c9c9,   // Xám nhạt (Mặt xung quanh lập phương & trụ)
+      lateralLightHex: '#c9c9c9',
+      seamBlack: 0x000000,      // Đường viền & đường cắt đen tuyền
+      edgeDark: 0x111111        // Viền cạnh 3D đen sắc nét
+    };
+
+    // Trạng thái ứng dụng
+    const state = {
+      shape: 'box', // 'box' | 'cube' | 'cylinder'
+      t: 0,         // Tiến trình khai triển 0..1
+      playing: false,
+      playDir: 1,   // 1: mở ra, -1: gấp lại
+      transparent: false,
+      showLabels: true,
+      piApprox: true, // true: 3.14, false: exact theo π
+      highlight: 'all', // 'all' | 'lateral' | 'bases' | 'frontBack' | 'leftRight'
+      // Kích thước
+      box: { a: 6, b: 4, h: 5 },
+      cube: { a: 4 },
+      cylinder: { r: 2.5, h: 5 }
+    };
+
+    // =========================================================================
+    // 2. KHỞI TẠO THREE.JS & BỘ ĐIỀU KHIỂN QUỸ ĐẠO (ORBIT TỰ VIẾT)
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const labelsLayer = document.getElementById('labels-layer');
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 200);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // Ánh sáng cân bằng giúp các tông xám đậm/nhạt sắc nét và chữ đen luôn dễ đọc
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd4d4d4, 0.48);
+    hemiLight.position.set(0, 30, 0);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.50);
+    dirLight.position.set(12, 22, 16);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 60;
+    const d = 18;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    // Đèn bù phía sau không đổ bóng để mặt sau vẫn sáng rõ chữ đen
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.24);
+    fillLight.position.set(-12, 12, -14);
+    scene.add(fillLight);
+
+    // Mặt sàn nhận bóng nhẹ & Lưới GridHelper đơn sắc
+    const floorGeo = new THREE.PlaneGeometry(80, 80);
+    const floorMat = new THREE.ShadowMaterial({ opacity: 0.10 });
+    const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.y = -0.01;
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
+
+    const gridHelper = new THREE.GridHelper(36, 36, 0x9ca3af, 0xd4d4d4);
+    gridHelper.material.opacity = 0.42;
+    gridHelper.material.transparent = true;
+    gridHelper.position.y = -0.005;
+    scene.add(gridHelper);
+
+    // Hệ thống điều khiển Camera Orbit tự viết (damping mượt, không lọt sàn y < 0)
+    const orbit = {
+      target: new THREE.Vector3(0, 2.2, 0),
+      targetGoal: new THREE.Vector3(0, 2.2, 0),
+      radius: 17,
+      radiusGoal: 17,
+      theta: Math.PI / 4.2,
+      thetaGoal: Math.PI / 4.2,
+      phi: Math.PI / 3.1,
+      phiGoal: Math.PI / 3.1,
+      minRadius: 6,
+      maxRadius: 48,
+      minPhi: 0.08,
+      maxPhi: Math.PI / 2 - 0.04,
+      isDragging: false,
+      lastX: 0,
+      lastY: 0,
+      pinchDist: 0
+    };
+
+    function updateCamera(dt) {
+      const damp = 1 - Math.exp(-9 * dt);
+      orbit.radius += (orbit.radiusGoal - orbit.radius) * damp;
+      orbit.theta += (orbit.thetaGoal - orbit.theta) * damp;
+      orbit.phi += (orbit.phiGoal - orbit.phi) * damp;
+      orbit.target.lerp(orbit.targetGoal, damp);
+
+      const sinPhi = Math.sin(orbit.phi);
+      camera.position.set(
+        orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta),
+        orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+        orbit.target.z + orbit.radius * sinPhi * Math.cos(orbit.theta)
+      );
+      camera.lookAt(orbit.target);
+    }
+
+    function setCameraPreset(preset) {
+      if (preset === 'iso') {
+        orbit.thetaGoal = Math.PI / 4.2;
+        orbit.phiGoal = Math.PI / 3.1;
+        orbit.radiusGoal = state.shape === 'cylinder' ? 20 : 18;
+        orbit.targetGoal.set(0, state.t > 0.6 ? 0.5 : 2.2, state.t > 0.6 ? -1.5 : 0);
+      } else if (preset === 'top') {
+        orbit.thetaGoal = 0;
+        orbit.phiGoal = 0.09;
+        orbit.radiusGoal = state.shape === 'cylinder' ? 27 : 23;
+        orbit.targetGoal.set(0, 0, state.shape === 'cylinder' ? -5.5 : -2.5);
+      } else if (preset === 'front') {
+        orbit.thetaGoal = 0;
+        orbit.phiGoal = Math.PI / 2.25;
+        orbit.radiusGoal = 17;
+        orbit.targetGoal.set(0, 2.2, 0);
+      }
+    }
+
+    // Mouse & Touch Events cho Orbit
+    const dom = renderer.domElement;
+    dom.addEventListener('pointerdown', (e) => {
+      if (e.isPrimary) {
+        orbit.isDragging = true;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        dom.setPointerCapture(e.pointerId);
+      }
+    });
+    dom.addEventListener('pointermove', (e) => {
+      if (orbit.isDragging && e.isPrimary) {
+        const dx = e.clientX - orbit.lastX;
+        const dy = e.clientY - orbit.lastY;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        orbit.thetaGoal -= dx * 0.0075;
+        orbit.phiGoal = Math.max(orbit.minPhi, Math.min(orbit.maxPhi, orbit.phiGoal - dy * 0.0075));
+      }
+    });
+    dom.addEventListener('pointerup', (e) => {
+      orbit.isDragging = false;
+      try { dom.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+    dom.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      orbit.radiusGoal = Math.max(orbit.minRadius, Math.min(orbit.maxRadius, orbit.radiusGoal + e.deltaY * 0.015));
+    }, { passive: false });
+
+    // Hỗ trợ chụm 2 ngón (pinch-to-zoom) trên thiết bị cảm ứng
+    dom.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        orbit.isDragging = false;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        orbit.pinchDist = Math.hypot(dx, dy);
+      }
+    }, { passive: true });
+    dom.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        if (orbit.pinchDist > 0) {
+          orbit.radiusGoal = Math.max(orbit.minRadius, Math.min(orbit.maxRadius, orbit.radiusGoal + (orbit.pinchDist - dist) * 0.06));
+        }
+        orbit.pinchDist = dist;
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 3. QUẢN LÝ DỌN DẸP BỘ NHỚ & TẠO NHÃN CANVAS TEXTURE (CHỮ ĐEN TUYỀN)
+    // =========================================================================
+    let currentRoot = null;
+    let faceRegistries = []; // { group, mats: [], edgeMat }
+    let activeLabels = [];   // { text, color, getPos: () => THREE.Vector3 }
+
+    let updateUnfoldFn = (t) => {};
+
+    function disposeObject(obj) {
+      if (!obj) return;
+      obj.traverse((child) => {
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            if (m.map) m.map.dispose();
+            m.dispose();
+          });
+        }
+      });
+      if (obj.parent) obj.parent.remove(obj);
+    }
+
+    function createFaceTexture(title, subtitle, bgHex, rotateDeg = 0) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Nền xám đậm/vừa/nhạt đặc sắc nét
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Khung viền mảnh bên trong
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, 476, 476);
+
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate((rotateDeg * Math.PI) / 180);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Chữ màu đen tuyền #000000
+      ctx.fillStyle = '#000000';
+      ctx.font = '800 54px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(title, 0, subtitle ? -26 : 0);
+
+      if (subtitle) {
+        ctx.fillStyle = '#000000';
+        ctx.font = '600 40px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(subtitle, 0, 34);
+      }
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function makeDoubleFace(w, h, colorHex, groupTag, labelTitle, labelSub, innerRotDeg = 0) {
+      const grp = new THREE.Group();
+      const geo = new THREE.PlaneGeometry(w, h);
+
+      const texOut = createFaceTexture(labelTitle, labelSub, colorHex, 0);
+      const texIn = createFaceTexture(labelTitle, labelSub, colorHex, innerRotDeg);
+
+      const matOut = new THREE.MeshStandardMaterial({
+        map: texOut,
+        color: 0xffffff,
+        roughness: 0.85,
+        metalness: 0.0,
+        side: THREE.FrontSide,
+        transparent: true,
+        opacity: 1
+      });
+      const matIn = new THREE.MeshStandardMaterial({
+        map: texIn,
+        color: 0xffffff,
+        roughness: 0.85,
+        metalness: 0.0,
+        side: THREE.FrontSide,
+        transparent: true,
+        opacity: 1
+      });
+
+      const meshOut = new THREE.Mesh(geo, matOut);
+      meshOut.castShadow = true;
+      meshOut.receiveShadow = true;
+
+      const meshIn = new THREE.Mesh(geo, matIn);
+      meshIn.rotation.y = Math.PI; // Quay mặt trong ngược lại để không bị ngược gương
+      meshIn.receiveShadow = true;
+
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({ color: COLORS.edgeDark, transparent: true, opacity: 0.88 })
+      );
+
+      grp.add(meshOut, meshIn, edges);
+      faceRegistries.push({ group: groupTag, mats: [matOut, matIn], edgeMat: edges.material });
+      return grp;
+    }
+
+    // =========================================================================
+    // 4. XÂY DỰNG 3 MÔ HÌNH 3D CHÍNH XÁC TOÁN HỌC
+    // =========================================================================
+
+    // A) HÌNH HỘP CHỮ NHẬT & B) HÌNH LẬP PHƯƠNG
+    function buildBoxOrCube(isCube) {
+      disposeObject(currentRoot);
+      faceRegistries = [];
+      activeLabels = [];
+
+      const a = isCube ? state.cube.a : state.box.a;
+      const b = isCube ? state.cube.a : state.box.b;
+      const h = isCube ? state.cube.a : state.box.h;
+
+      const root = new THREE.Group();
+      currentRoot = root;
+      scene.add(root);
+
+      const frontBackTag = isCube ? 'lateral' : 'frontBack';
+      const leftRightTag = isCube ? 'lateral' : 'leftRight';
+      const fbHex = isCube ? COLORS.lateralLightHex : COLORS.frontBackHex;
+      const lrHex = isCube ? COLORS.lateralLightHex : COLORS.leftRightHex;
+
+      const subBase = isCube ? `${fmtNum(a)} × ${fmtNum(a)}` : `${fmtNum(a)} × ${fmtNum(b)}`;
+      const subFB = isCube ? `${fmtNum(a)} × ${fmtNum(a)}` : `${fmtNum(a)} × ${fmtNum(h)}`;
+      const subLR = isCube ? `${fmtNum(a)} × ${fmtNum(a)}` : `${fmtNum(b)} × ${fmtNum(h)}`;
+
+      // 1. Đáy dưới cố định tại y = 0, tâm (0, 0, 0) - Xám đậm #787878
+      const bottomFace = makeDoubleFace(a, b, COLORS.baseHex, 'bases', 'ĐÁY DƯỚI', subBase, 0);
+      bottomFace.rotation.x = -Math.PI / 2;
+      bottomFace.position.set(0, 0.002, 0);
+      root.add(bottomFace);
+
+      // 2. Mặt trước: pivot tại (0, 0, +b/2), xoay quanh X góc +PI/2 * t
+      const frontPivot = new THREE.Group();
+      frontPivot.position.set(0, 0, b / 2);
+      const frontFace = makeDoubleFace(a, h, fbHex, frontBackTag, isCube ? 'MẶT TRƯỚC' : 'TRƯỚC', subFB, 0);
+      frontFace.position.set(0, h / 2, 0);
+      frontPivot.add(frontFace);
+      root.add(frontPivot);
+
+      // 3. Mặt sau: pivot tại (0, 0, -b/2), xoay quanh X góc -PI/2 * t
+      const backPivot = new THREE.Group();
+      backPivot.position.set(0, 0, -b / 2);
+      const backFace = makeDoubleFace(a, h, fbHex, frontBackTag, isCube ? 'MẶT SAU' : 'SAU', subFB, 180);
+      backFace.rotation.y = Math.PI;
+      backFace.position.set(0, h / 2, 0);
+      backPivot.add(backFace);
+      root.add(backPivot);
+
+      // 4. Đáy trên: node con của backPivot, bản lề tại (0, h, 0) cục bộ - Xám đậm #787878
+      const topPivot = new THREE.Group();
+      topPivot.position.set(0, h, 0);
+      const topFace = makeDoubleFace(a, b, COLORS.baseHex, 'bases', 'ĐÁY TRÊN', subBase, 0);
+      topFace.rotation.x = -Math.PI / 2;
+      topFace.position.set(0, 0, b / 2);
+      topPivot.add(topFace);
+      backPivot.add(topPivot);
+
+      // 5. Mặt trái: pivot tại (-a/2, 0, 0), xoay quanh Z góc +PI/2 * t
+      const leftPivot = new THREE.Group();
+      leftPivot.position.set(-a / 2, 0, 0);
+      const leftFace = makeDoubleFace(b, h, lrHex, leftRightTag, isCube ? 'MẶT TRÁI' : 'TRÁI', subLR, 90);
+      leftFace.rotation.y = -Math.PI / 2;
+      leftFace.position.set(0, h / 2, 0);
+      leftPivot.add(leftFace);
+      root.add(leftPivot);
+
+      // 6. Mặt phải: pivot tại (+a/2, 0, 0), xoay quanh Z góc -PI/2 * t
+      const rightPivot = new THREE.Group();
+      rightPivot.position.set(a / 2, 0, 0);
+      const rightFace = makeDoubleFace(b, h, lrHex, leftRightTag, isCube ? 'MẶT PHẢI' : 'PHẢI', subLR, -90);
+      rightFace.rotation.y = Math.PI / 2;
+      rightFace.position.set(0, h / 2, 0);
+      rightPivot.add(rightFace);
+      root.add(rightPivot);
+
+      // Nhãn kích thước 3D (chữ đen tuyền)
+      activeLabels.push({
+        text: `a = ${fmtNum(a)} cm`,
+        getPos: () => new THREE.Vector3(0, 0.08, b / 2 + 0.55)
+      });
+      if (!isCube) {
+        activeLabels.push({
+          text: `b = ${fmtNum(b)} cm`,
+          getPos: () => new THREE.Vector3(a / 2 + 0.65, 0.08, 0)
+        });
+        activeLabels.push({
+          text: `h = ${fmtNum(h)} cm`,
+          getPos: () => {
+            const p = new THREE.Vector3(a / 2 + 0.4, h / 2, b / 2);
+            return p.applyAxisAngle(new THREE.Vector3(1, 0, 0), (Math.PI / 2) * state.t * 0.9);
+          }
+        });
+      }
+
+      updateUnfoldFn = (t) => {
+        frontPivot.rotation.x = (Math.PI / 2) * t;
+        backPivot.rotation.x = -(Math.PI / 2) * t;
+        leftPivot.rotation.z = (Math.PI / 2) * t;
+        rightPivot.rotation.z = -(Math.PI / 2) * t;
+        topPivot.rotation.x = -(Math.PI / 2) * t;
+      };
+      updateUnfoldFn(state.t);
+      applyMaterialState();
+    }
+
+    // C) HÌNH TRỤ (3 pha chuyển tiếp mượt smoothstep)
+    function buildCylinder() {
+      disposeObject(currentRoot);
+      faceRegistries = [];
+      activeLabels = [];
+
+      const r = state.cylinder.r;
+      const h = state.cylinder.h;
+      const circGeom = 2 * Math.PI * r;
+      const circCalc = roundCalc(2 * PI_CALC * r);
+
+      const root = new THREE.Group();
+      currentRoot = root;
+      scene.add(root);
+
+      // 1. Đáy dưới cố định tại y = 0, tâm (0, 0, 0) - Xám đậm #787878
+      const baseGeo = new THREE.CircleGeometry(r, 64);
+      const texBaseBtm = createFaceTexture('ĐÁY DƯỚI', `r = ${fmtNum(r)}`, COLORS.baseHex, 0);
+      const matBaseBtm = new THREE.MeshStandardMaterial({
+        map: texBaseBtm,
+        color: 0xffffff,
+        roughness: 0.85,
+        metalness: 0.0,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 1
+      });
+      const bottomMesh = new THREE.Mesh(baseGeo, matBaseBtm);
+      bottomMesh.rotation.x = -Math.PI / 2;
+      bottomMesh.position.y = 0.004;
+      bottomMesh.receiveShadow = true;
+      root.add(bottomMesh);
+
+      // Viền chu vi đáy dưới màu đen tuyền
+      const ringPts = [];
+      for (let i = 0; i <= 64; i++) {
+        const ang = (i / 64) * Math.PI * 2;
+        ringPts.push(new THREE.Vector3(Math.sin(ang) * r, 0.02, Math.cos(ang) * r));
+      }
+      const btmRingMat = new THREE.LineBasicMaterial({ color: COLORS.seamBlack });
+      const btmRing = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), btmRingMat);
+      root.add(btmRing);
+
+      // Đường bán kính r trên đáy dưới màu đen tuyền
+      const radLineGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.03, 0),
+        new THREE.Vector3(r, 0.03, 0)
+      ]);
+      const radLine = new THREE.Line(radLineGeo, new THREE.LineBasicMaterial({ color: COLORS.seamBlack }));
+      root.add(radLine);
+
+      // Cụm bản lề ngả xuống sàn tại (0, 0, -r)
+      const layPivot = new THREE.Group();
+      layPivot.position.set(0, 0, -r);
+      root.add(layPivot);
+
+      // 2. Mặt xung quanh cong - Xám nhạt #c9c9c9
+      const segs = 64;
+      const vertCount = (segs + 1) * 2;
+      const positions = new Float32Array(vertCount * 3);
+      const uvs = new Float32Array(vertCount * 2);
+      const indices = [];
+
+      for (let i = 0; i <= segs; i++) {
+        const u = i / segs;
+        uvs[i * 2] = u;
+        uvs[i * 2 + 1] = 0;
+        uvs[(segs + 1 + i) * 2] = u;
+        uvs[(segs + 1 + i) * 2 + 1] = 1;
+      }
+      for (let i = 0; i < segs; i++) {
+        const a = i;
+        const b = i + 1;
+        const c = segs + 1 + i;
+        const d = segs + 1 + i + 1;
+        indices.push(a, b, d, a, d, c);
+      }
+
+      const latGeo = new THREE.BufferGeometry();
+      latGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      latGeo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      latGeo.setIndex(indices);
+
+      const texLat = createFaceTexture('MẶT XUNG QUANH', `C × h = ${fmtNum(circCalc)} × ${fmtNum(h)}`, COLORS.lateralLightHex, 0);
+      const matLat = new THREE.MeshStandardMaterial({
+        map: texLat,
+        color: 0xffffff,
+        roughness: 0.85,
+        metalness: 0.0,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 1
+      });
+      const latMesh = new THREE.Mesh(latGeo, matLat);
+      latMesh.castShadow = true;
+      latMesh.receiveShadow = true;
+      layPivot.add(latMesh);
+
+      // Biên cong trên/dưới và hai đường cắt dọc màu đen tuyền
+      const btmEdgePos = new Float32Array((segs + 1) * 3);
+      const topEdgePos = new Float32Array((segs + 1) * 3);
+      const btmEdgeGeo = new THREE.BufferGeometry();
+      btmEdgeGeo.setAttribute('position', new THREE.BufferAttribute(btmEdgePos, 3));
+      const topEdgeGeo = new THREE.BufferGeometry();
+      topEdgeGeo.setAttribute('position', new THREE.BufferAttribute(topEdgePos, 3));
+
+      const seamEdgeMat = new THREE.LineBasicMaterial({ color: COLORS.seamBlack });
+      const btmEdgeLine = new THREE.Line(btmEdgeGeo, seamEdgeMat);
+      const topEdgeLine = new THREE.Line(topEdgeGeo, seamEdgeMat);
+      layPivot.add(btmEdgeLine, topEdgeLine);
+
+      const cutLeftGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      const cutRightGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      const cutLeft = new THREE.Line(cutLeftGeo, seamEdgeMat);
+      const cutRight = new THREE.Line(cutRightGeo, seamEdgeMat);
+      layPivot.add(cutLeft, cutRight);
+
+      // 3. Đáy trên: bản lề tại (0, h, 0) của layPivot - Xám đậm #787878
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, h, 0);
+      const texBaseTop = createFaceTexture('ĐÁY TRÊN', `r = ${fmtNum(r)}`, COLORS.baseHex, 0);
+      const matBaseTop = new THREE.MeshStandardMaterial({
+        map: texBaseTop,
+        color: 0xffffff,
+        roughness: 0.85,
+        metalness: 0.0,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 1
+      });
+      const topMesh = new THREE.Mesh(baseGeo.clone(), matBaseTop);
+      topMesh.rotation.x = -Math.PI / 2;
+      topMesh.position.set(0, 0, r);
+      topMesh.castShadow = true;
+      lidPivot.add(topMesh);
+
+      const topRing = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), btmRingMat);
+      topRing.position.set(0, 0.015, r);
+      lidPivot.add(topRing);
+      layPivot.add(lidPivot);
+
+      faceRegistries.push({ group: 'bases', mats: [matBaseBtm, matBaseTop] });
+      faceRegistries.push({ group: 'lateral', mats: [matLat] });
+
+      // Nhãn kích thước động cho hình trụ
+      activeLabels.push({
+        text: `r = ${fmtNum(r)} cm`,
+        getPos: () => new THREE.Vector3(r * 0.52, 0.25, 0)
+      });
+      activeLabels.push({
+        text: `h = ${fmtNum(h)} cm`,
+        getPos: () => {
+          const tUnroll = smoothstep(0.12, 0.72, state.t);
+          const x = tUnroll * (circGeom / 2) + (1 - tUnroll) * r;
+          const p = new THREE.Vector3(x + 0.65, h / 2, tUnroll * 0 + (1 - tUnroll) * r);
+          p.applyAxisAngle(new THREE.Vector3(1, 0, 0), layPivot.rotation.x);
+          p.add(layPivot.position);
+          return p;
+        }
+      });
+      activeLabels.push({
+        text: state.piApprox ? `C = 2 × 3,14 × ${fmtNum(r)} = ${fmtNum(circCalc)} cm` : `C = 2πr = ${fmtNum(2 * r)}π cm`,
+        getPos: () => {
+          const tUnroll = smoothstep(0.12, 0.72, state.t);
+          if (tUnroll > 0.35) {
+            return new THREE.Vector3(0, 0.22, -r + 0.35);
+          }
+          return new THREE.Vector3(0, 0.25, r + 0.45);
+        }
+      });
+
+      // Cập nhật 3 pha hoạt ảnh
+      updateUnfoldFn = (t) => {
+        const tLid = smoothstep(0.0, 0.42, t);
+        const tUnroll = smoothstep(0.12, 0.72, t);
+        const tLay = smoothstep(0.55, 1.0, t);
+
+        lidPivot.rotation.x = -(Math.PI / 2) * tLid;
+        layPivot.rotation.x = -(Math.PI / 2) * tLay;
+
+        const k = (1 - tUnroll) / r;
+        const posAttr = latGeo.attributes.position;
+        const btmAttr = btmEdgeGeo.attributes.position;
+        const topAttr = topEdgeGeo.attributes.position;
+
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          const s = (u - 0.5) * circGeom;
+          let x, zLocal;
+          if (Math.abs(k) > 1e-5) {
+            const theta = s * k;
+            x = Math.sin(theta) / k;
+            zLocal = (1 - Math.cos(theta)) / k;
+          } else {
+            x = s;
+            zLocal = 0;
+          }
+
+          posAttr.setXYZ(i, x, 0, zLocal);
+          posAttr.setXYZ(segs + 1 + i, x, h, zLocal);
+          btmAttr.setXYZ(i, x, 0.015, zLocal);
+          topAttr.setXYZ(i, x, h + 0.015, zLocal);
+
+          if (i === 0) {
+            cutLeftGeo.attributes.position.setXYZ(0, x, 0, zLocal);
+            cutLeftGeo.attributes.position.setXYZ(1, x, h, zLocal);
+            cutLeftGeo.attributes.position.needsUpdate = true;
+          } else if (i === segs) {
+            cutRightGeo.attributes.position.setXYZ(0, x, 0, zLocal);
+            cutRightGeo.attributes.position.setXYZ(1, x, h, zLocal);
+            cutRightGeo.attributes.position.needsUpdate = true;
+          }
+        }
+        posAttr.needsUpdate = true;
+        btmAttr.needsUpdate = true;
+        topAttr.needsUpdate = true;
+        latGeo.computeVertexNormals();
+      };
+
+      updateUnfoldFn(state.t);
+      applyMaterialState();
+    }
+
+    function applyMaterialState() {
+      const hl = state.highlight;
+      faceRegistries.forEach((reg) => {
+        const isMatched =
+          hl === 'all' ||
+          hl === reg.group ||
+          (hl === 'lateral' && (reg.group === 'frontBack' || reg.group === 'leftRight'));
+
+        const targetOpacity = state.transparent
+          ? (isMatched ? 0.62 : 0.14)
+          : (isMatched ? 1.0 : 0.16);
+
+        reg.mats.forEach((m) => {
+          m.opacity = targetOpacity;
+          m.depthWrite = targetOpacity > 0.5;
+        });
+        if (reg.edgeMat) {
+          reg.edgeMat.opacity = isMatched ? 0.88 : 0.18;
+        }
+      });
+    }
+
+    function rebuildCurrentShape() {
+      if (state.shape === 'box') buildBoxOrCube(false);
+      else if (state.shape === 'cube') buildBoxOrCube(true);
+      else buildCylinder();
+      renderLabelsDOM();
+      renderCalculations();
+    }
+
+    // =========================================================================
+    // 5. CHIẾU NHÃN KÍCH THƯỚC 3D SANG OVERLAY HTML 2D
+    // =========================================================================
+    let labelEls = [];
+
+    function renderLabelsDOM() {
+      labelsLayer.innerHTML = '';
+      labelEls = activeLabels.map((lbl) => {
+        const el = document.createElement('div');
+        el.className = 'dim-label';
+        el.textContent = lbl.text;
+        labelsLayer.appendChild(el);
+        return { el, getPos: lbl.getPos };
+      });
+    }
+
+    function updateLabelsPosition() {
+      if (!state.showLabels) {
+        labelsLayer.style.display = 'none';
+        return;
+      }
+      labelsLayer.style.display = 'block';
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const proj = new THREE.Vector3();
+
+      for (const item of labelEls) {
+        proj.copy(item.getPos()).project(camera);
+        if (proj.z > 1) {
+          item.el.style.opacity = '0';
+        } else {
+          item.el.style.opacity = '1';
+          item.el.style.left = `${(proj.x * 0.5 + 0.5) * w}px`;
+          item.el.style.top = `${(-proj.y * 0.5 + 0.5) * h}px`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. GIAO DIỆN ĐIỀU KHIỂN & BẢNG CÁCH TÍNH DIỆN TÍCH TOÀN PHẦN
+    // =========================================================================
+    function renderSliders() {
+      const box = document.getElementById('sliders-container');
+      const piToggle = document.getElementById('pi-mode-container');
+      const titleEl = document.getElementById('panel-title');
+
+      if (state.shape === 'box') {
+        titleEl.textContent = 'Hình hộp chữ nhật';
+        piToggle.classList.add('hidden');
+        box.innerHTML = `
+          ${makeSliderHTML('a', 'Chiều dài (a)', state.box.a, 2, 10, 0.5)}
+          ${makeSliderHTML('b', 'Chiều rộng (b)', state.box.b, 2, 8, 0.5)}
+          ${makeSliderHTML('h', 'Chiều cao (h)', state.box.h, 2, 10, 0.5)}
+        `;
+      } else if (state.shape === 'cube') {
+        titleEl.textContent = 'Hình lập phương';
+        piToggle.classList.add('hidden');
+        box.innerHTML = `
+          ${makeSliderHTML('a', 'Cạnh (a)', state.cube.a, 2, 8, 0.5)}
+        `;
+      } else {
+        titleEl.textContent = 'Hình trụ';
+        piToggle.classList.remove('hidden');
+        box.innerHTML = `
+          ${makeSliderHTML('r', 'Bán kính đáy (r)', state.cylinder.r, 1, 4.5, 0.5)}
+          ${makeSliderHTML('h', 'Chiều cao (h)', state.cylinder.h, 2, 9, 0.5)}
+        `;
+      }
+
+      box.querySelectorAll('input[type="range"]').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          const key = e.target.dataset.key;
+          const val = parseFloat(e.target.value);
+          state[state.shape][key] = val;
+          const valEl = document.getElementById(`val-${key}`);
+          if (valEl) valEl.textContent = `${fmtNum(val)} cm`;
+          rebuildCurrentShape();
+        });
+      });
+
+      renderHighlightChips();
+    }
+
+    function makeSliderHTML(key, label, value, min, max, step) {
+      return `
+        <div>
+          <div class="flex items-center justify-between text-xs font-semibold mb-1">
+            <span class="text-[#171717]">${label}</span>
+            <span id="val-${key}" class="text-[#000000] font-bold tabular-nums">${fmtNum(value)} cm</span>
+          </div>
+          <input type="range" data-key="${key}" min="${min}" max="${max}" step="${step}" value="${value}" class="w-full" />
+        </div>
+      `;
+    }
+
+    function renderHighlightChips() {
+      const chipsEl = document.getElementById('highlight-chips');
+      const lateralDot = state.shape === 'box' ? COLORS.frontBackHex : COLORS.lateralLightHex;
+      const items = [
+        { id: 'all', label: 'Tất cả', dot: '#171717', border: '#171717' },
+        { id: 'lateral', label: 'Chỉ S_xq', dot: lateralDot, border: '#737373' },
+        { id: 'bases', label: 'Chỉ 2 đáy', dot: COLORS.baseHex, border: '#525252' }
+      ];
+      if (state.shape === 'box') {
+        items.push(
+          { id: 'frontBack', label: 'Trước/Sau', dot: COLORS.frontBackHex, border: '#737373' },
+          { id: 'leftRight', label: 'Trái/Phải', dot: COLORS.leftRightHex, border: '#737373' }
+        );
+      }
+
+      chipsEl.innerHTML = items.map((it) => {
+        const active = state.highlight === it.id;
+        return `
+          <button data-hl="${it.id}" class="hl-chip px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 border transition-colors ${
+            active
+              ? 'bg-[#171717] text-white border-[#171717]'
+              : 'bg-white text-[#000000] border-[#d4d4d4] hover:bg-[#f4f4f5]'
+          }">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.dot}; border:1px solid ${active ? 'rgba(255,255,255,0.6)' : it.border}"></span>
+            <span>${it.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      chipsEl.querySelectorAll('.hl-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.highlight = btn.dataset.hl;
+          applyMaterialState();
+          renderHighlightChips();
+          renderCalculations();
+        });
+      });
+    }
+
+    function renderCalculations() {
+      const stepsEl = document.getElementById('steps-container');
+      const noteEl = document.getElementById('geometry-note');
+      const hl = state.highlight;
+
+      if (state.shape === 'box') {
+        const { a, b, h } = state.box;
+        const sxq = 2 * (a + b) * h;
+        const sDay2 = 2 * a * b;
+        const stp = sxq + sDay2;
+
+        stepsEl.innerHTML = `
+          <div data-hl="lateral" class="step-card rounded-lg border border-[#d4d4d4] bg-[#fafafa] p-3 ${hl === 'lateral' ? 'active-highlight' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-[#000000]">Bước 1: Diện tích xung quanh (S<sub>xq</sub>)</span>
+              <span class="text-[11px] font-bold text-[#000000] tabular-nums">${fmtNum(sxq)} cm²</span>
+            </div>
+            <p class="text-[11px] text-[#525252] leading-relaxed">
+              S<sub>xq</sub> = 2(a + b) · h = 2(${fmtNum(a)} + ${fmtNum(b)}) · ${fmtNum(h)}<br/>
+              = 2 · (${fmtNum(a)}·${fmtNum(h)}) + 2 · (${fmtNum(b)}·${fmtNum(h)}) = <strong class="text-[#000000]">${fmtNum(sxq)} cm²</strong>
+            </p>
+          </div>
+
+          <div data-hl="bases" class="step-card rounded-lg border border-[#d4d4d4] bg-[#fafafa] p-3 ${hl === 'bases' ? 'active-highlight' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-[#000000]">Bước 2: Diện tích hai đáy (2·S<sub>đáy</sub>)</span>
+              <span class="text-[11px] font-bold text-[#000000] tabular-nums">${fmtNum(sDay2)} cm²</span>
+            </div>
+            <p class="text-[11px] text-[#525252] leading-relaxed">
+              2 · S<sub>đáy</sub> = 2 · (a · b) = 2 · (${fmtNum(a)} · ${fmtNum(b)}) = <strong class="text-[#000000]">${fmtNum(sDay2)} cm²</strong>
+            </p>
+          </div>
+
+          <div data-hl="all" class="step-card rounded-lg border border-[#d4d4d4] bg-white p-3 ${hl === 'all' ? 'active-highlight' : ''}">
+            <div class="text-xs font-bold text-[#000000] mb-1">Bước 3: Diện tích toàn phần (S<sub>tp</sub>)</div>
+            <p class="text-[11px] text-[#525252] mb-1.5">
+              S<sub>tp</sub> = S<sub>xq</sub> + 2·S<sub>đáy</sub> = 2(ab + ah + bh)<br/>
+              = ${fmtNum(sxq)} + ${fmtNum(sDay2)}
+            </p>
+            <div class="rounded-md bg-[#171717] text-white px-3 py-1.5 flex items-center justify-between">
+              <span class="text-xs font-semibold">Kết quả S<sub>tp</sub></span>
+              <span class="text-sm font-extrabold tabular-nums">${fmtNum(stp)} cm²</span>
+            </div>
+          </div>
+        `;
+        noteEl.innerHTML = `<strong>Bản chất hình học:</strong> Khi trải phẳng hình hộp chữ nhật ta được <strong>hình chữ thập</strong> gồm 3 cặp hình chữ nhật bằng nhau: 2 đáy (xám đậm), Trước–Sau (xám vừa) và Trái–Phải (xám nhạt).`;
+
+      } else if (state.shape === 'cube') {
+        const { a } = state.cube;
+        const s1 = a * a;
+        const sxq = 4 * s1;
+        const sDay2 = 2 * s1;
+        const stp = 6 * s1;
+
+        stepsEl.innerHTML = `
+          <div data-hl="lateral" class="step-card rounded-lg border border-[#d4d4d4] bg-[#fafafa] p-3 ${hl === 'lateral' ? 'active-highlight' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-[#000000]">Bước 1: Diện tích xung quanh (S<sub>xq</sub>)</span>
+              <span class="text-[11px] font-bold text-[#000000] tabular-nums">${fmtNum(sxq)} cm²</span>
+            </div>
+            <p class="text-[11px] text-[#525252] leading-relaxed">
+              S<sub>xq</sub> = 4 · a² = 4 · ${fmtNum(a)}² = 4 · ${fmtNum(s1)} = <strong class="text-[#000000]">${fmtNum(sxq)} cm²</strong>
+            </p>
+          </div>
+
+          <div data-hl="bases" class="step-card rounded-lg border border-[#d4d4d4] bg-[#fafafa] p-3 ${hl === 'bases' ? 'active-highlight' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-[#000000]">Bước 2: Diện tích hai đáy (2·S<sub>đáy</sub>)</span>
+              <span class="text-[11px] font-bold text-[#000000] tabular-nums">${fmtNum(sDay2)} cm²</span>
+            </div>
+            <p class="text-[11px] text-[#525252] leading-relaxed">
+              2 · S<sub>đáy</sub> = 2 · a² = 2 · ${fmtNum(a)}² = 2 · ${fmtNum(s1)} = <strong class="text-[#000000]">${fmtNum(sDay2)} cm²</strong>
+            </p>
+          </div>
+
+          <div data-hl="all" class="step-card rounded-lg border border-[#d4d4d4] bg-white p-3 ${hl === 'all' ? 'active-highlight' : ''}">
+            <div class="text-xs font-bold text-[#000000] mb-1">Bước 3: Diện tích toàn phần (S<sub>tp</sub>)</div>
+            <p class="text-[11px] text-[#525252] mb-1.5">
+              S<sub>tp</sub> = 6 · a² = ${fmtNum(sxq)} + ${fmtNum(sDay2)}
+            </p>
+            <div class="rounded-md bg-[#171717] text-white px-3 py-1.5 flex items-center justify-between">
+              <span class="text-xs font-semibold">Kết quả S<sub>tp</sub></span>
+              <span class="text-sm font-extrabold tabular-nums">${fmtNum(stp)} cm²</span>
+            </div>
+          </div>
+        `;
+        noteEl.innerHTML = `<strong>Bản chất hình học:</strong> Hình lập phương là trường hợp đặc biệt của hình hộp chữ nhật khi <em>a = b = h</em>, có <strong>6 mặt vuông hoàn toàn bằng nhau</strong> (4 mặt xung quanh xám nhạt và 2 đáy xám đậm).`;
+
+      } else {
+        const { r, h } = state.cylinder;
+        const circNum = roundCalc(2 * PI_CALC * r);
+        const sxqNum = roundCalc(circNum * h);
+        const sDay1Num = roundCalc(PI_CALC * r * r);
+        const sDay2Num = roundCalc(2 * sDay1Num);
+        const stpNum = roundCalc(sxqNum + sDay2Num);
+
+        const sxqExactCoeff = roundCalc(2 * r * h);
+        const sDay2ExactCoeff = roundCalc(2 * r * r);
+        const stpExactCoeff = roundCalc(sxqExactCoeff + sDay2ExactCoeff);
+
+        stepsEl.innerHTML = `
+          <div data-hl="lateral" class="step-card rounded-lg border border-[#d4d4d4] bg-[#fafafa] p-3 ${hl === 'lateral' ? 'active-highlight' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-[#000000]">Bước 1: Diện tích xung quanh (S<sub>xq</sub>)</span>
+              <span class="text-[11px] font-bold text-[#000000] tabular-nums">
+                ${state.piApprox ? `${fmtNum(sxqNum)}` : `${fmtNum(sxqExactCoeff)}π`} cm²
+              </span>
+            </div>
+            <p class="text-[11px] text-[#525252] leading-relaxed">
+              ${state.piApprox
+                ? `C = 2 × 3,14 × ${fmtNum(r)} = ${fmtNum(circNum)} cm<br/>S<sub>xq</sub> = C × h = 2 × 3,14 × ${fmtNum(r)} × ${fmtNum(h)} = <strong class="text-[#000000]">${fmtNum(sxqNum)} cm²</strong>`
+                : `S<sub>xq</sub> = C × h = 2πrh = 2π × ${fmtNum(r)} × ${fmtNum(h)} = <strong class="text-[#000000]">${fmtNum(sxqExactCoeff)}π cm²</strong>`}
+            </p>
+          </div>
+
+          <div data-hl="bases" class="step-card rounded-lg border border-[#d4d4d4] bg-[#fafafa] p-3 ${hl === 'bases' ? 'active-highlight' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-[#000000]">Bước 2: Diện tích hai đáy (2 × S<sub>đáy</sub>)</span>
+              <span class="text-[11px] font-bold text-[#000000] tabular-nums">
+                ${state.piApprox ? `${fmtNum(sDay2Num)}` : `${fmtNum(sDay2ExactCoeff)}π`} cm²
+              </span>
+            </div>
+            <p class="text-[11px] text-[#525252] leading-relaxed">
+              ${state.piApprox
+                ? `S<sub>đáy</sub> = π × r² = 3,14 × ${fmtNum(r)} × ${fmtNum(r)} = ${fmtNum(sDay1Num)} cm²<br/>2 × S<sub>đáy</sub> = 2 × ${fmtNum(sDay1Num)} = <strong class="text-[#000000]">${fmtNum(sDay2Num)} cm²</strong>`
+                : `2 × S<sub>đáy</sub> = 2πr² = 2π × ${fmtNum(r)}² = <strong class="text-[#000000]">${fmtNum(sDay2ExactCoeff)}π cm²</strong>`}
+            </p>
+          </div>
+
+          <div data-hl="all" class="step-card rounded-lg border border-[#d4d4d4] bg-white p-3 ${hl === 'all' ? 'active-highlight' : ''}">
+            <div class="text-xs font-bold text-[#000000] mb-1">Bước 3: Diện tích toàn phần (S<sub>tp</sub>)</div>
+            <p class="text-[11px] text-[#525252] mb-1.5">
+              S<sub>tp</sub> = S<sub>xq</sub> + 2 × S<sub>đáy</sub> = ${state.piApprox
+                ? `${fmtNum(sxqNum)} + ${fmtNum(sDay2Num)}`
+                : `${fmtNum(sxqExactCoeff)}π + ${fmtNum(sDay2ExactCoeff)}π`}
+            </p>
+            <div class="rounded-md bg-[#171717] text-white px-3 py-1.5 flex items-center justify-between">
+              <span class="text-xs font-semibold">Kết quả S<sub>tp</sub></span>
+              <span class="text-sm font-extrabold tabular-nums">
+                ${state.piApprox ? `${fmtNum(stpNum)} cm²` : `${fmtNum(stpExactCoeff)}π cm²`}
+              </span>
+            </div>
+          </div>
+        `;
+        noteEl.innerHTML = `<strong>Bản chất hình học:</strong> Khi cắt dọc mặt xung quanh (đường viền đen) và duỗi phẳng, ta được <strong>hình chữ nhật</strong> có chiều dài đúng bằng <strong>chu vi đáy</strong> (C = ${state.piApprox ? fmtNum(circNum) : `${fmtNum(2 * r)}π`} cm) và chiều rộng bằng chiều cao <em>h</em>.`;
+      }
+
+      // Nhấn vào từng bước để highlight trực tiếp trên 3D
+      stepsEl.querySelectorAll('.step-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.highlight = card.dataset.hl;
+          applyMaterialState();
+          renderHighlightChips();
+          renderCalculations();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. GẮN SỰ KIỆN GIAO DIỆN
+    // =========================================================================
+    function updateUnfoldUI() {
+      const pct = Math.round(state.t * 100);
+      document.getElementById('unfold-percent').textContent = `${pct}%`;
+      document.getElementById('unfold-slider').value = state.t;
+
+      const statusEl = document.getElementById('unfold-status');
+      if (state.t <= 0.02) statusEl.textContent = 'Khối 3D kín';
+      else if (state.t >= 0.98) statusEl.textContent = 'Khai triển phẳng 2D';
+      else statusEl.textContent = 'Đang mở...';
+
+      const playIcon = document.getElementById('play-icon');
+      const playText = document.getElementById('play-text');
+      if (state.playing) {
+        playIcon.textContent = '⏸';
+        playText.textContent = 'Tạm dừng';
+      } else {
+        playIcon.textContent = '▶';
+        playText.textContent = state.t >= 0.98 ? 'Gấp lại' : 'Khai triển';
+      }
+    }
+
+    document.querySelectorAll('.shape-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shape-tab').forEach((b) => {
+          b.className = 'shape-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-transparent text-[#404040] hover:bg-[#e5e5e5]';
+        });
+        btn.className = 'shape-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-[#171717] text-white';
+        state.shape = btn.dataset.shape;
+        state.highlight = 'all';
+        renderSliders();
+        rebuildCurrentShape();
+        setCameraPreset('iso');
+      });
+    });
+
+    document.getElementById('play-btn').addEventListener('click', () => {
+      if (state.playing) {
+        state.playing = false;
+      } else {
+        state.playing = true;
+        if (state.t >= 0.98) state.playDir = -1;
+        else if (state.t <= 0.02) state.playDir = 1;
+      }
+      updateUnfoldUI();
+    });
+
+    document.getElementById('unfold-slider').addEventListener('input', (e) => {
+      state.playing = false;
+      state.t = parseFloat(e.target.value);
+      updateUnfoldFn(state.t);
+      updateUnfoldUI();
+    });
+
+    document.querySelectorAll('.t-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.playing = false;
+        state.t = parseFloat(btn.dataset.t);
+        updateUnfoldFn(state.t);
+        updateUnfoldUI();
+      });
+    });
+
+    document.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+    });
+
+    document.getElementById('chk-transparent').addEventListener('change', (e) => {
+      state.transparent = e.target.checked;
+      applyMaterialState();
+    });
+
+    document.getElementById('chk-labels').addEventListener('change', (e) => {
+      state.showLabels = e.target.checked;
+    });
+
+    document.getElementById('pi-approx-btn').addEventListener('click', () => {
+      state.piApprox = true;
+      document.getElementById('pi-approx-btn').className = 'px-2 py-1 rounded text-[10px] font-bold bg-[#171717] text-white transition-colors';
+      document.getElementById('pi-exact-btn').className = 'px-2 py-1 rounded text-[10px] font-bold text-[#404040] hover:text-[#000000] transition-colors';
+      rebuildCurrentShape();
+    });
+
+    document.getElementById('pi-exact-btn').addEventListener('click', () => {
+      state.piApprox = false;
+      document.getElementById('pi-exact-btn').className = 'px-2 py-1 rounded text-[10px] font-bold bg-[#171717] text-white transition-colors';
+      document.getElementById('pi-approx-btn').className = 'px-2 py-1 rounded text-[10px] font-bold text-[#404040] hover:text-[#000000] transition-colors';
+      rebuildCurrentShape();
+    });
+
+    // Thu gọn / mở rộng bảng bên phải
+    const sidePanel = document.getElementById('side-panel');
+    let panelOpen = window.innerWidth >= 768;
+    function syncPanelVisibility() {
+      if (panelOpen) {
+        sidePanel.style.transform = 'translateX(0)';
+        sidePanel.style.opacity = '1';
+        sidePanel.style.pointerEvents = 'auto';
+        document.getElementById('toggle-panel-text').textContent = 'Ẩn bảng';
+      } else {
+        sidePanel.style.transform = 'translateX(115%)';
+        sidePanel.style.opacity = '0';
+        sidePanel.style.pointerEvents = 'none';
+        document.getElementById('toggle-panel-text').textContent = 'Bảng tính';
+      }
+    }
+    document.getElementById('toggle-panel-btn').addEventListener('click', () => {
+      panelOpen = !panelOpen;
+      syncPanelVisibility();
+    });
+    syncPanelVisibility();
+
+    // =========================================================================
+    // 8. VÒNG LẶP RENDER & RESIZE
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (state.playing) {
+        state.t += state.playDir * dt * 0.34;
+        if (state.t >= 1) {
+          state.t = 1;
+          state.playing = false;
+        } else if (state.t <= 0) {
+          state.t = 0;
+          state.playing = false;
+        }
+        updateUnfoldFn(state.t);
+        updateUnfoldUI();
+      }
+
+      updateCamera(dt);
+      renderer.render(scene, camera);
+      updateLabelsPosition();
+    }
+
+    // Khởi chạy ứng dụng
+    window.onload = function () {
+      renderSliders();
+      rebuildCurrentShape();
+      updateUnfoldUI();
+      setCameraPreset('iso');
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
