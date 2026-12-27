@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mô Hình 3D Meme 67 — Kéo Lưỡi Tương Tác</title>
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;1,700&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080506;
+      --accent-red: #ff1e1e;
+      --accent-red-dark: #9e0000;
+      --diamond: #38e8ff;
+      --glass-bg: rgba(16, 12, 14, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      z-index: 1;
+    }
+
+    #canvas-container.dragging-tongue {
+      cursor: grabbing !important;
+    }
+
+    #canvas-container.hover-tongue {
+      cursor: grab !important;
+    }
+
+    /* Lớp phủ vignette & hạt phim phonk */
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 82%, rgba(0, 0, 0, 0.92) 100%);
+    }
+
+    #grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.14;
+      mix-blend-mode: overlay;
+      background-repeat: repeat;
+      transition: opacity 0.25s ease;
+    }
+
+    #grain-overlay.hidden {
+      opacity: 0;
+    }
+
+    /* Banner dòng chữ bắt buộc */
+    .meme-banner-wrap {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: min(94vw, 760px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .meme-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(20, 8, 10, 0.88), rgba(10, 14, 22, 0.84));
+      border: 1.5px solid rgba(255, 45, 45, 0.6);
+      box-shadow:
+        0 0 24px rgba(255, 24, 24, 0.28),
+        0 0 12px rgba(56, 232, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .meme-text {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.95rem, 2.8vw, 1.48rem);
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow:
+        0 0 8px rgba(255, 30, 30, 0.85),
+        0 2px 0 rgba(120, 0, 0, 0.95),
+        0 0 18px rgba(56, 232, 255, 0.35);
+    }
+
+    .diamond-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(56, 232, 255, 0.9));
+      animation: diamondPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes diamondPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(6deg); }
+    }
+
+    /* Gợi ý thao tác */
+    .hint-pill {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 14;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(12, 10, 12, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      color: rgba(244, 244, 246, 0.88);
+      white-space: nowrap;
+      pointer-events: none;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bảng điều khiển kính mờ */
+    .control-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 54px;
+      z-index: 20;
+      width: 292px;
+      max-width: calc(100vw - 32px);
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    .panel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 10px var(--accent-red);
+    }
+
+    .toggle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .panel-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-panel.collapsed .panel-body {
+      display: none;
+    }
+
+    .control-panel.collapsed .panel-header {
+      border-bottom: none;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .slider-value {
+      font-weight: 800;
+      color: #ff4a4a;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff8282, #e01212);
+      border: 2px solid #fff;
+      box-shadow: 0 0 12px rgba(255, 30, 30, 0.85);
+      cursor: grab;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff8282, #e01212);
+      border: 2px solid #fff;
+      box-shadow: 0 0 12px rgba(255, 30, 30, 0.85);
+      cursor: grab;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ui-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4f4f6;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .ui-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .ui-btn.active {
+      background: linear-gradient(135deg, rgba(255, 30, 30, 0.85), rgba(165, 0, 0, 0.85));
+      border-color: rgba(255, 110, 110, 0.75);
+      box-shadow: 0 0 14px rgba(255, 24, 24, 0.45);
+      color: #fff;
+    }
+
+    .switch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #d4d4d8;
+      cursor: pointer;
+    }
+
+    .switch-row input {
+      accent-color: #ff2626;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Fallback khi không hỗ trợ WebGL */
+    #webgl-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #0b0809;
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .meme-banner-wrap {
+        top: 10px;
+      }
+      .meme-banner {
+        padding: 8px 14px;
+        gap: 7px;
+      }
+      .control-panel {
+        right: 12px;
+        bottom: 48px;
+        width: 268px;
+      }
+      .hint-pill {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+        bottom: 10px;
+      }
+    }
+  </style>
+
+  <!-- Import map Three.js 0.160.0 ổn định -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container" aria-label="Mô hình 3D meme 67"></div>
+  <div id="vignette"></div>
+  <div id="grain-overlay"></div>
+
+  <!-- Banner chữ tiếng Việt bắt buộc -->
+  <div class="meme-banner-wrap">
+    <div class="meme-banner">
+      <svg class="diamond-badge" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L2 9.5L12 22L22 9.5L12 2Z" fill="#38e8ff" fill-opacity="0.28" stroke="#7ef4ff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M2 9.5H22M12 2L8.5 9.5L12 22L15.5 9.5L12 2Z" stroke="#d8fbff" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <div class="meme-text">được trên 7 điểm văn thường 200KC</div>
+      <svg class="diamond-badge" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L2 9.5L12 22L22 9.5L12 2Z" fill="#38e8ff" fill-opacity="0.28" stroke="#7ef4ff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M2 9.5H22M12 2L8.5 9.5L12 22L15.5 9.5L12 2Z" stroke="#d8fbff" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Bảng điều khiển kính mờ -->
+  <aside id="control-panel" class="control-panel">
+    <div class="panel-header" id="panel-header">
+      <div class="panel-title">
+        <span class="panel-dot"></span>
+        <span>Điều khiển mô hình 67</span>
+      </div>
+      <button type="button" class="toggle-btn" id="panel-toggle-btn" title="Thu gọn / Mở rộng">−</button>
+    </div>
+    <div class="panel-body">
+      <div class="slider-group">
+        <div class="slider-label-row">
+          <label for="tongue-slider">Kéo lưỡi</label>
+          <span id="tongue-percent" class="slider-value">0%</span>
+        </div>
+        <input type="range" id="tongue-slider" min="0" max="150" value="0" step="1" />
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" class="ui-btn" id="btn-in">Thụt vào</button>
+        <button type="button" class="ui-btn" id="btn-out">Thè ra</button>
+        <button type="button" class="ui-btn" id="btn-wiggle">Ngoáy lưỡi</button>
+        <button type="button" class="ui-btn active" id="btn-lock">Khóa vị trí</button>
+      </div>
+
+      <div class="switch-list">
+        <label class="switch-row">
+          <span>Rung & âm thanh bass/lò xo</span>
+          <input type="checkbox" id="chk-audio" />
+        </label>
+        <label class="switch-row">
+          <span>Hiệu ứng hạt phim</span>
+          <input type="checkbox" id="chk-grain" checked />
+        </label>
+      </div>
+
+      <button type="button" class="ui-btn" id="btn-reset">↺ Đặt lại góc nhìn</button>
+    </div>
+  </aside>
+
+  <div class="hint-pill">Chạm giữ lưỡi để kéo ra/vào &amp; lắc • Kéo nền để xoay 360°</div>
+
+  <div id="webgl-error">
+    <h2>Thiết bị của bạn không hỗ trợ WebGL</h2>
+    <p>Vui lòng cập nhật trình duyệt hoặc bật tăng tốc phần cứng (Hardware Acceleration) để xem mô hình 3D này.</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // Kiểm tra WebGL trước khi khởi tạo
+    const container = document.getElementById('canvas-container');
+    function hasWebGL() {
+      try {
+        const c = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    if (!hasWebGL()) {
+      document.getElementById('webgl-error').style.display = 'flex';
+      throw new Error('WebGL không được hỗ trợ');
+    }
+
+    // ==================== HẠT PHIM (CSS OVERLAY PROCEDURAL) ====================
+    function generateGrainOverlay() {
+      const c = document.createElement('canvas');
+      c.width = 180;
+      c.height = 180;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(c.width, c.height);
+      const data = img.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const v = Math.random() * 255;
+        data[i] = v;
+        data[i + 1] = v;
+        data[i + 2] = v;
+        data[i + 3] = 190;
+      }
+      ctx.putImageData(img, 0, 0);
+      document.getElementById('grain-overlay').style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+    }
+    generateGrainOverlay();
+
+    // ==================== PROCEDURAL TEXTURES ====================
+    // 1. Da xám đen / chì với grain nhiễu phong cách phonk
+    function createSkinTextures() {
+      const size = 512;
+      const colorCanvas = document.createElement('canvas');
+      colorCanvas.width = size;
+      colorCanvas.height = size;
+      const cCtx = colorCanvas.getContext('2d');
+
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = size;
+      bumpCanvas.height = size;
+      const bCtx = bumpCanvas.getContext('2d');
+
+      cCtx.fillStyle = '#24282e';
+      cCtx.fillRect(0, 0, size, size);
+      bCtx.fillStyle = '#808080';
+      bCtx.fillRect(0, 0, size, size);
+
+      const cImg = cCtx.getImageData(0, 0, size, size);
+      const bImg = bCtx.getImageData(0, 0, size, size);
+      for (let i = 0; i < cImg.data.length; i += 4) {
+        const n = (Math.random() - 0.5) * 42;
+        const fine = (Math.random() - 0.5) * 28;
+        const base = 36 + n * 0.55;
+        cImg.data[i] = Math.max(12, Math.min(82, base));
+        cImg.data[i + 1] = Math.max(14, Math.min(86, base + 2));
+        cImg.data[i + 2] = Math.max(18, Math.min(92, base + 6));
+        cImg.data[i + 3] = 255;
+
+        const bv = Math.max(0, Math.min(255, 128 + fine * 2.4 + n * 1.1));
+        bImg.data[i] = bv;
+        bImg.data[i + 1] = bv;
+        bImg.data[i + 2] = bv;
+        bImg.data[i + 3] = 255;
+      }
+      cCtx.putImageData(cImg, 0, 0);
+      bCtx.putImageData(bImg, 0, 0);
+
+      // Vết xước và mảng tối nhẹ tạo độ gai góc
+      for (let i = 0; i < 65; i++) {
+        cCtx.strokeStyle = `rgba(255,255,255,${Math.random() * 0.05})`;
+        cCtx.lineWidth = 0.6 + Math.random() * 1.4;
+        cCtx.beginPath();
+        const x = Math.random() * size;
+        const y = Math.random() * size;
+        cCtx.moveTo(x, y);
+        cCtx.lineTo(x + (Math.random() - 0.5) * 60, y + (Math.random() - 0.5) * 40);
+        cCtx.stroke();
+      }
+
+      const map = new THREE.CanvasTexture(colorCanvas);
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(2, 2);
+      map.colorSpace = THREE.SRGBColorSpace;
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+      bumpMap.repeat.set(2, 2);
+
+      return { map, bumpMap };
+    }
+
+    // 2. Texture lưỡi ướt đỏ hồng với gai lưỡi & rãnh giữa
+    function createTongueTextures() {
+      const w = 512, h = 512;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#6e0c1f');
+      grad.addColorStop(0.3, '#b81736');
+      grad.addColorStop(0.75, '#d82d4a');
+      grad.addColorStop(1, '#e8415c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Rãnh giữa lưỡi tối màu hơn
+      const groove = ctx.createLinearGradient(w * 0.42, 0, w * 0.58, 0);
+      groove.addColorStop(0, 'rgba(60, 0, 15, 0)');
+      groove.addColorStop(0.5, 'rgba(60, 0, 15, 0.55)');
+      groove.addColorStop(1, 'rgba(60, 0, 15, 0)');
+      ctx.fillStyle = groove;
+      ctx.fillRect(w * 0.4, 0, w * 0.2, h);
+
+      const bump = document.createElement('canvas');
+      bump.width = w; bump.height = h;
+      const bCtx = bump.getContext('2d');
+      bCtx.fillStyle = '#7a7a7a';
+      bCtx.fillRect(0, 0, w, h);
+
+      // Gai lưỡi (papillae)
+      for (let i = 0; i < 4800; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const r = 1.0 + Math.random() * 2.4;
+        bCtx.fillStyle = Math.random() > 0.35 ? 'rgba(230,230,230,0.45)' : 'rgba(60,60,60,0.4)';
+        bCtx.beginPath();
+        bCtx.arc(x, y, r, 0, Math.PI * 2);
+        bCtx.fill();
+
+        if (Math.random() > 0.65) {
+          ctx.fillStyle = `rgba(255, 160, 175, ${Math.random() * 0.14})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const map = new THREE.CanvasTexture(c);
+      map.colorSpace = THREE.SRGBColorSpace;
+      const bumpMap = new THREE.CanvasTexture(bump);
+      return { map, bumpMap };
+    }
+
+    // 3. Texture mắt phát sáng trắng với đồng tử khe dọc mờ
+    function createEyeTexture() {
+      const s = 256;
+      const c = document.createElement('canvas');
+      c.width = s; c.height = s;
+      const ctx = c.getContext('2d');
+
+      const rad = ctx.createRadialGradient(s / 2, s / 2, s * 0.05, s / 2, s / 2, s * 0.5);
+      rad.addColorStop(0, '#ffffff');
+      rad.addColorStop(0.55, '#f2f8ff');
+      rad.addColorStop(0.88, '#c8d6e6');
+      rad.addColorStop(1, '#586470');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, s, s);
+
+      // Đồng tử khe dọc mờ
+      ctx.save();
+      ctx.translate(s / 2, s / 2);
+      const slit = ctx.createLinearGradient(-10, 0, 10, 0);
+      slit.addColorStop(0, 'rgba(130, 140, 155, 0)');
+      slit.addColorStop(0.5, 'rgba(105, 115, 130, 0.72)');
+      slit.addColorStop(1, 'rgba(130, 140, 155, 0)');
+      ctx.fillStyle = slit;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 10, 58, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // 4. Glow sprite mềm cho mắt
+    function createGlowSpriteTexture(colorHex) {
+      const s = 128;
+      const c = document.createElement('canvas');
+      c.width = s; c.height = s;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
+      g.addColorStop(0, colorHex);
+      g.addColorStop(0.35, 'rgba(255,255,255,0.45)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, s, s);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // 5. Texture nền phonk: halftone số "6" đỏ đen + chữ "F" / "X" kim loại bạc
+    function createBackdropTexture() {
+      const w = 1024, h = 768;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#080405';
+      ctx.fillRect(0, 0, w, h);
+
+      // Lặp lại số "6" đỏ nghiêng kiểu halftone hai bên
+      ctx.save();
+      for (let row = -1; row < 8; row++) {
+        for (let col = -1; col < 10; col++) {
+          const x = col * 125 + (row % 2) * 55;
+          const y = row * 120 + 60;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(-0.22);
+          ctx.font = '900 112px "Oswald", Impact, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba(175, 10, 18, 0.42)';
+          ctx.fillText('6', 0, 0);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+
+      // Lớp phủ chấm halftone tối
+      ctx.fillStyle = 'rgba(5, 3, 4, 0.42)';
+      for (let y = 0; y < h; y += 8) {
+        for (let x = 0; x < w; x += 8) {
+          if ((x + y) % 16 === 0) {
+            ctx.beginPath();
+            ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Chữ kim loại bạc xước mờ "F" bên trái và "X" bên phải
+      const drawMetalChar = (ch, x, y, size) => {
+        ctx.save();
+        ctx.translate(x, y);
+        const grad = ctx.createLinearGradient(0, -size * 0.5, 0, size * 0.5);
+        grad.addColorStop(0, 'rgba(210, 216, 224, 0.42)');
+        grad.addColorStop(0.45, 'rgba(70, 74, 82, 0.25)');
+        grad.addColorStop(0.65, 'rgba(190, 198, 206, 0.38)');
+        grad.addColorStop(1, 'rgba(35, 38, 44, 0.32)');
+        ctx.font = `900 ${size}px "Oswald", Impact, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = grad;
+        ctx.fillText(ch, 0, 0);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.strokeText(ch, 0, 0);
+        ctx.restore();
+      };
+
+      drawMetalChar('F', w * 0.17, h * 0.48, 520);
+      drawMetalChar('X', w * 0.83, h * 0.48, 520);
+
+      // Gradient tối trung tâm để làm nổi bật nhân vật 3D
+      const centerGrad = ctx.createRadialGradient(w / 2, h / 2, 110, w / 2, h / 2, w * 0.55);
+      centerGrad.addColorStop(0, 'rgba(8, 4, 5, 0.65)');
+      centerGrad.addColorStop(0.55, 'rgba(8, 4, 5, 0.25)');
+      centerGrad.addColorStop(1, 'rgba(4, 2, 3, 0.92)');
+      ctx.fillStyle = centerGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // 6. Texture chữ "67" đỏ rực kiểu gothic/distressed
+    function create67Texture() {
+      const w = 512, h = 512;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      const grad = ctx.createLinearGradient(0, 90, 0, 420);
+      grad.addColorStop(0, '#ff3a3a');
+      grad.addColorStop(0.5, '#ff0e0e');
+      grad.addColorStop(1, '#990000');
+
+      ctx.save();
+      ctx.font = '900 320px "Oswald", Impact, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(255, 16, 16, 0.95)';
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = grad;
+      ctx.fillText('67', w / 2, h / 2 + 12);
+
+      // Viền sắc cạnh nhẹ
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(255, 110, 110, 0.55)';
+      ctx.strokeText('67', w / 2, h / 2 + 12);
+      ctx.restore();
+
+      // Vết xước distressed nhẹ
+      ctx.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 45; i++) {
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.fillRect(
+          Math.random() * w,
+          Math.random() * h,
+          1 + Math.random() * 5,
+          1 + Math.random() * 3
+        );
+      }
+      ctx.globalCompositeOperation = 'source-over';
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // ==================== KHỞI TẠO SCENE, CAMERA, RENDERER ====================
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x080506);
+    scene.fog = new THREE.FogExp2(0x080506, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 80);
+    const defaultCamPos = new THREE.Vector3(0, 0.05, 8.6);
+    const defaultTarget = new THREE.Vector3(0, -0.35, 0);
+    camera.position.copy(defaultCamPos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(defaultTarget);
+    controls.minDistance = 4.2;
+    controls.maxDistance = 15;
+    controls.minPolarAngle = Math.PI * 0.22;
+    controls.maxPolarAngle = Math.PI * 0.78;
+    controls.minAzimuthAngle = -Math.PI * 0.48;
+    controls.maxAzimuthAngle = Math.PI * 0.48;
+
+    // ==================== HỆ THỐNG ÁNH SÁNG PHONK ====================
+    const ambient = new THREE.AmbientLight(0x282c34, 1.35);
+    scene.add(ambient);
+
+    // Ánh sáng chính hơi lạnh phía trên trước
+    const keyLight = new THREE.DirectionalLight(0xdce6f5, 2.2);
+    keyLight.position.set(1.2, 4.5, 5.5);
+    scene.add(keyLight);
+
+    // Rim light trắng gắt phía sau đỉnh đầu & hai vai (đúng chất ảnh gốc)
+    const rimTop = new THREE.SpotLight(0xffffff, 18, 22, Math.PI * 0.38, 0.4, 1.2);
+    rimTop.position.set(0, 5.8, -2.5);
+    rimTop.target.position.set(0, 0.2, 0);
+    scene.add(rimTop, rimTop.target);
+
+    const rimLeft = new THREE.DirectionalLight(0xffffff, 3.8);
+    rimLeft.position.set(-5.8, 1.8, -2.6);
+    scene.add(rimLeft);
+
+    const rimRight = new THREE.DirectionalLight(0xffffff, 3.8);
+    rimRight.position.set(5.8, 1.8, -2.6);
+    scene.add(rimRight);
+
+    // Ánh sáng đỏ rực hắt từ bên trong miệng (từ số "67")
+    const mouthRedLight = new THREE.PointLight(0xff1414, 7.5, 7.5, 1.6);
+    mouthRedLight.position.set(0, -0.58, 0.65);
+    scene.add(mouthRedLight);
+
+    // ==================== BỐI CẢNH NỀN & HẠT BỤI ====================
+    const backdropGeo = new THREE.PlaneGeometry(24, 18);
+    const backdropMat = new THREE.MeshBasicMaterial({
+      map: createBackdropTexture(),
+      depthWrite: false
+    });
+    const backdrop = new THREE.Mesh(backdropGeo, backdropMat);
+    backdrop.position.set(0, -0.2, -7.2);
+    scene.add(backdrop);
+
+    // Các hạt bụi/tàn lửa đỏ và xám lơ lửng
+    const particleCount = 110;
+    const pPos = new Float32Array(particleCount * 3);
+    const pCol = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 14;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1.2;
+      const isRed = Math.random() > 0.45;
+      pCol[i * 3] = isRed ? 1.0 : 0.72;
+      pCol[i * 3 + 1] = isRed ? 0.16 : 0.74;
+      pCol[i * 3 + 2] = isRed ? 0.18 : 0.78;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+    const pMat = new THREE.PointsMaterial({
+      size: 0.085,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // ==================== VẬT LIỆU DÙNG CHUNG ====================
+    const skinTex = createSkinTextures();
+    const skinMat = new THREE.MeshStandardMaterial({
+      map: skinTex.map,
+      bumpMap: skinTex.bumpMap,
+      bumpScale: 0.065,
+      roughness: 0.82,
+      metalness: 0.14
+    });
+
+    const darkMat = new THREE.MeshStandardMaterial({
+      color: 0x16181c,
+      bumpMap: skinTex.bumpMap,
+      bumpScale: 0.04,
+      roughness: 0.9,
+      metalness: 0.08
+    });
+
+    const hairMat = new THREE.MeshStandardMaterial({
+      color: 0x101216,
+      roughness: 0.46,
+      metalness: 0.22
+    });
+
+    // Men răng trắng xám ánh ngũ sắc (iridescent) nhẹ
+    const toothMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe6eaf0,
+      roughness: 0.22,
+      metalness: 0.06,
+      iridescence: 0.65,
+      iridescenceIOR: 1.35,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.18
+    });
+
+    // ==================== DỰNG MÔ HÌNH 3D NHÂN VẬT MEME "67" ====================
+    const headRoot = new THREE.Group();
+    scene.add(headRoot);
+
+    // 1. Khối sọ & khuôn mặt kéo dài
+    const cranium = new THREE.Mesh(new THREE.SphereGeometry(1.52, 36, 28), skinMat);
+    cranium.scale.set(0.95, 1.15, 0.92);
+    cranium.position.set(0, 0.88, -0.1);
+    headRoot.add(cranium);
+
+    // Gò má căng hai bên
+    [-1, 1].forEach((side) => {
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.68, 24, 18), skinMat);
+      cheek.scale.set(0.75, 1.55, 0.82);
+      cheek.position.set(side * 1.02, -0.22, 0.56);
+      cheek.rotation.z = side * -0.14;
+      headRoot.add(cheek);
+
+      // Xương hàm dưới kéo dài
+      const jawSide = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 2.35, 16), skinMat);
+      jawSide.position.set(side * 0.88, -1.18, 0.55);
+      jawSide.rotation.z = side * -0.12;
+      headRoot.add(jawSide);
+
+      // Lông mày nhíu kịch tính
+      const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.68, 8, 12), skinMat);
+      brow.position.set(side * 0.56, 1.24, 1.18);
+      brow.rotation.z = Math.PI / 2 + side * 0.24;
+      brow.rotation.y = side * -0.22;
+      headRoot.add(brow);
+    });
+
+    // Cằm kéo dài dưới miệng
+    const chin = new THREE.Mesh(new THREE.SphereGeometry(0.66, 24, 18), skinMat);
+    chin.scale.set(1.15, 0.85, 0.85);
+    chin.position.set(0, -2.28, 0.58);
+    headRoot.add(chin);
+
+    // Sống mũi & lỗ mũi tối
+    const noseBridge = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.68, 0.42), skinMat);
+    noseBridge.position.set(0, 0.68, 1.38);
+    noseBridge.rotation.x = -0.28;
+    headRoot.add(noseBridge);
+
+    const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.23, 18, 14), skinMat);
+    noseTip.scale.set(1.22, 0.72, 0.92);
+    noseTip.position.set(0, 0.42, 1.54);
+    headRoot.add(noseTip);
+
+    [-1, 1].forEach((side) => {
+      const nostrilWing = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), skinMat);
+      nostrilWing.position.set(side * 0.22, 0.36, 1.44);
+      headRoot.add(nostrilWing);
+
+      const nostrilHole = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075, 10, 10),
+        new THREE.MeshBasicMaterial({ color: 0x050304 })
+      );
+      nostrilHole.position.set(side * 0.14, 0.32, 1.52);
+      headRoot.add(nostrilHole);
+    });
+
+    // 2. Đôi mắt phát sáng trắng + halo glow
+    const eyeTex = createEyeTexture();
+    const eyeMat = new THREE.MeshBasicMaterial({ map: eyeTex });
+    const glowTex = createGlowSpriteTexture('rgba(255, 255, 255, 0.95)');
+
+    [-1, 1].forEach((side) => {
+      // Hốc mắt tối sâu
+      const socket = new THREE.Mesh(
+        new THREE.SphereGeometry(0.36, 18, 14),
+        new THREE.MeshBasicMaterial({ color: 0x070709 })
+      );
+      socket.scale.set(1.18, 0.78, 0.6);
+      socket.position.set(side * 0.56, 0.96, 1.12);
+      headRoot.add(socket);
+
+      // Nhãn cầu phát sáng
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), eyeMat);
+      eye.scale.set(1.25, 0.76, 0.65);
+      eye.position.set(side * 0.56, 0.96, 1.24);
+      headRoot.add(eye);
+
+      // Hào quang mắt
+      const halo = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: glowTex,
+          color: 0xe6f2ff,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      halo.scale.set(1.15, 0.85, 1);
+      halo.position.set(side * 0.56, 0.96, 1.48);
+      headRoot.add(halo);
+    });
+
+    // 3. Mái tóc xù lượn sóng hai bên vểnh phồng
+    const hairGroup = new THREE.Group();
+    headRoot.add(hairGroup);
+
+    // Chỏm tóc chính trên đỉnh đầu
+    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(1.66, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+    hairCap.scale.set(1.06, 1.06, 1.02);
+    hairCap.position.set(0, 0.96, -0.14);
+    hairGroup.add(hairCap);
+
+    // Dải tóc mái trước trán và hai mai tóc vểnh phồng sang trái/phải
+    const addHairStrand = (pts, radius) => {
+      const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+      const geo = new THREE.TubeGeometry(curve, 18, radius, 10, false);
+      const mesh = new THREE.Mesh(geo, hairMat);
+      hairGroup.add(mesh);
+    };
+
+    // Tóc mái phía trước lượn sóng
+    for (let i = -3; i <= 3; i++) {
+      const x = i * 0.34;
+      addHairStrand([
+        [x * 0.5, 2.38, 0.25],
+        [x * 0.85, 1.92, 1.05],
+        [x * 1.02, 1.42 + Math.abs(i) * 0.04, 1.24 - Math.abs(i) * 0.08],
+        [x * 0.92, 1.28 + Math.abs(i) * 0.06, 1.08 - Math.abs(i) * 0.1]
+      ], 0.19 - Math.abs(i) * 0.01);
+    }
+
+    // Hai bên mai tóc xù vểnh sang hai phía giống ảnh gốc
+    [-1, 1].forEach((side) => {
+      for (let i = 0; i < 6; i++) {
+        const yOff = i * 0.24;
+        addHairStrand([
+          [side * 0.95, 2.0 - yOff * 0.4, 0.2 - i * 0.12],
+          [side * 1.55, 1.38 - yOff * 0.42, 0.15 - i * 0.1],
+          [side * (2.05 + (i % 2) * 0.22), 0.72 - yOff * 0.25, 0.08 - i * 0.08],
+          [side * (2.25 + (i % 2) * 0.18), 0.92 - yOff * 0.28, -0.05 - i * 0.08]
+        ], 0.22);
+      }
+      // Lọn tóc sau gáy
+      for (let i = 0; i < 4; i++) {
+        addHairStrand([
+          [side * (0.45 + i * 0.28), 2.15, -0.85],
+          [side * (0.65 + i * 0.34), 1.0, -1.32],
+          [side * (0.78 + i * 0.32), -0.15, -1.12]
+        ], 0.26);
+      }
+    });
+
+    // 4. Áo hoodie & hai vai
+    const bodyGroup = new THREE.Group();
+    headRoot.add(bodyGroup);
+
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 2.35, 2.1, 28), darkMat);
+    torso.scale.set(1.25, 1.0, 0.65);
+    torso.position.set(0, -2.55, -0.22);
+    bodyGroup.add(torso);
+
+    // Mũ hoodie vòng quanh cổ
+    const hoodRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.32, 16, 32), darkMat);
+    hoodRing.rotation.x = Math.PI * 0.42;
+    hoodRing.scale.set(1.18, 0.95, 1.0);
+    hoodRing.position.set(0, -1.75, -0.15);
+    bodyGroup.add(hoodRing);
+
+    // Vai áo phồng hai bên
+    [-1, 1].forEach((side) => {
+      const shoulder = new THREE.Mesh(new THREE.SphereGeometry(1.08, 22, 18), darkMat);
+      shoulder.scale.set(1.12, 1.18, 0.72);
+      shoulder.position.set(side * 1.92, -2.58, -0.18);
+      shoulder.rotation.z = side * -0.22;
+      bodyGroup.add(shoulder);
+    });
+
+    // 5. Khuôn miệng hét siêu dài & khoang miệng sâu đen
+    const mouthCavityGeo = new THREE.CylinderGeometry(0.92, 0.72, 2.85, 28);
+    const mouthCavityMat = new THREE.MeshBasicMaterial({ color: 0x030102, side: THREE.BackSide });
+    const mouthCavity = new THREE.Mesh(mouthCavityGeo, mouthCavityMat);
+    mouthCavity.scale.set(1.0, 1.0, 1.12);
+    mouthCavity.position.set(0, -0.68, 0.42);
+    headRoot.add(mouthCavity);
+
+    // Nền đen sâu phía sau chữ 67 bên trong miệng
+    const mouthBackWall = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.9, 3.0),
+      new THREE.MeshBasicMaterial({ color: 0x020101 })
+    );
+    mouthBackWall.position.set(0, -0.68, -0.12);
+    headRoot.add(mouthBackWall);
+
+    // Viền môi dày xám đen căng quanh khoang miệng hình oval/U cao
+    const lipCurvePts = [];
+    const lipSteps = 40;
+    for (let i = 0; i <= lipSteps; i++) {
+      const a = (i / lipSteps) * Math.PI * 2;
+      const x = Math.sin(a) * 0.92 * (Math.cos(a) < 0 ? 0.86 : 1.0);
+      const y = Math.cos(a) * 1.38 - 0.68;
+      const z = 1.05 - Math.abs(Math.sin(a)) * 0.25;
+      lipCurvePts.push(new THREE.Vector3(x, y, z));
+    }
+    const lipCurve = new THREE.CatmullRomCurve3(lipCurvePts, true);
+    const lips = new THREE.Mesh(new THREE.TubeGeometry(lipCurve, 64, 0.14, 14, true), skinMat);
+    headRoot.add(lips);
+
+    // Hàm răng trên & dưới riêng biệt (men răng trắng xám iridescent)
+    const buildTeethArc = (isUpper) => {
+      const group = new THREE.Group();
+      const count = isUpper ? 14 : 16;
+      const rx = isUpper ? 0.78 : 0.68;
+      const ry = isUpper ? 0.22 : 0.24;
+      const baseY = isUpper ? 0.46 : -1.86;
+
+      for (let i = 0; i < count; i++) {
+        const t = i / (count - 1);
+        const angle = (t - 0.5) * Math.PI * 0.92;
+        const x = Math.sin(angle) * rx;
+        const z = Math.cos(angle) * 0.42 + 0.68;
+        const isFront = Math.abs(t - 0.5) < 0.24;
+        const toothW = isFront ? 0.125 : 0.11;
+        const toothH = isUpper ? (isFront ? 0.28 : 0.24) : (isFront ? 0.26 : 0.22);
+
+        const tooth = new THREE.Mesh(new THREE.BoxGeometry(toothW, toothH, 0.11), toothMat);
+        tooth.position.set(x, baseY + (isUpper ? -Math.abs(t - 0.5) * ry : Math.abs(t - 0.5) * ry), z);
+        tooth.rotation.y = angle * 0.85;
+        tooth.rotation.x = isUpper ? -0.14 : 0.14;
+        group.add(tooth);
+      }
+      return group;
+    };
+    headRoot.add(buildTeethArc(true));
+    headRoot.add(buildTeethArc(false));
+
+    // 6. Chữ 3D "67" đỏ rực bên trong miệng (xếp nhiều lớp tạo độ dày 3D thực)
+    const text67Group = new THREE.Group();
+    const tex67 = create67Texture();
+    const layerCount = 8;
+    for (let i = 0; i < layerCount; i++) {
+      const isFront = i === layerCount - 1;
+      const mat = new THREE.MeshBasicMaterial({
+        map: tex67,
+        transparent: true,
+        color: isFront ? 0xff3b3b : 0x8f0000,
+        depthWrite: isFront
+      });
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.72, 1.72), mat);
+      plane.position.z = (i - layerCount / 2) * 0.032;
+      text67Group.add(plane);
+    }
+    text67Group.position.set(0, -0.58, 0.55);
+    headRoot.add(text67Group);
+
+    // 7. CHIẾC LƯỠI 3D BIẾN DẠNG MỀM MẠI + HITBOX KÉO TRỰC TIẾP
+    const tongueTex = createTongueTextures();
+    const tongueMat = new THREE.MeshPhysicalMaterial({
+      map: tongueTex.map,
+      bumpMap: tongueTex.bumpMap,
+      bumpScale: 0.055,
+      roughness: 0.18,
+      metalness: 0.04,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+      emissive: new THREE.Color(0x4a0010),
+      emissiveIntensity: 0.25
+    });
+
+    // Dựng dải lưỡi gồm nhiều đốt hình cầu dẹt mượt mà theo CatmullRomCurve3
+    const tongueSegCount = 26;
+    const tongueSegments = [];
+    const tongueGroup = new THREE.Group();
+    headRoot.add(tongueGroup);
+
+    const segGeo = new THREE.SphereGeometry(0.46, 20, 14);
+    for (let i = 0; i < tongueSegCount; i++) {
+      const m = new THREE.Mesh(segGeo, tongueMat);
+      tongueGroup.add(m);
+      tongueSegments.push(m);
+    }
+
+    // Các hạt bóng nước nhỏ bám trên bề mặt lưỡi khi kéo ra
+    const salivaDots = [];
+    const salivaMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.55
+    });
+    for (let i = 0; i < 6; i++) {
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), salivaMat);
+      tongueGroup.add(dot);
+      salivaDots.push({ mesh: dot, t: 0.35 + i * 0.1, side: (i % 2 === 0 ? 1 : -1) * (0.14 + Math.random() * 0.15) });
+    }
+
+    // Hitbox tàng hình rộng ở đầu lưỡi giúp người dùng dễ bấm/chạm kéo
+    const tongueHitbox = new THREE.Mesh(
+      new THREE.SphereGeometry(0.75, 16, 12),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    headRoot.add(tongueHitbox);
+
+    // ==================== TRẠNG THÁI VẬT LÝ LƯỠI & ÂM THANH ====================
+    const state = {
+      ext: 0,           // 0 -> 1.5 (0% -> 150%)
+      targetExt: 0,
+      extVel: 0,
+      swayX: 0,
+      targetSwayX: 0,
+      swayXVel: 0,
+      swayY: 0,
+      targetSwayY: 0,
+      swayYVel: 0,
+      isDragging: false,
+      isHovering: false,
+      wiggleMode: false,
+      lockPosition: true,
+      audioEnabled: false,
+      grainEnabled: true
+    };
+
+    // Web Audio API tổng hợp âm thanh bass/lò xo nhẹ khi kéo lưỡi
+    let audioCtx = null;
+    let lastSoundTime = 0;
+    function playSpringSound(pitchFactor = 1.0) {
+      if (!state.audioEnabled) return;
+      const now = performance.now();
+      if (now - lastSoundTime < 90) return;
+      lastSoundTime = now;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = 68 + pitchFactor * 115;
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(42, baseFreq * 0.62), audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.16);
+      } catch (e) {
+        // Bỏ qua lỗi audio nếu trình duyệt chặn
+      }
+    }
+
+    // ==================== CẬP NHẬT HÌNH DẠNG LƯỠI 3D ====================
+    function updateTongueGeometry(time) {
+      const e = THREE.MathUtils.clamp(state.ext, 0, 1.55);
+      // Gốc lưỡi neo sâu phía sau hàm dưới
+      const p0 = new THREE.Vector3(0, -1.78, 0.25);
+
+      // Khi thu vào (e=0): cuộn gọn bên trong sàn miệng để lộ rõ số 67
+      const zReach = THREE.MathUtils.lerp(0.62, 3.85, e / 1.0);
+      const droop = Math.pow(Math.max(0, e), 1.35) * 0.88;
+      const sx = state.swayX;
+      const sy = state.swayY;
+
+      const p1 = new THREE.Vector3(sx * 0.18, -1.62 + sy * 0.15 - e * 0.12, 0.68 + e * 0.45);
+      const p2 = new THREE.Vector3(sx * 0.55, -1.68 + sy * 0.45 - droop * 0.45, THREE.MathUtils.lerp(0.76, 2.35, Math.min(1.5, e)));
+      const p3 = new THREE.Vector3(sx, -1.72 + sy - droop + Math.sin(time * 5.2) * (e * 0.03), zReach + Math.max(0, e - 1.0) * 1.15);
+
+      const curve = new THREE.CatmullRomCurve3([p0, p1, p2, p3]);
+      for (let i = 0; i < tongueSegCount; i++) {
+        const t = i / (tongueSegCount - 1);
+        const pt = curve.getPointAt(t);
+        const tan = curve.getTangentAt(t);
+        const seg = tongueSegments[i];
+        seg.position.copy(pt);
+
+        // Độ dày/rộng thon dần tự nhiên về đầu lưỡi
+        const widthFactor = 1.0 - Math.pow(t, 1.8) * 0.28;
+        const heightFactor = 0.42 - t * 0.1;
+        const stretchLen = 0.72 + e * 0.28;
+        seg.scale.set(widthFactor * 1.04, heightFactor, stretchLen);
+        seg.lookAt(pt.clone().add(tan));
+      }
+
+      // Cập nhật các hạt bóng nước trên bề mặt lưỡi
+      salivaDots.forEach((d) => {
+        const pt = curve.getPointAt(d.t);
+        d.mesh.position.set(pt.x + d.side, pt.y + 0.19, pt.z);
+        d.mesh.visible = e > 0.18;
+      });
+
+      // Đặt hitbox tại đầu lưỡi
+      tongueHitbox.position.copy(p3);
+    }
+
+    // ==================== TƯƠNG TÁC KÉO LƯỠI TRỰC TIẾP (RAYCASTING) ====================
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1.2);
+    const dragStartPos = new THREE.Vector2();
+    let dragStartExt = 0;
+
+    function updatePointerNDC(ev) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
+    function checkTongueHit() {
+      raycaster.setFromCamera(pointer, camera);
+      const targets = [tongueHitbox, ...tongueSegments.slice(8)];
+      return raycaster.intersectObjects(targets, false).length > 0;
+    }
+
+    const slider = document.getElementById('tongue-slider');
+    const percentLabel = document.getElementById('tongue-percent');
+
+    function syncSliderUI() {
+      const pct = Math.round(THREE.MathUtils.clamp(state.ext, 0, 1.5) * 100);
+      slider.value = pct;
+      percentLabel.textContent = `${pct}%`;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (ev) => {
+      updatePointerNDC(ev);
+      if (checkTongueHit()) {
+        state.isDragging = true;
+        state.wiggleMode = false;
+        btnWiggle.classList.remove('active');
+        controls.enabled = false;
+        dragStartPos.set(ev.clientX, ev.clientY);
+        dragStartExt = state.ext;
+        container.classList.add('dragging-tongue');
+        tongueMat.emissiveIntensity = 0.52;
+        playSpringSound(state.ext);
+        try {
+          renderer.domElement.setPointerCapture(ev.pointerId);
+        } catch (e) {}
+      }
+    });
+
+    window.addEventListener('pointermove', (ev) => {
+      updatePointerNDC(ev);
+      if (state.isDragging) {
+        const dx = (ev.clientX - dragStartPos.x) / window.innerWidth;
+        const dy = (ev.clientY - dragStartPos.y) / window.innerHeight;
+        // Kéo xuống dưới / ra trước -> thè lưỡi dài hơn
+        state.targetExt = THREE.MathUtils.clamp(dragStartExt + dy * 3.8 + Math.abs(dx) * 0.6, 0, 1.5);
+        state.targetSwayX = THREE.MathUtils.clamp(dx * 5.2, -1.6, 1.6);
+        state.targetSwayY = THREE.MathUtils.clamp(-dy * 1.4, -0.8, 0.8);
+        playSpringSound(state.targetExt);
+      } else {
+        const hit = checkTongueHit();
+        if (hit !== state.isHovering) {
+          state.isHovering = hit;
+          container.classList.toggle('hover-tongue', hit);
+          tongueMat.emissiveIntensity = hit ? 0.42 : 0.25;
+        }
+      }
+    });
+
+    const endDrag = () => {
+      if (!state.isDragging) return;
+      state.isDragging = false;
+      controls.enabled = true;
+      container.classList.remove('dragging-tongue');
+      tongueMat.emissiveIntensity = state.isHovering ? 0.42 : 0.25;
+      // Khi thả tay: nếu không khóa vị trí thì bật lò xo đàn hồi thu vào
+      if (!state.lockPosition) {
+        state.targetExt = 0;
+        playSpringSound(0.2);
+      }
+      state.targetSwayX = 0;
+      state.targetSwayY = 0;
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // ==================== GẮN KẾT UI ĐIỀU KHIỂN ====================
+    const panel = document.getElementById('control-panel');
+    const panelHeader = document.getElementById('panel-header');
+    const toggleBtn = document.getElementById('panel-toggle-btn');
+
+    const togglePanel = () => {
+      panel.classList.toggle('collapsed');
+      toggleBtn.textContent = panel.classList.contains('collapsed') ? '+' : '−';
+    };
+    panelHeader.addEventListener('click', togglePanel);
+
+    slider.addEventListener('input', () => {
+      state.wiggleMode = false;
+      btnWiggle.classList.remove('active');
+      state.targetExt = parseFloat(slider.value) / 100;
+      playSpringSound(state.targetExt);
+    });
+
+    document.getElementById('btn-in').addEventListener('click', () => {
+      state.wiggleMode = false;
+      btnWiggle.classList.remove('active');
+      state.targetExt = 0;
+      playSpringSound(0.1);
+    });
+
+    document.getElementById('btn-out').addEventListener('click', () => {
+      state.wiggleMode = false;
+      btnWiggle.classList.remove('active');
+      state.targetExt = 1.05;
+      playSpringSound(1.0);
+    });
+
+    const btnWiggle = document.getElementById('btn-wiggle');
+    btnWiggle.addEventListener('click', () => {
+      state.wiggleMode = !state.wiggleMode;
+      btnWiggle.classList.toggle('active', state.wiggleMode);
+      playSpringSound(0.8);
+    });
+
+    const btnLock = document.getElementById('btn-lock');
+    btnLock.addEventListener('click', () => {
+      state.lockPosition = !state.lockPosition;
+      btnLock.classList.toggle('active', state.lockPosition);
+      btnLock.textContent = state.lockPosition ? 'Khóa vị trí' : 'Đàn hồi lò xo';
+    });
+
+    document.getElementById('chk-audio').addEventListener('change', (e) => {
+      state.audioEnabled = e.target.checked;
+      if (state.audioEnabled) playSpringSound(0.6);
+    });
+
+    document.getElementById('chk-grain').addEventListener('change', (e) => {
+      state.grainEnabled = e.target.checked;
+      document.getElementById('grain-overlay').classList.toggle('hidden', !state.grainEnabled);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.copy(defaultCamPos);
+      controls.target.copy(defaultTarget);
+      controls.update();
+    });
+
+    // ==================== VÒNG LẶP ANIMATION & VẬT LÝ LÒ XO ====================
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // Chế độ tự động ngoáy lưỡi
+      if (state.wiggleMode && !state.isDragging) {
+        state.targetExt = 0.72 + Math.sin(elapsed * 4.2) * 0.55;
+        state.targetSwayX = Math.sin(elapsed * 7.8) * 0.82;
+        state.targetSwayY = Math.cos(elapsed * 5.6) * 0.24;
+      }
+
+      // Vật lý lò xo (spring physics)
+      const k = state.isDragging ? 180 : 95;
+      const damp = state.isDragging ? 18 : 11;
+
+      state.extVel += (state.targetExt - state.ext) * k * dt;
+      state.extVel *= Math.exp(-damp * dt);
+      state.ext += state.extVel * dt;
+
+      state.swayXVel += (state.targetSwayX - state.swayX) * 110 * dt;
+      state.swayXVel *= Math.exp(-10 * dt);
+      state.swayX += state.swayXVel * dt;
+
+      state.swayYVel += (state.targetSwayY - state.swayY) * 110 * dt;
+      state.swayYVel *= Math.exp(-10 * dt);
+      state.swayY += state.swayYVel * dt;
+
+      updateTongueGeometry(elapsed);
+      if (!state.isDragging) {
+        syncSliderUI();
+      } else {
+        syncSliderUI();
+      }
+
+      // Phản ứng phụ: càng kéo lưỡi xa -> chữ "67" nảy lên & rung mạnh, đèn đỏ rực hơn
+      const pull = THREE.MathUtils.clamp(state.ext, 0, 1.5);
+      const shakeAmt = 0.008 + pull * 0.035;
+      text67Group.position.y = -0.58 + pull * 0.24 + Math.sin(elapsed * 18) * shakeAmt;
+      text67Group.position.x = Math.cos(elapsed * 22) * shakeAmt * 0.65;
+      const scalePulse = 1.0 + Math.sin(elapsed * 8.5) * 0.025 + pull * 0.05;
+      text67Group.scale.set(scalePulse, scalePulse, 1);
+
+      mouthRedLight.intensity = 7.2 + pull * 4.8 + Math.sin(elapsed * 10) * 0.9;
+
+      // Chuyển động thở/nhịp bass nhẹ cho toàn bộ đầu
+      headRoot.position.y = Math.sin(elapsed * 2.1) * 0.05;
+      headRoot.rotation.y = Math.sin(elapsed * 0.85) * 0.045;
+
+      // Hạt bụi bay chậm
+      particles.rotation.y = elapsed * 0.03;
+      particles.position.y = Math.sin(elapsed * 0.4) * 0.25;
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Xử lý thay đổi kích thước cửa sổ
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+
+    // Bắt đầu vòng lặp khi trang tải xong
+    animate();
+  </script>
+</body>
+</html>
