@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH WRITTEN MOCK TEST – GRADE 5 N°3 | G5GS - Cau Giay A Primary School</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Nunito"', 'sans-serif'],
+            display: ['"Nunito"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            school: {
+              navy: '#1e3a8a',
+              royal: '#2563eb',
+              sky: '#e0f2fe',
+              gold: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Exam A4 paper shadow */
+    .exam-sheet {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Underlined pronunciation letters */
+    .u-phon {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    /* PDF-style Part 1 Tick Box */
+    .tick-box {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #475569;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+
+    .pic-choice:hover .tick-box {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .pic-choice.selected .tick-box {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .pic-choice.example-ticked .tick-box {
+      border-color: #0f172a;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Circle option for Odd One Out */
+    .circle-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.95rem;
+    }
+    .circle-opt:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .circle-opt.selected {
+      border-color: #1e3a8a;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .circle-opt .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1.5px solid #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .circle-opt.selected .opt-letter {
+      border-color: #1e3a8a;
+      background: #1e3a8a;
+      color: #fff;
+    }
+
+    /* Grading States */
+    .state-correct {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+    }
+    .state-wrong {
+      border-color: #ef4444 !important;
+      background-color: #fef2f2 !important;
+    }
+    .opt-correct {
+      border-color: #059669 !important;
+      background-color: #d1fae5 !important;
+      color: #065f46 !important;
+      font-weight: 700 !important;
+    }
+    .opt-wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #991b1b !important;
+    }
+
+    /* Dashed notebook input */
+    .notebook-input {
+      border: none;
+      border-bottom: 2px dashed #64748b;
+      background: transparent;
+      outline: none;
+      padding: 4px 6px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: #1e3a8a;
+      transition: border-color 0.2s;
+    }
+    .notebook-input:focus {
+      border-bottom-color: #2563eb;
+      border-bottom-style: solid;
+      background-color: #eff6ff;
+    }
+
+    /* Word chip */
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .word-chip:hover:not(.used) {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      transform: translateY(-1px);
+    }
+    .word-chip.used {
+      opacity: 0.35;
+      text-decoration: line-through;
+      cursor: default;
+      background: #e2e8f0;
+    }
+
+    /* Pulsing red timer */
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
+    .timer-danger {
+      animation: pulseRed 1.4s infinite;
+    }
+
+    /* Custom pastel ovals */
+    .oval-peach { background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%); }
+    .oval-blue { background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%); }
+    .oval-yellow { background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%); }
+    .oval-pink { background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%); }
+    .oval-cream { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); }
+    .oval-lavender { background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%); }
+
+    /* Print Styling */
+    @media print {
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .exam-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        page-break-after: always;
+      }
+      .exam-sheet:last-of-type { page-break-after: auto; }
+      #exam-container { display: block !important; padding-top: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ==================== 1. START SCREEN (LOCKED ENTRY) ==================== -->
+  <div id="start-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl exam-sheet rounded-2xl overflow-hidden">
+      <!-- Official School Header Banner -->
+      <div class="bg-school-navy text-white px-6 py-6 sm:px-8 text-center relative">
+        <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-3">
+          <span>G5GS – Cau Giay A Primary School</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          ENGLISH WRITTEN MOCK TEST – GRADE 5
+        </h1>
+        <div class="mt-1 inline-block bg-amber-400 text-slate-900 font-extrabold text-sm px-3 py-0.5 rounded-full">
+          N°3
+        </div>
+        <p class="mt-2 text-blue-100 text-sm font-medium">
+          Semester I &bull; School year 2026 – 2027
+        </p>
+      </div>
+
+      <!-- Form & Summary -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Info Notice -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start gap-3 text-sm text-blue-900">
+          <svg class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <div>
+            <p class="font-bold">Thời gian làm bài: <span class="text-blue-700">40 phút</span></p>
+            <p class="text-blue-800/90 mt-0.5">Đề thi được khóa cho đến khi em bấm <strong>"BẮT ĐẦU LÀM BÀI"</strong>. Đồng hồ sẽ bắt đầu đếm ngược ngay khi vào bài và tự động nộp khi hết giờ.</p>
+          </div>
+        </div>
+
+        <!-- Student Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="input-fullname" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Họ và tên (Full name)
+            </label>
+            <input id="input-fullname" type="text" placeholder="Ví dụ: Nguyễn Minh Anh"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none font-semibold text-slate-800 transition" />
+          </div>
+          <div>
+            <label for="input-class" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Lớp (Class)
+            </label>
+            <input id="input-class" type="text" value="5" placeholder="5..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none font-semibold text-slate-800 transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Ngày làm bài (Date)
+            </label>
+            <input id="input-date" type="text" value="28/12/2026"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none font-semibold text-slate-800 transition" />
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex flex-col justify-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cấu trúc bài thi</span>
+            <span class="text-sm font-bold text-slate-800 mt-0.5">
+              Part A (10 câu) + Part B (48 câu) = <span class="text-blue-700">58 câu</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown Pills -->
+        <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900">A.1 Listen &amp; tick: 5</span>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900">A.2 Listen &amp; write: 5</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.I Odd one out: 6</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.II Pronunciation: 4</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.III Stress: 4</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.IV Grammar &amp; Vocab: 15</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.V Reading: 6</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.VI Rearrange: 8</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">B.VII Write sentences: 5</span>
+        </div>
+
+        <!-- Start Button -->
+        <div class="pt-2 space-y-3">
+          <button id="btn-start-exam"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 active:scale-[0.99] text-white font-display font-extrabold text-lg shadow-lg shadow-blue-700/25 flex items-center justify-center gap-3 transition cursor-pointer">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span>BẮT ĐẦU LÀM BÀI (40:00)</span>
+          </button>
+
+          <div class="text-center">
+            <button id="btn-teacher-mode-entry" type="button"
+              class="text-xs font-semibold text-slate-500 hover:text-school-navy underline underline-offset-4 transition cursor-pointer">
+              Chế độ Giáo viên (Xem đề &amp; đáp án)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY EXAM HEADER ==================== -->
+  <header id="sticky-header" class="hidden no-print fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Student Badge -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-school-navy text-white font-extrabold flex items-center justify-center text-sm shrink-0">
+          G5
+        </div>
+        <div class="min-w-0">
+          <div id="hdr-student-name" class="text-sm font-bold text-slate-900 truncate">Học sinh</div>
+          <div class="flex items-center gap-2 text-xs text-slate-500 font-semibold">
+            <span id="hdr-student-class">Class 5</span>
+            <span>&bull;</span>
+            <span id="hdr-progress" class="text-blue-700">Đã làm: 0/58</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div id="timer-badge" class="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 font-mono font-extrabold text-base sm:text-lg flex items-center gap-1.5 shrink-0">
+        <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="timer-display">40:00</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-toggle-teacher-key" type="button"
+          class="hidden px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition cursor-pointer">
+          Hiện đáp án
+        </button>
+        <button id="btn-toggle-nav" type="button"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span class="hidden sm:inline">Bảng câu hỏi</span>
+        </button>
+        <button id="btn-submit-exam" type="button"
+          class="px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. FLOATING QUESTION NAVIGATOR ==================== -->
+  <div id="navigator-drawer" class="hidden no-print fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex justify-end">
+    <div class="w-full max-w-sm bg-white h-full shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-slate-900">Bảng câu hỏi (58 câu)</h3>
+          <p class="text-xs text-slate-500">Bấm vào số câu để cuộn nhanh đến câu đó</p>
+        </div>
+        <button id="btn-close-nav" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600">
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Chưa làm</span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Đã làm</span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Đúng</span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-600 inline-block"></span> Sai</span>
+      </div>
+      <div id="navigator-body" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MAIN EXAM CONTAINER ==================== -->
+  <main id="exam-container" class="hidden pt-20 pb-16 px-3 sm:px-6 max-w-5xl mx-auto space-y-8">
+
+    <!-- Scoreboard / Results Dashboard (Visible after submit) -->
+    <section id="results-dashboard" class="hidden exam-sheet rounded-2xl overflow-hidden border-2 border-emerald-500">
+      <div class="bg-gradient-to-r from-school-navy to-blue-700 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-1">
+            Kết quả bài làm
+          </span>
+          <h2 id="res-student-line" class="font-display text-xl sm:text-2xl font-extrabold">Học sinh – Class 5</h2>
+          <p id="res-rating" class="text-blue-100 text-sm font-semibold mt-0.5">Đang chấm...</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="bg-white text-school-navy rounded-2xl px-5 py-3 text-center shadow-lg">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Điểm hệ 10</div>
+            <div id="res-score-10" class="font-display text-3xl sm:text-4xl font-extrabold leading-none mt-0.5">0.00</div>
+          </div>
+          <div class="text-right text-sm font-semibold space-y-1">
+            <div>Đúng: <span id="res-raw" class="font-extrabold text-amber-300">0/58</span> câu</div>
+            <div>Thời gian: <span id="res-time" class="font-mono font-bold">00:00</span></div>
+            <div id="res-date-line" class="text-blue-200 text-xs">28/12/2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Section breakdown table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-left">
+                <th class="p-2.5 rounded-tl-lg font-bold">Phần thi</th>
+                <th class="p-2.5 font-bold text-center">Số câu đúng</th>
+                <th class="p-2.5 rounded-tr-lg font-bold text-right">Tỉ lệ</th>
+              </tr>
+            </thead>
+            <tbody id="res-breakdown-body" class="divide-y divide-slate-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Filter & Action Buttons -->
+        <div class="no-print flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200">
+          <button id="btn-filter-all" type="button"
+            class="px-3.5 py-2 rounded-xl bg-school-navy text-white text-xs sm:text-sm font-bold cursor-pointer">
+            Tất cả câu hỏi
+          </button>
+          <button id="btn-filter-wrong" type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-800 border border-slate-300 text-xs sm:text-sm font-bold cursor-pointer">
+            Chỉ xem câu sai
+          </button>
+          <button onclick="window.print()" type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer ml-auto">
+            In kết quả
+          </button>
+          <button id="btn-retry-exam" type="button"
+            class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+            Làm lại bài thi (40p)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher Mode Banner -->
+    <div id="teacher-banner" class="hidden no-print bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="font-extrabold">CHẾ ĐỘ GIÁO VIÊN:</span> Đang xem toàn bộ đề thi (không tính giờ). Thầy/cô có thể bật/tắt đáp án mẫu ở thanh tiêu đề.
+      </div>
+      <button id="btn-exit-teacher" type="button" class="px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 font-bold text-xs cursor-pointer">
+        Quay về màn hình bắt đầu
+      </button>
+    </div>
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <article class="exam-sheet rounded-2xl p-5 sm:p-8 space-y-6">
+      <!-- Exam Paper Official Header -->
+      <div class="border-b-2 border-slate-800 pb-4 text-center space-y-1">
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-500">G5GS – Cau Giay A Primary School</div>
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+          ENGLISH WRITTEN MOCK TEST – GRADE 5 &nbsp; N°3
+        </h2>
+        <p class="text-sm font-semibold text-slate-700">Semester I - School year 2026 – 2027</p>
+        <p class="text-xs italic text-slate-600">(Time allowed: 40 minutes)</p>
+        <div class="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-left text-sm font-semibold text-slate-800">
+          <div>Full name: <span id="paper-fullname" class="border-b border-dotted border-slate-600 px-2 text-school-navy">........................</span></div>
+          <div>Class: <span id="paper-class" class="border-b border-dotted border-slate-600 px-2 text-school-navy">5...</span></div>
+          <div>Date: <span id="paper-date" class="border-b border-dotted border-slate-600 px-2 text-school-navy">Dec 2026</span></div>
+        </div>
+      </div>
+
+      <!-- PART A: LISTENING -->
+      <div>
+        <h3 class="font-display text-lg font-extrabold text-school-navy uppercase tracking-wide mb-2">
+          PART A: LISTENING
+        </h3>
+        <!-- Teacher TTS Polite Note -->
+        <div class="no-print bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs sm:text-sm text-sky-900 flex items-start gap-2.5 mb-4">
+          <svg class="w-5 h-5 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75a.75.75 0 01-.75-.75V6a.75.75 0 011.28-.53l4.72 4.72H20a1 1 0 011 1v1.5a1 1 0 01-1 1h-2.75l-4.72 4.72a.75.75 0 01-.53.22z"/>
+          </svg>
+          <div>
+            <strong>Lưu ý:</strong> File PDF gốc không kèm file nghe audio. Các nút <strong>"Nghe mẫu (TTS)"</strong> sử dụng giọng đọc tự động của trình duyệt để đọc hội thoại mô phỏng khớp chính xác với đáp án PDF.
+          </div>
+        </div>
+
+        <!-- Part 1 Header + Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h4 class="font-display text-base font-extrabold text-slate-900">
+            Part 1: Listen and tick (✓).
+          </h4>
+          <div class="no-print flex items-center gap-2">
+            <button id="btn-play-part1" type="button"
+              class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <span>▶</span> Nghe tất cả Part 1 (TTS)
+            </button>
+            <button onclick="stopSpeech()" type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+              ■ Dừng
+            </button>
+          </div>
+        </div>
+
+        <!-- Part 1 Grid (2 Columns matching Page 1 of PDF) -->
+        <div id="part1-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically with custom inline SVG illustrations -->
+        </div>
+
+        <!-- Collapsible Transcript for Part 1 -->
+        <div id="transcript-p1-wrap" class="hidden no-print mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="font-bold text-school-navy hover:underline cursor-pointer">
+            📄 Xem Transcript hội thoại Part 1 (sau khi nộp bài / Giáo viên)
+          </button>
+          <div class="hidden mt-2 space-y-1.5 leading-relaxed">
+            <p><strong>Example:</strong> What is Sam riding? – Boy: Is Sam riding a bike? Girl: No, look! Sam is riding a brown horse. <em>(A)</em></p>
+            <p><strong>1.</strong> What is Anna drawing? – Man: Are you drawing a helicopter, Anna? Anna: No, I'm drawing a red airplane. <em>(B)</em></p>
+            <p><strong>2.</strong> Which boy is Tom? – Girl: Is that Tom with the robot? Boy: No, Tom is the boy in the yellow T-shirt holding a red race car. <em>(C)</em></p>
+            <p><strong>3.</strong> What is Sue painting? – Boy: Look, Sue is painting something. Is it a monster or a bus? Girl: No, she's painting a cute pink and blue doll. <em>(A)</em></p>
+            <p><strong>4.</strong> Where is Nick? – Mum: Is Nick in his bedroom or in the garden? Dad: No, he's in the kitchen right now. <em>(B)</em></p>
+            <p><strong>5.</strong> What is Ben reading about? – Girl: Is Ben reading a book about giraffes? Boy: No, he's reading about a motorbike! <em>(C)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-slate-200 my-6" />
+
+      <!-- Part 2: Listen and write -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h4 class="font-display text-base font-extrabold text-slate-900">
+            Part 2: Listen and write.
+          </h4>
+          <div class="no-print flex items-center gap-2">
+            <button id="btn-play-part2" type="button"
+              class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <span>▶</span> Nghe hội thoại Part 2 (TTS)
+            </button>
+            <button onclick="stopSpeech()" type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+              ■ Dừng
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Left Side: Circular Zoo Badge + Boy talking on phone SVG -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center relative">
+            <!-- Custom SVG Zoo Scene Badge -->
+            <svg viewBox="0 0 260 220" class="w-full max-w-[270px] drop-shadow-md" aria-label="Zoo entrance scene">
+              <defs>
+                <clipPath id="zooCircleClip">
+                  <circle cx="145" cy="98" r="90"/>
+                </clipPath>
+              </defs>
+              <!-- Outer Circle Border -->
+              <circle cx="145" cy="98" r="92" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+              <!-- Scene inside circle -->
+              <g clip-path="url(#zooCircleClip)">
+                <!-- Sky -->
+                <rect x="50" y="5" width="195" height="190" fill="#bae6fd"/>
+                <!-- Clouds -->
+                <ellipse cx="100" cy="34" rx="22" ry="10" fill="#ffffff" opacity="0.9"/>
+                <ellipse cx="115" cy="28" rx="16" ry="9" fill="#ffffff" opacity="0.9"/>
+                <ellipse cx="195" cy="38" rx="20" ry="9" fill="#ffffff" opacity="0.9"/>
+                <!-- Distant trees -->
+                <circle cx="75" cy="92" r="24" fill="#65a30d"/>
+                <circle cx="100" cy="86" r="26" fill="#84cc16"/>
+                <circle cx="185" cy="82" r="28" fill="#4d7c0f"/>
+                <circle cx="215" cy="90" r="24" fill="#65a30d"/>
+                <!-- Ground -->
+                <rect x="50" y="112" width="195" height="85" fill="#a3e635"/>
+                <!-- Dirt Path -->
+                <path d="M135 190 Q145 145 155 112 L180 112 Q185 150 205 190 Z" fill="#d97706" opacity="0.7"/>
+                <!-- Lion peeking left -->
+                <circle cx="76" cy="108" r="14" fill="#b45309"/>
+                <circle cx="76" cy="108" r="9" fill="#f59e0b"/>
+                <circle cx="73" cy="106" r="1.5" fill="#1e293b"/>
+                <circle cx="79" cy="106" r="1.5" fill="#1e293b"/>
+                <!-- White fence -->
+                <rect x="55" y="122" width="80" height="4" fill="#ffffff"/>
+                <rect x="55" y="134" width="80" height="4" fill="#ffffff"/>
+                <rect x="65" y="116" width="5" height="28" fill="#ffffff"/>
+                <rect x="90" y="116" width="5" height="28" fill="#ffffff"/>
+                <rect x="115" y="116" width="5" height="28" fill="#ffffff"/>
+                <!-- Tall Giraffe -->
+                <rect x="116" y="70" width="9" height="58" rx="4" fill="#fbbf24"/>
+                <ellipse cx="122" cy="68" rx="9" ry="6" fill="#fbbf24"/>
+                <rect x="119" y="59" width="2" height="5" fill="#b45309"/>
+                <rect x="123" y="59" width="2" height="5" fill="#b45309"/>
+                <circle cx="120" cy="82" r="2.2" fill="#b45309"/>
+                <circle cx="122" cy="96" r="2.2" fill="#b45309"/>
+                <circle cx="119" cy="110" r="2" fill="#b45309"/>
+                <!-- Wooden Gate -->
+                <rect x="135" y="78" width="7" height="68" fill="#92400e"/>
+                <rect x="200" y="78" width="7" height="68" fill="#92400e"/>
+                <rect x="130" y="76" width="82" height="7" rx="2" fill="#b45309"/>
+                <!-- Orange ZOO sign -->
+                <rect x="143" y="64" width="56" height="24" rx="4" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+                <text x="171" y="81" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="900" font-size="14" letter-spacing="1">ZOO</text>
+                <!-- Rock & small monkey on right -->
+                <ellipse cx="215" cy="138" rx="22" ry="18" fill="#78350f"/>
+                <circle cx="208" cy="118" r="7" fill="#92400e"/>
+                <circle cx="208" cy="118" r="4.5" fill="#fde68a"/>
+              </g>
+
+              <!-- Boy talking on smartphone (bottom-left overlapping) -->
+              <g transform="translate(8, 86)">
+                <!-- Curly brown hair -->
+                <circle cx="38" cy="24" r="16" fill="#451a03"/>
+                <circle cx="26" cy="22" r="8" fill="#451a03"/>
+                <circle cx="50" cy="22" r="8" fill="#451a03"/>
+                <circle cx="32" cy="14" r="7" fill="#451a03"/>
+                <circle cx="44" cy="14" r="7" fill="#451a03"/>
+                <!-- Head -->
+                <circle cx="38" cy="30" r="14" fill="#d99163"/>
+                <!-- Eyes & Smile -->
+                <circle cx="33" cy="28" r="2.2" fill="#0f172a"/>
+                <circle cx="43" cy="28" r="2.2" fill="#0f172a"/>
+                <circle cx="33.6" cy="27.4" r="0.7" fill="#fff"/>
+                <circle cx="43.6" cy="27.4" r="0.7" fill="#fff"/>
+                <path d="M32 34 Q38 41 44 34 Z" fill="#ffffff" stroke="#7c2d12" stroke-width="0.8"/>
+                <!-- Right arm holding phone to ear -->
+                <path d="M26 52 Q16 48 18 32" fill="none" stroke="#d99163" stroke-width="7" stroke-linecap="round"/>
+                <rect x="13" y="21" width="9" height="15" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <!-- Left arm waving -->
+                <path d="M50 52 Q64 46 66 34" fill="none" stroke="#d99163" stroke-width="7" stroke-linecap="round"/>
+                <!-- Yellow T-shirt -->
+                <path d="M24 46 L52 46 L55 78 L21 78 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                <!-- Dark green shorts -->
+                <rect x="23" y="78" width="30" height="20" rx="2" fill="#14532d"/>
+                <line x1="38" y1="88" x2="38" y2="98" stroke="#052e16" stroke-width="2"/>
+                <!-- Legs -->
+                <rect x="26" y="98" width="9" height="18" fill="#d99163"/>
+                <rect x="41" y="98" width="9" height="18" fill="#d99163"/>
+                <!-- Green sneakers -->
+                <ellipse cx="29" cy="118" rx="8" ry="4.5" fill="#0d9488"/>
+                <ellipse cx="47" cy="118" rx="8" ry="4.5" fill="#0d9488"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right Side: Bordered Worksheet Box "Peter's day at the zoo" -->
+          <div class="md:col-span-7 border-2 border-slate-800 rounded-2xl p-5 bg-white shadow-sm">
+            <h5 class="font-display text-lg font-extrabold text-center text-slate-900 mb-4 pb-2 border-b border-slate-200">
+              Peter's day at the zoo
+            </h5>
+            <div class="space-y-3.5 text-sm sm:text-base">
+              <!-- Example -->
+              <div class="flex flex-wrap items-center gap-2 bg-slate-50 rounded-lg px-3 py-2 border border-slate-200">
+                <span class="font-bold text-slate-700 w-44">Example: Name of zoo:</span>
+                <span class="font-extrabold text-slate-900 underline decoration-2 underline-offset-4 px-2">World</span>
+                <span class="font-semibold text-slate-800">Zoo</span>
+              </div>
+              <!-- Q1 -->
+              <div id="q-card-A2-1" class="rounded-lg px-3 py-2 border border-slate-200 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label for="a2-1" class="font-bold text-slate-800 w-44">1. Who with:</label>
+                  <input id="a2-1" data-qid="A2-1" type="text" placeholder="Nhập đáp án..."
+                    class="notebook-input flex-1 min-w-[140px]" />
+                </div>
+                <div class="feedback-slot hidden mt-1.5 text-xs font-semibold"></div>
+              </div>
+              <!-- Q2 -->
+              <div id="q-card-A2-2" class="rounded-lg px-3 py-2 border border-slate-200 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label for="a2-2-num" class="font-bold text-slate-800 w-44">2. Can see:</label>
+                  <input id="a2-2-num" data-qid="A2-2" type="text" placeholder="(số lượng)"
+                    class="notebook-input w-24 text-center" />
+                  <input id="a2-2-animal" data-qid="A2-2" type="text" placeholder="(loài vật)"
+                    class="notebook-input flex-1 min-w-[110px]" />
+                </div>
+                <div class="feedback-slot hidden mt-1.5 text-xs font-semibold"></div>
+              </div>
+              <!-- Q3 -->
+              <div id="q-card-A2-3" class="rounded-lg px-3 py-2 border border-slate-200 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label for="a2-3" class="font-bold text-slate-800 w-44">3. Favourite animals:</label>
+                  <input id="a2-3" data-qid="A2-3" type="text" placeholder="Nhập đáp án..."
+                    class="notebook-input flex-1 min-w-[140px]" />
+                </div>
+                <div class="feedback-slot hidden mt-1.5 text-xs font-semibold"></div>
+              </div>
+              <!-- Q4 -->
+              <div id="q-card-A2-4" class="rounded-lg px-3 py-2 border border-slate-200 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label for="a2-4" class="font-bold text-slate-800 w-44">4. Can ride on:</label>
+                  <span class="font-bold text-slate-700">a</span>
+                  <input id="a2-4" data-qid="A2-4" type="text" placeholder="Nhập đáp án..."
+                    class="notebook-input flex-1 min-w-[120px]" />
+                </div>
+                <div class="feedback-slot hidden mt-1.5 text-xs font-semibold"></div>
+              </div>
+              <!-- Q5 -->
+              <div id="q-card-A2-5" class="rounded-lg px-3 py-2 border border-slate-200 transition">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label for="a2-5" class="font-bold text-slate-800 w-44">5. Wants to buy:</label>
+                  <span class="font-bold text-slate-700">a</span>
+                  <input id="a2-5" data-qid="A2-5" type="text" placeholder="Nhập đáp án..."
+                    class="notebook-input flex-1 min-w-[120px]" />
+                </div>
+                <div class="feedback-slot hidden mt-1.5 text-xs font-semibold"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Transcript for Part 2 -->
+        <div id="transcript-p2-wrap" class="hidden no-print mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')"
+            class="font-bold text-school-navy hover:underline cursor-pointer">
+            📄 Xem Transcript hội thoại Part 2 (sau khi nộp bài / Giáo viên)
+          </button>
+          <div class="hidden mt-2 space-y-1.5 leading-relaxed">
+            <p><strong>Example:</strong> Hi Peter! Where did you go yesterday? – I went to the zoo. It's called World Zoo. W-O-R-L-D.</p>
+            <p><strong>1.</strong> Who did you go with? – I went with my <strong>Mum</strong>.</p>
+            <p><strong>2.</strong> What animals did you see? – Oh, I saw <strong>5 monkeys</strong>! They were really funny.</p>
+            <p><strong>3.</strong> What are your favourite animals? – My favourite animals are <strong>dolphins</strong>.</p>
+            <p><strong>4.</strong> Could you ride on an animal? – Yes! I could ride on a <strong>horse</strong>.</p>
+            <p><strong>5.</strong> Did you want to buy something at the zoo shop? – Yes, I wanted to buy a <strong>book</strong> about animals.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 1 Footer -->
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span>G5GS – Cau Giay A Primary School</span>
+        <span>Page 1</span>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <article class="exam-sheet rounded-2xl p-5 sm:p-8 space-y-7">
+      <h3 class="font-display text-lg font-extrabold text-school-navy uppercase tracking-wide border-b-2 border-school-navy pb-1.5">
+        PART B. READING AND WRITING
+      </h3>
+
+      <!-- I. Circle the odd one -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-3">
+          I. Circle the odd one.
+        </h4>
+        <div id="sec-b1" class="space-y-3"></div>
+      </section>
+
+      <!-- II. Pronunciation -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-3">
+          II. Choose the word which has the underlined part pronounced differently from the others.
+        </h4>
+        <div id="sec-b2" class="space-y-3"></div>
+      </section>
+
+      <!-- III. Stress pattern -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-3">
+          III. Choose the word whose stress pattern is different from the others.
+        </h4>
+        <div id="sec-b3" class="space-y-3"></div>
+      </section>
+
+      <!-- IV. Choose the correct answer (1-6 on Page 2) -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-3">
+          IV. Choose the correct answer.
+        </h4>
+        <div id="sec-b4-p2" class="space-y-3"></div>
+      </section>
+
+      <!-- Page 2 Footer -->
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span>G5GS – Cau Giay A Primary School</span>
+        <span>Page 2</span>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <article class="exam-sheet rounded-2xl p-5 sm:p-8 space-y-7">
+      <!-- IV. Choose the correct answer (7-15 on Page 3) -->
+      <section>
+        <div id="sec-b4-p3" class="space-y-3"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- V. Read and choose the correct answer -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-3">
+          V. Read and choose the correct answer.
+        </h4>
+        <div class="bg-amber-50/60 border-2 border-amber-200/90 rounded-2xl p-5 text-slate-800 text-sm sm:text-base leading-relaxed space-y-3 mb-5 font-medium">
+          <p>
+            My name is Nam. I am eleven years old and I am in Class 5B. I live in a flat at 28 Tran Phu Street. My flat is about one kilometre from my school, so I usually go to school by bike.
+          </p>
+          <p>
+            My best friend is Peter. He is Australian. He is clever and helpful. He often helps me with English, and I help him with maths.
+          </p>
+          <p>
+            In my free time, I often play table tennis. At the weekend, I usually go for a walk with Peter. Last Sunday, we were at the aquarium. We watched the fish there. In the future, I'd like to be a doctor because I'd like to help sick people.
+          </p>
+        </div>
+        <!-- Questions 1-4 on Page 3 -->
+        <div id="sec-b5-p3" class="space-y-3"></div>
+      </section>
+
+      <!-- Page 3 Footer -->
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span>G5GS – Cau Giay A Primary School</span>
+        <span>Page 3</span>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <article class="exam-sheet rounded-2xl p-5 sm:p-8 space-y-7">
+      <!-- V. Reading (5-6 on Page 4) -->
+      <section>
+        <div id="sec-b5-p4" class="space-y-3"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- VI. Rearrange the words -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-1">
+          VI. Rearrange the words to make complete sentences.
+        </h4>
+        <p class="text-xs text-slate-500 mb-4 no-print">
+          Gợi ý: Em có thể bấm vào từng từ để xếp câu nhanh, hoặc gõ trực tiếp vào ô bên dưới.
+        </p>
+        <div id="sec-b6" class="space-y-4"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- VII. Use the given words to write complete sentences -->
+      <section>
+        <h4 class="font-display text-base font-extrabold text-slate-900 mb-1">
+          VII. Use the given words to write complete sentences. You may add words and change word forms.
+        </h4>
+        <p class="text-xs text-slate-500 mb-4 no-print">
+          Viết câu hoàn chỉnh (nhớ viết hoa đầu câu và đặt dấu chấm / dấu hỏi cuối câu).
+        </p>
+        <div id="sec-b7" class="space-y-4"></div>
+      </section>
+
+      <!-- Bottom Submit CTA -->
+      <div class="no-print pt-6 flex justify-center">
+        <button id="btn-submit-bottom" type="button"
+          class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base shadow-lg shadow-emerald-600/25 transition cursor-pointer">
+          NỘP BÀI VÀ CHẤM ĐIỂM
+        </button>
+      </div>
+
+      <!-- Page 4 Footer -->
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span>G5GS – Cau Giay A Primary School</span>
+        <span>Page 4</span>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ==================== CUSTOM MODAL (NO alert/confirm) ==================== -->
+  <div id="custom-modal" class="hidden no-print fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 bg-school-navy text-white font-display font-extrabold text-lg" id="modal-title">
+        Xác nhận
+      </div>
+      <div class="p-6 text-slate-700 text-sm leading-relaxed" id="modal-message"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold cursor-pointer">
+          Hủy
+        </button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CUSTOM INLINE SVG CARTOON ILLUSTRATIONS FOR PART 1 (18 Illustrations)
+    // =========================================================================
+    const PART1_SVGS = {
+      // Example: What is Sam riding?
+      exA: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <ellipse cx="60" cy="80" rx="34" ry="6" fill="#d97706" opacity="0.2"/>
+        <!-- Horse legs -->
+        <rect x="42" y="54" width="6" height="24" rx="2" fill="#78350f"/>
+        <rect x="52" y="54" width="6" height="23" rx="2" fill="#92400e"/>
+        <rect x="74" y="54" width="6" height="24" rx="2" fill="#78350f"/>
+        <rect x="84" y="54" width="6" height="23" rx="2" fill="#92400e"/>
+        <!-- Tail -->
+        <path d="M90 44 Q104 48 100 66" stroke="#451a03" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- Horse Body -->
+        <ellipse cx="65" cy="48" rx="28" ry="15" fill="#b45309"/>
+        <!-- Saddle -->
+        <path d="M54 34 Q65 44 76 34 L74 44 L56 44 Z" fill="#1e293b"/>
+        <!-- Neck & Head -->
+        <path d="M40 46 L26 24 L38 20 L48 38 Z" fill="#b45309"/>
+        <ellipse cx="24" cy="28" rx="11" ry="7" transform="rotate(-25 24 28)" fill="#b45309"/>
+        <circle cx="23" cy="24" r="1.8" fill="#0f172a"/>
+        <!-- Rider in green jacket & yellow helmet -->
+        <rect x="59" y="21" width="12" height="17" rx="4" fill="#16a34a"/>
+        <circle cx="65" cy="14" r="7" fill="#fde68a"/>
+        <path d="M57 14 A8 8 0 0 1 73 14 Z" fill="#facc15"/>
+        <line x1="59" y1="27" x2="32" y2="30" stroke="#451a03" stroke-width="1.8"/>
+      </svg>`,
+
+      exB: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Wheels -->
+        <circle cx="38" cy="64" r="16" fill="none" stroke="#475569" stroke-width="4"/>
+        <circle cx="82" cy="64" r="16" fill="none" stroke="#475569" stroke-width="4"/>
+        <circle cx="38" cy="64" r="3" fill="#ec4899"/>
+        <circle cx="82" cy="64" r="3" fill="#ec4899"/>
+        <!-- Pink Frame -->
+        <path d="M38 64 L54 44 L76 44 L82 64 M54 44 L58 64 L38 64" fill="none" stroke="#ec4899" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Purple handlebars -->
+        <path d="M74 44 L70 30 L80 28" fill="none" stroke="#7e22ce" stroke-width="4" stroke-linecap="round"/>
+        <!-- Child -->
+        <rect x="46" y="26" width="14" height="20" rx="5" fill="#22c55e"/>
+        <circle cx="54" cy="16" r="8" fill="#fed7aa"/>
+        <path d="M45 16 A9 9 0 0 1 63 16 Z" fill="#ec4899"/>
+        <line x1="58" y1="31" x2="72" y2="30" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+
+      exC: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Water -->
+        <path d="M8 62 Q22 54 36 62 T64 62 T92 62 T112 62 L112 82 L8 82 Z" fill="#38bdf8"/>
+        <!-- Boat Hull -->
+        <path d="M22 46 L94 46 L86 64 L32 64 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+        <rect x="28" y="42" width="58" height="6" rx="2" fill="#f8fafc"/>
+        <!-- Motor -->
+        <rect x="92" y="44" width="10" height="16" rx="2" fill="#ef4444"/>
+        <!-- Blonde child in pink shirt -->
+        <circle cx="52" cy="28" r="8" fill="#fde68a"/>
+        <path d="M44 26 Q52 16 60 26" fill="#facc15"/>
+        <rect x="45" y="36" width="14" height="10" rx="3" fill="#f472b6"/>
+      </svg>`,
+
+      // Q1: What is Anna drawing?
+      q1A: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Top Rotor -->
+        <rect x="57" y="16" width="6" height="14" fill="#334155"/>
+        <line x1="20" y1="18" x2="100" y2="18" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+        <!-- Tail -->
+        <path d="M74 44 L104 38 L108 26 L112 46 L74 52 Z" fill="#16a34a"/>
+        <!-- Body -->
+        <ellipse cx="56" cy="46" rx="26" ry="16" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+        <path d="M36 46 A18 14 0 0 1 56 32 L56 46 Z" fill="#7dd3fc"/>
+        <rect x="34" y="48" width="44" height="4" fill="#facc15"/>
+        <!-- Skids -->
+        <line x1="44" y1="62" x2="40" y2="72" stroke="#334155" stroke-width="3"/>
+        <line x1="68" y1="62" x2="72" y2="72" stroke="#334155" stroke-width="3"/>
+        <line x1="30" y1="72" x2="82" y2="72" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+
+      q1B: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Tail fin -->
+        <path d="M84 44 L98 20 L106 24 L98 48 Z" fill="#dc2626"/>
+        <!-- Wings -->
+        <path d="M48 46 L72 24 L80 28 L66 48 Z" fill="#f97316"/>
+        <path d="M44 50 L62 72 L72 68 L62 48 Z" fill="#f97316"/>
+        <!-- Fuselage -->
+        <path d="M16 54 Q40 34 98 42 Q108 46 98 56 Q50 64 16 54 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+        <!-- Cockpit -->
+        <ellipse cx="44" cy="43" rx="10" ry="5" fill="#fde047" transform="rotate(-12 44 43)"/>
+        <!-- Nose stripe -->
+        <circle cx="24" cy="52" r="3" fill="#facc15"/>
+      </svg>`,
+
+      q1C: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Curved green crocodile body -->
+        <path d="M88 26 C55 10, 22 25, 24 52 C26 78, 72 82, 92 60 C102 48, 92 40, 84 48 C76 58, 46 66, 46 48 C46 34, 68 30, 88 38 Z"
+              fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+        <!-- Bumpy back spikes -->
+        <path d="M36 28 L42 20 L48 26 M24 44 L16 40 L22 50 M38 72 L36 80 L48 74 M66 76 L70 84 L78 74" fill="#15803d"/>
+        <!-- Eye & grinning teeth -->
+        <circle cx="78" cy="24" r="4" fill="#fff"/>
+        <circle cx="79" cy="24" r="2" fill="#0f172a"/>
+        <path d="M68 31 L72 36 L76 31 L80 36 L84 31" fill="#ffffff"/>
+      </svg>`,
+
+      // Q2: Which boy is Tom?
+      q2A: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Boy A: brown hair, purple/blue train -->
+        <circle cx="60" cy="28" r="16" fill="#fde68a"/>
+        <path d="M44 26 Q60 6 76 26 L76 18 Q60 8 44 18 Z" fill="#78350f"/>
+        <circle cx="54" cy="26" r="2" fill="#0f172a"/>
+        <circle cx="66" cy="26" r="2" fill="#0f172a"/>
+        <path d="M54 34 Q60 39 66 34" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="44" y="44" width="32" height="28" rx="6" fill="#22c55e"/>
+        <!-- Purple & Blue Train -->
+        <rect x="28" y="54" width="54" height="20" rx="3" fill="#7e22ce" stroke="#3b0764" stroke-width="1.5"/>
+        <rect x="64" y="44" width="18" height="12" rx="2" fill="#ef4444"/>
+        <rect x="34" y="46" width="8" height="8" fill="#3b82f6"/>
+        <circle cx="38" cy="74" r="5" fill="#1e293b"/>
+        <circle cx="54" cy="74" r="5" fill="#1e293b"/>
+        <circle cx="72" cy="74" r="5" fill="#1e293b"/>
+      </svg>`,
+
+      q2B: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Boy B: spiky black hair, green robot -->
+        <circle cx="60" cy="28" r="16" fill="#fed7aa"/>
+        <path d="M44 24 L48 10 L55 18 L62 8 L69 18 L76 12 L76 24 Z" fill="#0f172a"/>
+        <circle cx="54" cy="26" r="2" fill="#0f172a"/>
+        <circle cx="66" cy="26" r="2" fill="#0f172a"/>
+        <path d="M54 34 Q60 39 66 34" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="44" y="44" width="32" height="28" rx="6" fill="#e2e8f0"/>
+        <!-- Toy Robot -->
+        <rect x="46" y="50" width="24" height="24" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+        <rect x="50" y="42" width="16" height="10" rx="2" fill="#64748b"/>
+        <circle cx="54" cy="47" r="1.5" fill="#facc15"/>
+        <circle cx="62" cy="47" r="1.5" fill="#facc15"/>
+        <rect x="52" y="56" width="12" height="10" fill="#fde047"/>
+      </svg>`,
+
+      q2C: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Boy C: tan skin, yellow T-shirt, red race car -->
+        <circle cx="60" cy="28" r="16" fill="#d99163"/>
+        <path d="M44 24 A16 14 0 0 1 76 24 Z" fill="#1e293b"/>
+        <circle cx="54" cy="26" r="2" fill="#0f172a"/>
+        <circle cx="66" cy="26" r="2" fill="#0f172a"/>
+        <path d="M54 34 Q60 39 66 34" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="42" y="44" width="36" height="28" rx="6" fill="#facc15"/>
+        <!-- Red Race Car -->
+        <path d="M28 66 L36 52 L74 52 L88 62 L88 70 L28 70 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+        <path d="M46 52 L54 44 L66 44 L72 52 Z" fill="#ffffff"/>
+        <circle cx="42" cy="70" r="6" fill="#0f172a"/>
+        <circle cx="74" cy="70" r="6" fill="#0f172a"/>
+        <circle cx="42" cy="70" r="2.5" fill="#e2e8f0"/>
+        <circle cx="74" cy="70" r="2.5" fill="#e2e8f0"/>
+      </svg>`,
+
+      // Q3: What is Sue painting?
+      q3A: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Pigtails -->
+        <path d="M44 20 Q30 18 32 30 Q36 32 46 28 Z" fill="#93c5fd"/>
+        <path d="M76 20 Q90 18 88 30 Q84 32 74 28 Z" fill="#f472b6"/>
+        <!-- Split Doll Head (left pink, right blue) -->
+        <path d="M60 12 A15 15 0 0 0 60 42 Z" fill="#f9a8d4"/>
+        <path d="M60 12 A15 15 0 0 1 60 42 Z" fill="#93c5fd"/>
+        <circle cx="54" cy="25" r="2" fill="#0f172a"/>
+        <circle cx="66" cy="25" r="2" fill="#0f172a"/>
+        <path d="M55 33 Q60 37 65 33" fill="none" stroke="#334155" stroke-width="1.6"/>
+        <!-- Split Dress -->
+        <path d="M60 42 L46 42 L38 72 L60 72 Z" fill="#ec4899"/>
+        <path d="M60 42 L74 42 L82 72 L60 72 Z" fill="#3b82f6"/>
+        <!-- Legs -->
+        <rect x="48" y="72" width="6" height="10" rx="2" fill="#fbcfe8"/>
+        <rect x="66" y="72" width="6" height="10" rx="2" fill="#bfdbfe"/>
+      </svg>`,
+
+      q3B: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Blue & Yellow Bus -->
+        <rect x="18" y="28" width="84" height="40" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+        <rect x="18" y="28" width="84" height="14" rx="6" fill="#facc15"/>
+        <!-- Windows -->
+        <rect x="26" y="36" width="14" height="14" rx="2" fill="#e0f2fe"/>
+        <rect x="44" y="36" width="14" height="14" rx="2" fill="#e0f2fe"/>
+        <rect x="62" y="36" width="14" height="14" rx="2" fill="#e0f2fe"/>
+        <rect x="80" y="36" width="14" height="18" rx="2" fill="#bae6fd"/>
+        <!-- Wheels -->
+        <circle cx="36" cy="68" r="9" fill="#0f172a"/>
+        <circle cx="84" cy="68" r="9" fill="#0f172a"/>
+        <circle cx="36" cy="68" r="3.5" fill="#cbd5e1"/>
+        <circle cx="84" cy="68" r="3.5" fill="#cbd5e1"/>
+      </svg>`,
+
+      q3C: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Pink horns -->
+        <path d="M40 24 L34 10 L48 18 Z" fill="#f472b6"/>
+        <path d="M80 24 L86 10 L72 18 Z" fill="#f472b6"/>
+        <!-- Split Furry Monster Body (green left, blue-purple right) -->
+        <path d="M60 18 C36 18, 28 38, 32 66 L44 74 L60 74 Z" fill="#16a34a"/>
+        <path d="M60 18 C84 18, 92 38, 88 66 L76 74 L60 74 Z" fill="#4f46e5"/>
+        <!-- Eyes -->
+        <circle cx="50" cy="38" r="5" fill="#fff"/>
+        <circle cx="70" cy="38" r="5" fill="#fff"/>
+        <circle cx="50" cy="38" r="2.2" fill="#0f172a"/>
+        <circle cx="70" cy="38" r="2.2" fill="#0f172a"/>
+        <!-- Toothy grin -->
+        <rect x="44" y="50" width="32" height="10" rx="4" fill="#0f172a"/>
+        <path d="M48 50 L52 56 L56 50 L60 56 L64 50 L68 56 L72 50" fill="#ffffff"/>
+      </svg>`,
+
+      // Q4: Where is Nick?
+      q4A: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Bedroom -->
+        <rect x="10" y="10" width="100" height="70" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+        <!-- Window -->
+        <rect x="66" y="18" width="32" height="24" fill="#7dd3fc" stroke="#1e40af" stroke-width="2"/>
+        <rect x="64" y="18" width="8" height="26" fill="#3b82f6"/>
+        <rect x="92" y="18" width="8" height="26" fill="#3b82f6"/>
+        <!-- Bed -->
+        <rect x="18" y="42" width="46" height="24" rx="3" fill="#2563eb"/>
+        <rect x="18" y="34" width="10" height="34" fill="#78350f"/>
+        <rect x="28" y="46" width="36" height="14" rx="2" fill="#facc15"/>
+        <!-- Green rug -->
+        <rect x="28" y="70" width="60" height="6" rx="2" fill="#22c55e"/>
+        <!-- Nightstand & lamp -->
+        <rect x="74" y="52" width="18" height="16" fill="#b45309"/>
+        <path d="M78 52 L83 44 L88 52 Z" fill="#f59e0b"/>
+      </svg>`,
+
+      q4B: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Kitchen -->
+        <rect x="10" y="10" width="100" height="70" rx="6" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
+        <!-- Checkered floor -->
+        <rect x="10" y="60" width="100" height="20" fill="#0f172a"/>
+        <rect x="10" y="60" width="16" height="10" fill="#fff"/>
+        <rect x="42" y="60" width="16" height="10" fill="#fff"/>
+        <rect x="74" y="60" width="16" height="10" fill="#fff"/>
+        <rect x="26" y="70" width="16" height="10" fill="#fff"/>
+        <rect x="58" y="70" width="16" height="10" fill="#fff"/>
+        <rect x="90" y="70" width="16" height="10" fill="#fff"/>
+        <!-- White Fridge -->
+        <rect x="78" y="20" width="24" height="44" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+        <line x1="78" y1="36" x2="102" y2="36" stroke="#64748b" stroke-width="1.5"/>
+        <!-- Sink & Stove Counter -->
+        <rect x="16" y="40" width="54" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+        <rect x="22" y="44" width="18" height="12" fill="#334155"/>
+        <circle cx="52" cy="48" r="3" fill="#0f172a"/>
+        <circle cx="62" cy="48" r="3" fill="#0f172a"/>
+      </svg>`,
+
+      q4C: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Backyard Garden -->
+        <rect x="10" y="10" width="100" height="70" rx="6" fill="#bae6fd" stroke="#15803d" stroke-width="2"/>
+        <!-- White picket fence -->
+        <rect x="12" y="28" width="96" height="16" fill="#ffffff"/>
+        <line x1="24" y1="22" x2="24" y2="44" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="40" y1="22" x2="40" y2="44" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="56" y1="22" x2="56" y2="44" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="72" y1="22" x2="72" y2="44" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="88" y1="22" x2="88" y2="44" stroke="#cbd5e1" stroke-width="2"/>
+        <!-- Grass -->
+        <rect x="10" y="42" width="100" height="38" fill="#4ade80"/>
+        <!-- Small bushes -->
+        <circle cx="24" cy="42" r="10" fill="#16a34a"/>
+        <circle cx="96" cy="44" r="12" fill="#16a34a"/>
+        <!-- Blue Pond -->
+        <ellipse cx="64" cy="64" rx="22" ry="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+      </svg>`,
+
+      // Q5: What is Ben reading about?
+      q5A: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Wooden baseball bat -->
+        <path d="M24 72 L78 16 L88 26 L32 78 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+        <line x1="26" y1="70" x2="36" y2="62" stroke="#1e293b" stroke-width="6"/>
+        <!-- White baseball -->
+        <circle cx="76" cy="62" r="14" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+        <path d="M66 54 Q76 62 66 70" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+        <path d="M86 54 Q76 62 86 70" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+      </svg>`,
+
+      q5B: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Tall yellow cartoon giraffe -->
+        <rect x="46" y="16" width="11" height="44" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+        <ellipse cx="52" cy="16" rx="10" ry="6" fill="#fbbf24"/>
+        <ellipse cx="62" cy="60" rx="18" ry="10" fill="#fbbf24"/>
+        <!-- Legs -->
+        <rect x="48" y="66" width="4" height="18" fill="#fbbf24"/>
+        <rect x="56" y="66" width="4" height="18" fill="#fbbf24"/>
+        <rect x="68" y="66" width="4" height="18" fill="#fbbf24"/>
+        <rect x="74" y="66" width="4" height="18" fill="#fbbf24"/>
+        <!-- Spots -->
+        <circle cx="51" cy="28" r="2.5" fill="#b45309"/>
+        <circle cx="52" cy="40" r="3" fill="#b45309"/>
+        <circle cx="60" cy="58" r="3.2" fill="#b45309"/>
+        <circle cx="70" cy="60" r="2.8" fill="#b45309"/>
+      </svg>`,
+
+      q5C: `<svg viewBox="0 0 120 90" class="w-full h-24">
+        <!-- Sporty Motorbike -->
+        <circle cx="32" cy="64" r="14" fill="#0f172a"/>
+        <circle cx="88" cy="64" r="14" fill="#0f172a"/>
+        <circle cx="32" cy="64" r="6" fill="#cbd5e1"/>
+        <circle cx="88" cy="64" r="6" fill="#cbd5e1"/>
+        <!-- Body fairing -->
+        <path d="M26 52 L48 38 L78 38 L92 50 L62 60 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+        <path d="M56 38 L76 30 L84 44 L66 46 Z" fill="#facc15"/>
+        <rect x="42" y="34" width="18" height="6" rx="2" fill="#1e293b"/>
+        <!-- Handlebars -->
+        <line x1="74" y1="30" x2="86" y2="24" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+    };
+
+    // =========================================================================
+    // 2. COMPLETE EXAM DATA & EXACT PDF ANSWER KEYS (58 Scored Items)
+    // =========================================================================
+    const PART1_QUESTIONS = [
+      {
+        id: 'EX', isExample: true, num: 'Example', text: 'What is Sam riding?', oval: 'oval-peach',
+        pics: [PART1_SVGS.exA, PART1_SVGS.exB, PART1_SVGS.exC], key: 'A',
+        tts: "Example. What is Sam riding? Boy: Is Sam riding a bike? Girl: No, look! Sam is riding a brown horse."
+      },
+      {
+        id: 'A1-1', num: '1', text: 'What is Anna drawing?', oval: 'oval-blue',
+        pics: [PART1_SVGS.q1A, PART1_SVGS.q1B, PART1_SVGS.q1C], key: 'B',
+        explain: 'Anna nói: "I\'m drawing a red airplane." → Đáp án B.',
+        tts: "One. What is Anna drawing? Man: Are you drawing a helicopter, Anna? Anna: No, I'm drawing a red airplane."
+      },
+      {
+        id: 'A1-2', num: '2', text: 'Which boy is Tom?', oval: 'oval-yellow',
+        pics: [PART1_SVGS.q2A, PART1_SVGS.q2B, PART1_SVGS.q2C], key: 'C',
+        explain: 'Tom là cậu bé mặc áo vàng cầm xe đua màu đỏ → Đáp án C.',
+        tts: "Two. Which boy is Tom? Girl: Is that Tom with the robot? Boy: No, Tom is the boy in the yellow T-shirt holding a red race car."
+      },
+      {
+        id: 'A1-3', num: '3', text: 'What is Sue painting?', oval: 'oval-pink',
+        pics: [PART1_SVGS.q3A, PART1_SVGS.q3B, PART1_SVGS.q3C], key: 'A',
+        explain: 'Sue đang vẽ con búp bê hồng xanh → Đáp án A.',
+        tts: "Three. What is Sue painting? Boy: Look, Sue is painting something. Is it a monster or a bus? Girl: No, she's painting a cute pink and blue doll."
+      },
+      {
+        id: 'A1-4', num: '4', text: 'Where is Nick?', oval: 'oval-cream',
+        pics: [PART1_SVGS.q4A, PART1_SVGS.q4B, PART1_SVGS.q4C], key: 'B',
+        explain: 'Nick đang ở trong nhà bếp (kitchen) → Đáp án B.',
+        tts: "Four. Where is Nick? Mum: Is Nick in his bedroom or in the garden? Dad: No, he's in the kitchen right now."
+      },
+      {
+        id: 'A1-5', num: '5', text: 'What is Ben reading about?', oval: 'oval-lavender',
+        pics: [PART1_SVGS.q5A, PART1_SVGS.q5B, PART1_SVGS.q5C], key: 'C',
+        explain: 'Ben đang đọc sách về xe mô tô (motorbike) → Đáp án C.',
+        tts: "Five. What is Ben reading about? Girl: Is Ben reading a book about giraffes? Boy: No, he's reading about a motorbike!"
+      },
+    ];
+
+    const PART2_KEYS = {
+      'A2-1': { label: '1. Who with', key: 'Mum', accept: ['mum', 'his mum', 'my mum', 'mother', 'mom'], explain: 'Đáp án: Mum' },
+      'A2-2': { label: '2. Can see', key: '5 monkeys', explain: 'Đáp án: 5 monkeys' },
+      'A2-3': { label: '3. Favourite animals', key: 'dolphins', accept: ['dolphins', 'dolphin'], explain: 'Đáp án: dolphins' },
+      'A2-4': { label: '4. Can ride on', key: 'horse', accept: ['horse', 'a horse'], explain: 'Đáp án: horse (a horse)' },
+      'A2-5': { label: '5. Wants to buy', key: 'book', accept: ['book', 'a book'], explain: 'Đáp án: book (a book)' },
+    };
+
+    const B1_DATA = [
+      { id: 'B1-1', num: 1, opts: ['usually', 'weekend', 'sometimes', 'rarely'], key: 'B', explain: 'weekend là danh từ chỉ thời gian; các từ còn lại là trạng từ chỉ tần suất.' },
+      { id: 'B1-2', num: 2, opts: ['library', 'music room', 'corridor', 'art room'], key: 'C', explain: 'corridor là hành lang; các từ còn lại là phòng học chức năng.' },
+      { id: 'B1-3', num: 3, opts: ['football', 'violin', 'basketball', 'badminton'], key: 'B', explain: 'violin là nhạc cụ; các từ còn lại là môn thể thao.' },
+      { id: 'B1-4', num: 4, opts: ['pink', 'sandwich', 'green', 'blue'], key: 'B', explain: 'sandwich là đồ ăn; các từ còn lại là màu sắc.' },
+      { id: 'B1-5', num: 5, opts: ['theatre', 'campsite', 'gardener', 'bakery'], key: 'C', explain: 'gardener là nghề nghiệp; các từ còn lại là địa điểm.' },
+      { id: 'B1-6', num: 6, opts: ['Australian', 'Malaysia', 'American', 'Japanese'], key: 'B', explain: 'Malaysia là tên quốc gia; các từ còn lại là quốc tịch.' },
+    ];
+
+    const B2_DATA = [
+      { id: 'B2-1', num: 1, opts: ['<span class="u-phon">wh</span>ere', '<span class="u-phon">wh</span>at', '<span class="u-phon">wh</span>o', '<span class="u-phon">wh</span>y'], key: 'C', explain: '"who" phát âm là /h/; các từ còn lại phát âm là /w/.' },
+      { id: 'B2-2', num: 2, opts: ['<span class="u-phon">s</span>un', '<span class="u-phon">s</span>ure', '<span class="u-phon">s</span>ummer', '<span class="u-phon">s</span>even'], key: 'B', explain: '"sure" phát âm là /ʃ/; các từ còn lại phát âm là /s/.' },
+      { id: 'B2-3', num: 3, opts: ['l<span class="u-phon">a</span>ke', 'g<span class="u-phon">a</span>me', 'c<span class="u-phon">a</span>mpsite', 'pl<span class="u-phon">a</span>y'], key: 'C', explain: '"campsite" phát âm là /æ/; các từ còn lại phát âm là /eɪ/.' },
+      { id: 'B2-4', num: 4, opts: ['watch<span class="u-phon">ed</span>', 'danc<span class="u-phon">ed</span>', 'play<span class="u-phon">ed</span>', 'cook<span class="u-phon">ed</span>'], key: 'C', explain: '"played" có đuôi -ed phát âm là /d/; các từ còn lại phát âm là /t/.' },
+    ];
+
+    const B3_DATA = [
+      { id: 'B3-1', num: 1, opts: ['thirteen', 'fourteen', 'ninety', 'nineteen'], key: 'C', explain: '\'ninety nhấn âm 1; thirteen, fourteen, nineteen nhấn âm 2.' },
+      { id: 'B3-2', num: 2, opts: ['upstairs', 'library', 'downstairs', 'along'], key: 'B', explain: '\'library nhấn âm 1; upstairs, downstairs, along nhấn âm 2.' },
+      { id: 'B3-3', num: 3, opts: ['tomorrow', 'yesterday', 'bakery', 'cinema'], key: 'A', explain: 'to\'morrow nhấn âm 2; các từ còn lại nhấn âm 1.' },
+      { id: 'B3-4', num: 4, opts: ['dolphin', 'tennis', 'giraffe', 'teacher'], key: 'C', explain: 'gi\'raffe nhấn âm 2; các từ còn lại nhấn âm 1.' },
+    ];
+
+    const B4_DATA = [
+      { id: 'B4-1', num: 1, q: "Why would you like to be a doctor? – ________ I'd like to help people.", opts: ['And', 'But', 'Because', 'So'], key: 'C', explain: 'Câu hỏi "Why..." trả lời bằng "Because..." (bởi vì).' },
+      { id: 'B4-2', num: 2, q: 'She always helps her classmates. She is ________.', opts: ['active', 'clever', 'helpful', 'tall'], key: 'C', explain: 'helpful = hay giúp đỡ người khác.' },
+      { id: 'B4-3', num: 3, q: 'Mai lives in a ________ with a garden and a gate.', opts: ['flat', 'house', 'tower', 'classroom'], key: 'B', explain: 'Ngôi nhà có vườn và cổng là "house".' },
+      { id: 'B4-4', num: 4, q: 'Do you live in that tower? – No, I ________.', opts: ['am not', "isn't", "don't", "aren't"], key: 'C', explain: 'Câu hỏi với trợ động từ "Do you...?" trả lời phủ định là "No, I don\'t."' },
+      { id: 'B4-5', num: 5, q: "What's she like? – ________", opts: ["She's from Britain.", "She's friendly.", "She's British.", "She's ten."], key: 'B', explain: '"What\'s she like?" hỏi về tính cách → "She\'s friendly."' },
+      { id: 'B4-6', num: 6, q: 'Could you tell me the way to the library, please? – ________', opts: ["It's on the first floor.", 'Yes, I can.', 'Go along the corridor and turn left.', "I'm looking for it."], key: 'C', explain: 'Chỉ đường đi: "Go along the corridor and turn left."' },
+      { id: 'B4-7', num: 7, q: 'Linh often ________ her bike in the park.', opts: ['ride', 'rides', 'riding', 'rided'], key: 'B', explain: 'Thì hiện tại đơn với chủ ngữ số ít "Linh" → thêm s: rides.' },
+      { id: 'B4-8', num: 8, q: 'Yesterday, we ________ to the sports centre.', opts: ['go', 'goes', 'went', 'going'], key: 'C', explain: '"Yesterday" → quá khứ đơn của "go" là "went".' },
+      { id: 'B4-9', num: 9, q: 'My brother likes ________ cartoons in his free time.', opts: ['watch', 'watching', 'watches', 'watched'], key: 'B', explain: 'Cấu trúc: like + V-ing → watching.' },
+      { id: 'B4-10', num: 10, q: 'We bought some cakes and bread at the ________.', opts: ['bakery', 'theatre', 'campsite', 'cinema'], key: 'A', explain: 'Mua bánh ngọt và bánh mì tại tiệm bánh (bakery).' },
+      { id: 'B4-11', num: 11, q: 'The board is ________ the map and the picture.', opts: ['beside', 'in front of', 'between', 'above'], key: 'C', explain: 'Cấu trúc: between A and B (ở giữa A và B).' },
+      { id: 'B4-12', num: 12, q: "________ this? It's Linh's father.", opts: ['Whose', "Who's", 'Who', 'What'], key: 'B', explain: '"Who\'s this?" = Đây là ai? (Who is this?).' },
+      { id: 'B4-13', num: 13, q: 'Were you and Linh at the theatre yesterday? – No, ________.', opts: ["we weren't", "we wasn't", "we didn't", "I wasn't"], key: 'A', explain: '"Were you and Linh..." trả lời là "No, we weren\'t."' },
+      { id: 'B4-14', num: 14, q: 'What would you like ________ in the future?', opts: ['be', 'to be', 'being', 'is'], key: 'B', explain: 'Cấu trúc: would like + to V → to be.' },
+      { id: 'B4-15', num: 15, q: 'Can you tell me about yourself? – ________', opts: ['I like pizza.', "I'm in Class 5A.", "It's pink.", 'Yes, I do.'], key: 'B', explain: 'Giới thiệu bản thân: "I\'m in Class 5A."' },
+    ];
+
+    const B5_DATA = [
+      { id: 'B5-1', num: 1, q: 'Where does Nam live?', opts: ['in a house in Tran Phu Street', 'in a flat in Tran Phu Street', 'in a tower in King Street', 'in the countryside'], key: 'B', explain: 'Đoạn 1: "I live in a flat at 28 Tran Phu Street."' },
+      { id: 'B5-2', num: 2, q: 'What nationality is Peter?', opts: ['American', 'British', 'Australian', 'Malaysian'], key: 'C', explain: 'Đoạn 2: "He is Australian."' },
+      { id: 'B5-3', num: 3, q: 'Who helps Nam with English?', opts: ['his teacher', 'Peter', 'his mother', 'his sister'], key: 'B', explain: 'Đoạn 2: "He often helps me with English..." (Peter).' },
+      { id: 'B5-4', num: 4, q: 'What does Nam usually do at the weekend?', opts: ['He plays table tennis.', 'He goes for a walk with Peter.', 'He surfs the Internet.', 'He plays chess.'], key: 'B', explain: 'Đoạn 3: "At the weekend, I usually go for a walk with Peter."' },
+      { id: 'B5-5', num: 5, q: 'Where were Nam and Peter last Sunday?', opts: ['at the park', 'at the funfair', 'at the aquarium', 'at the theatre'], key: 'C', explain: 'Đoạn 3: "Last Sunday, we were at the aquarium."' },
+      { id: 'B5-6', num: 6, q: 'Which sentence is true about Nam?', opts: ['He is twelve years old.', 'He lives far from his school.', 'He often plays table tennis in his free time.', 'He was at the funfair last Sunday.'], key: 'C', explain: 'Đoạn 3: "In my free time, I often play table tennis."' },
+    ];
+
+    const B6_DATA = [
+      { id: 'B6-1', num: 1, words: ['live', 'Do', 'this', 'you', 'in', 'flat', '?'], key: 'Do you live in this flat?' },
+      { id: 'B6-2', num: 2, words: ['nationality', 'is', 'What', 'she', '?'], key: 'What nationality is she?' },
+      { id: 'B6-3', num: 3, words: ['like', 'doing', 'do', 'What', 'you', 'free time', 'your', 'in', '?'], key: 'What do you like doing in your free time?' },
+      { id: 'B6-4', num: 4, words: ['would', 'What', 'be', 'in', 'you', 'to', 'like', 'the future', '?'], key: 'What would you like to be in the future?' },
+      { id: 'B6-5', num: 5, words: ['beside', 'are', 'board', 'They', 'the', '.'], key: 'They are beside the board.' },
+      { id: 'B6-6', num: 6, words: ['you', 'Were', 'yesterday', 'aquarium', 'the', 'at', '?'], key: 'Were you at the aquarium yesterday?' },
+      { id: 'B6-7', num: 7, words: ["I'd", 'to', 'a', 'be', 'like', 'gardener', 'because', 'I', 'plants', 'and', 'love', 'flowers', '.'], key: "I'd like to be a gardener because I love plants and flowers." },
+      { id: 'B6-8', num: 8, words: ['helpful', 'She', 'and', 'is', 'helping', 'classmates', 'likes', 'her', '.'], key: 'She is helpful and likes helping her classmates.' },
+    ];
+
+    const B7_DATA = [
+      { id: 'B7-1', num: 1, prompt: 'could / you / tell / me / way / library / please / ?', key: 'Could you tell me the way to the library, please?' },
+      { id: 'B7-2', num: 2, prompt: 'why / he / like / read / books / ?', key: 'Why does he like reading books?' },
+      { id: 'B7-3', num: 3, prompt: 'I / usually / listen / music / weekend / .', key: 'I usually listen to music at the weekend.' },
+      { id: 'B7-4', num: 4, prompt: 'computer room / be / second floor / .', key: 'The computer room is on the second floor.' },
+      { id: 'B7-5', num: 5, prompt: 'where / erasers / ? / they / front / school bag / .', key: 'Where are the erasers? They are in front of the school bag.' },
+    ];
+
+    const ALL_QIDS = [
+      'A1-1','A1-2','A1-3','A1-4','A1-5',
+      'A2-1','A2-2','A2-3','A2-4','A2-5',
+      ...B1_DATA.map(q=>q.id),
+      ...B2_DATA.map(q=>q.id),
+      ...B3_DATA.map(q=>q.id),
+      ...B4_DATA.map(q=>q.id),
+      ...B5_DATA.map(q=>q.id),
+      ...B6_DATA.map(q=>q.id),
+      ...B7_DATA.map(q=>q.id),
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let userAnswers = {};
+    let gradedResults = {};
+    let isSubmitted = false;
+    let isTeacherMode = false;
+    let teacherShowKeys = false;
+    let timerInterval = null;
+    let secondsRemaining = 40 * 60; // 40 minutes
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Helper: normalize sentence for fair grading
+    function normalizeText(str) {
+      return (str || '')
+        .replace(/’/g, "'")
+        .replace(/\s+([?.!,])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    // Helper: Web Speech API TTS
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showModal('Thông báo', 'Trình duyệt của bạn không hỗ trợ đọc giọng nói tự động (Web Speech API).', false);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = 0.88;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith('en-GB')) || voices.find(v => v.lang.startsWith('en-US'));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // Custom Modal
+    function showModal(title, message, showCancel = true, onConfirm = null) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').innerHTML = message;
+      const cancelBtn = document.getElementById('modal-cancel');
+      const confirmBtn = document.getElementById('modal-confirm');
+      cancelBtn.classList.toggle('hidden', !showCancel);
+      modal.classList.remove('hidden');
+
+      confirmBtn.onclick = () => {
+        modal.classList.add('hidden');
+        if (onConfirm) onConfirm();
+      };
+      cancelBtn.onclick = () => {
+        modal.classList.add('hidden');
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDER EXAM QUESTIONS
+    // =========================================================================
+    function renderPart1() {
+      const container = document.getElementById('part1-grid');
+      container.innerHTML = PART1_QUESTIONS.map(q => `
+        <div id="q-card-${q.id}" class="rounded-2xl border border-slate-200 p-3.5 bg-white transition">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="text-sm sm:text-base font-extrabold text-slate-900">
+              <span class="${q.isExample ? 'text-slate-600' : 'text-amber-600'} mr-1">${q.num}${q.isExample ? ':' : '.'}</span>
+              ${q.text}
+            </div>
+            <button type="button" onclick="speakText(${JSON.stringify(q.tts).replace(/"/g, '&quot;')})"
+              class="no-print shrink-0 px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-bold cursor-pointer">
+              ▶ Nghe
+            </button>
+          </div>
+          <!-- Soft pastel rounded oval holding 3 SVG illustrations -->
+          <div class="${q.oval} rounded-full px-3 py-3 border border-black/5">
+            <div class="grid grid-cols-3 gap-2 items-end">
+              ${q.pics.map((svg, idx) => {
+                const letter = LETTERS[idx];
+                const isExTicked = q.isExample && letter === 'A';
+                return `
+                  <div class="pic-choice ${isExTicked ? 'example-ticked cursor-default' : 'cursor-pointer'} flex flex-col items-center gap-1.5 select-none"
+                       data-qid="${q.id}" data-val="${letter}"
+                       ${q.isExample ? '' : `onclick="selectPart1('${q.id}','${letter}')"`}>
+                    <div class="w-full flex items-center justify-center bg-white/40 rounded-xl p-1">${svg}</div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-extrabold text-amber-700">${letter}</span>
+                      <span class="tick-box">${isExTicked ? '✓' : ''}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div class="feedback-slot hidden mt-2 text-xs font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectPart1(qid, val) {
+      if (isSubmitted) return;
+      userAnswers[qid] = val;
+      const card = document.getElementById(`q-card-${qid}`);
+      card.querySelectorAll('.pic-choice').forEach(el => {
+        const isSel = el.dataset.val === val;
+        el.classList.toggle('selected', isSel);
+        el.querySelector('.tick-box').textContent = isSel ? '✓' : '';
+      });
+      updateProgress();
+    }
+
+    function renderCircleSection(targetId, data) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = data.map(q => `
+        <div id="q-card-${q.id}" class="rounded-xl border border-slate-200 p-3.5 bg-white transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-slate-800 w-7">${q.num}.</span>
+            <div class="flex flex-wrap gap-2 flex-1">
+              ${q.opts.map((opt, idx) => {
+                const letter = LETTERS[idx];
+                return `
+                  <button type="button" class="circle-opt" data-qid="${q.id}" data-val="${letter}"
+                    onclick="selectMCQ('${q.id}','${letter}')">
+                    <span class="opt-letter">${letter}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div class="feedback-slot hidden mt-2 text-xs font-semibold pl-7"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderMCQSection(targetId, data) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = data.map(q => `
+        <div id="q-card-${q.id}" class="rounded-xl border border-slate-200 p-3.5 bg-white transition">
+          <div class="font-bold text-slate-900 text-sm sm:text-base mb-2.5">
+            <span class="text-school-navy mr-1">${q.num}.</span> ${q.q}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, idx) => {
+              const letter = LETTERS[idx];
+              return `
+                <button type="button" class="circle-opt justify-start text-left rounded-xl px-3 py-2"
+                  data-qid="${q.id}" data-val="${letter}"
+                  onclick="selectMCQ('${q.id}','${letter}')">
+                  <span class="opt-letter shrink-0">${letter}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="feedback-slot hidden mt-2 text-xs font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectMCQ(qid, val) {
+      if (isSubmitted) return;
+      userAnswers[qid] = val;
+      const card = document.getElementById(`q-card-${qid}`);
+      card.querySelectorAll('.circle-opt').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.val === val);
+      });
+      updateProgress();
+    }
+
+    function renderB6() {
+      const container = document.getElementById('sec-b6');
+      container.innerHTML = B6_DATA.map(q => `
+        <div id="q-card-${q.id}" class="rounded-xl border border-slate-200 p-4 bg-white transition">
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <div class="font-bold text-slate-900 text-sm sm:text-base">
+              <span class="text-school-navy mr-1">${q.num}.</span>
+              <span class="text-slate-600 font-semibold">${q.words.join(' / ')}</span>
+            </div>
+            <button type="button" onclick="resetB6('${q.id}')"
+              class="no-print shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+              Xóa / Đặt lại
+            </button>
+          </div>
+          <!-- Clickable Word Chips -->
+          <div class="no-print flex flex-wrap gap-1.5 mb-2.5" id="chips-${q.id}">
+            ${q.words.map((w, idx) => `
+              <button type="button" class="word-chip" data-qid="${q.id}" data-idx="${idx}" data-word="${w.replace(/"/g,'&quot;')}"
+                onclick="clickWordChip(this)">${w}</button>
+            `).join('')}
+          </div>
+          <!-- Editable Sentence Input -->
+          <input id="input-${q.id}" data-qid="${q.id}" type="text" placeholder="Xếp hoặc gõ câu hoàn chỉnh vào đây..."
+            oninput="onSentenceInput('${q.id}', this.value)"
+            class="notebook-input w-full text-sm sm:text-base" />
+          <div class="feedback-slot hidden mt-2 text-xs font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function clickWordChip(btn) {
+      if (isSubmitted || btn.classList.contains('used')) return;
+      const qid = btn.dataset.qid;
+      const word = btn.dataset.word;
+      const input = document.getElementById(`input-${qid}`);
+      let cur = input.value.trim();
+      if (['?', '.', ','].includes(word)) {
+        input.value = cur + word;
+      } else {
+        input.value = cur ? cur + ' ' + word : word;
+      }
+      btn.classList.add('used');
+      onSentenceInput(qid, input.value);
+    }
+
+    function resetB6(qid) {
+      if (isSubmitted) return;
+      document.getElementById(`input-${qid}`).value = '';
+      document.querySelectorAll(`#chips-${qid} .word-chip`).forEach(c => c.classList.remove('used'));
+      onSentenceInput(qid, '');
+    }
+
+    function renderB7() {
+      const container = document.getElementById('sec-b7');
+      container.innerHTML = B7_DATA.map(q => `
+        <div id="q-card-${q.id}" class="rounded-xl border border-slate-200 p-4 bg-white transition">
+          <div class="font-bold text-slate-900 text-sm sm:text-base mb-2">
+            <span class="text-school-navy mr-1">${q.num}.</span>
+            <span class="text-slate-700">${q.prompt}</span>
+          </div>
+          <input id="input-${q.id}" data-qid="${q.id}" type="text" placeholder="Viết câu hoàn chỉnh vào đây..."
+            oninput="onSentenceInput('${q.id}', this.value)"
+            class="notebook-input w-full text-sm sm:text-base" />
+          <div class="feedback-slot hidden mt-2 text-xs font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function onSentenceInput(qid, val) {
+      userAnswers[qid] = val;
+      updateProgress();
+    }
+
+    // Bind Part 2 inputs
+    function bindPart2Inputs() {
+      ['a2-1','a2-3','a2-4','a2-5'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          userAnswers[el.dataset.qid] = el.value;
+          updateProgress();
+        });
+      });
+      const nEl = document.getElementById('a2-2-num');
+      const aEl = document.getElementById('a2-2-animal');
+      const syncA22 = () => {
+        const combined = `${nEl.value.trim()} ${aEl.value.trim()}`.trim();
+        userAnswers['A2-2'] = combined;
+        updateProgress();
+      };
+      nEl.addEventListener('input', syncA22);
+      aEl.addEventListener('input', syncA22);
+    }
+
+    // =========================================================================
+    // 5. PROGRESS & NAVIGATOR
+    // =========================================================================
+    function isAnswered(qid) {
+      const val = userAnswers[qid];
+      return typeof val === 'string' && val.trim().length > 0;
+    }
+
+    function updateProgress() {
+      const count = ALL_QIDS.filter(isAnswered).length;
+      document.getElementById('hdr-progress').textContent = `Đã làm: ${count}/58`;
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      const sections = [
+        { title: 'Part A.1 – Listen & tick', ids: ['A1-1','A1-2','A1-3','A1-4','A1-5'] },
+        { title: 'Part A.2 – Listen & write', ids: ['A2-1','A2-2','A2-3','A2-4','A2-5'] },
+        { title: 'Part B.I – Odd one out', ids: B1_DATA.map(q=>q.id) },
+        { title: 'Part B.II – Pronunciation', ids: B2_DATA.map(q=>q.id) },
+        { title: 'Part B.III – Stress', ids: B3_DATA.map(q=>q.id) },
+        { title: 'Part B.IV – Multiple choice', ids: B4_DATA.map(q=>q.id) },
+        { title: 'Part B.V – Reading', ids: B5_DATA.map(q=>q.id) },
+        { title: 'Part B.VI – Rearrange', ids: B6_DATA.map(q=>q.id) },
+        { title: 'Part B.VII – Write sentences', ids: B7_DATA.map(q=>q.id) },
+      ];
+      const body = document.getElementById('navigator-body');
+      body.innerHTML = sections.map(sec => `
+        <div>
+          <div class="text-xs font-bold text-slate-600 mb-1.5">${sec.title}</div>
+          <div class="grid grid-cols-5 gap-1.5">
+            ${sec.ids.map((id, i) => {
+              let cls = 'bg-slate-200 text-slate-700 hover:bg-slate-300';
+              if (isSubmitted) {
+                cls = gradedResults[id] ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white';
+              } else if (isAnswered(id)) {
+                cls = 'bg-blue-600 text-white';
+              }
+              return `<button type="button" onclick="scrollToQ('${id}')" class="h-9 rounded-lg text-xs font-extrabold transition cursor-pointer ${cls}">${i+1}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function scrollToQ(qid) {
+      document.getElementById('navigator-drawer').classList.add('hidden');
+      const el = document.getElementById(`q-card-${qid}`);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // 6. TIMER (40:00)
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsRemaining = 40 * 60;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerUI();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitAndGrade(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const badge = document.getElementById('timer-badge');
+      document.getElementById('timer-display').textContent = formatTime(Math.max(0, secondsRemaining));
+      badge.className = 'px-3.5 py-1.5 rounded-xl border font-mono font-extrabold text-base sm:text-lg flex items-center gap-1.5 shrink-0 transition';
+      if (secondsRemaining < 5 * 60) {
+        badge.classList.add('bg-red-100', 'border-red-500', 'text-red-700', 'timer-danger');
+      } else if (secondsRemaining < 10 * 60) {
+        badge.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-800');
+      } else {
+        badge.classList.add('bg-slate-100', 'border-slate-300', 'text-slate-900');
+      }
+    }
+
+    // =========================================================================
+    // 7. GRADING & FEEDBACK
+    // =========================================================================
+    function gradeQuestion(id) {
+      const raw = (userAnswers[id] || '').trim();
+      const norm = normalizeText(raw);
+
+      // Part A.1
+      const p1 = PART1_QUESTIONS.find(q => q.id === id);
+      if (p1) return { ok: raw === p1.key, key: p1.key, explain: p1.explain };
+
+      // Part A.2
+      if (id === 'A2-2') {
+        const nVal = normalizeText(document.getElementById('a2-2-num').value);
+        const aVal = normalizeText(document.getElementById('a2-2-animal').value);
+        const okNum = (nVal === '5' || nVal === 'five');
+        const okAni = (aVal === 'monkeys' || aVal === 'monkey');
+        return { ok: okNum && okAni, key: '5 monkeys', explain: 'Đáp án đúng: 5 monkeys' };
+      }
+      if (PART2_KEYS[id]) {
+        const info = PART2_KEYS[id];
+        const ok = info.accept.includes(norm);
+        return { ok, key: info.key, explain: info.explain };
+      }
+
+      // B1, B2, B3, B4, B5
+      const mcqAll = [...B1_DATA, ...B2_DATA, ...B3_DATA, ...B4_DATA, ...B5_DATA];
+      const mq = mcqAll.find(q => q.id === id);
+      if (mq) return { ok: raw === mq.key, key: mq.key, explain: mq.explain };
+
+      // B6 & B7
+      const sAll = [...B6_DATA, ...B7_DATA];
+      const sq = sAll.find(q => q.id === id);
+      if (sq) {
+        const ok = norm === normalizeText(sq.key);
+        return { ok, key: sq.key, explain: `Đáp án chuẩn: ${sq.key}` };
+      }
+      return { ok: false, key: '', explain: '' };
+    }
+
+    function submitAndGrade(isTimeout = false) {
+      if (isSubmitted) return;
+      stopSpeech();
+      clearInterval(timerInterval);
+      isSubmitted = true;
+
+      let totalCorrect = 0;
+      ALL_QIDS.forEach(id => {
+        const res = gradeQuestion(id);
+        gradedResults[id] = res.ok;
+        if (res.ok) totalCorrect++;
+
+        // Apply visual feedback to card
+        const card = document.getElementById(`q-card-${id}`);
+        if (card) {
+          card.classList.remove('state-correct', 'state-wrong');
+          card.classList.add(res.ok ? 'state-correct' : 'state-wrong');
+
+          // Highlight MCQ options
+          card.querySelectorAll('.circle-opt').forEach(btn => {
+            if (btn.dataset.val === res.key) btn.classList.add('opt-correct');
+            else if (btn.dataset.val === userAnswers[id] && !res.ok) btn.classList.add('opt-wrong');
+          });
+
+          // Show feedback text
+          const slot = card.querySelector('.feedback-slot');
+          if (slot) {
+            slot.classList.remove('hidden');
+            slot.innerHTML = res.ok
+              ? `<span class="text-emerald-700">✓ Chính xác!</span> <span class="text-slate-600 font-normal">${res.explain}</span>`
+              : `<span class="text-red-700">✗ Chưa đúng.</span> <span class="text-slate-800">${res.explain}</span>`;
+          }
+        }
+      });
+
+      // Disable inputs
+      document.querySelectorAll('#exam-container input').forEach(i => i.disabled = true);
+
+      // Show transcripts after submission
+      document.getElementById('transcript-p1-wrap').classList.remove('hidden');
+      document.getElementById('transcript-p2-wrap').classList.remove('hidden');
+
+      // Scoreboard
+      const score10 = ((totalCorrect / 58) * 10).toFixed(2);
+      const timeUsed = (40 * 60) - Math.max(0, secondsRemaining);
+      document.getElementById('res-score-10').textContent = score10;
+      document.getElementById('res-raw').textContent = `${totalCorrect}/58`;
+      document.getElementById('res-time').textContent = formatTime(timeUsed);
+      document.getElementById('res-student-line').textContent =
+        `${document.getElementById('hdr-student-name').textContent} – ${document.getElementById('hdr-student-class').textContent}`;
+      document.getElementById('res-date-line').textContent = document.getElementById('paper-date').textContent;
+
+      let rating = 'Cần cố gắng thêm! Em xem kỹ các câu sai nhé.';
+      if (score10 >= 9) rating = 'Xuất sắc! Rất đáng khen!';
+      else if (score10 >= 8) rating = 'Giỏi! Làm bài rất tốt!';
+      else if (score10 >= 6.5) rating = 'Khá! Ôn thêm một chút sẽ đạt điểm cao hơn.';
+      else if (score10 >= 5) rating = 'Đạt! Cần ôn luyện thêm từ vựng và cấu trúc câu.';
+      document.getElementById('res-rating').textContent = isTimeout
+        ? `Hết giờ làm bài! ${rating}`
+        : rating;
+
+      // Breakdown table
+      const groups = [
+        { name: 'Part A.1 – Listen and tick', ids: ['A1-1','A1-2','A1-3','A1-4','A1-5'] },
+        { name: 'Part A.2 – Listen and write', ids: ['A2-1','A2-2','A2-3','A2-4','A2-5'] },
+        { name: 'Part B.I – Circle the odd one', ids: B1_DATA.map(q=>q.id) },
+        { name: 'Part B.II – Pronunciation', ids: B2_DATA.map(q=>q.id) },
+        { name: 'Part B.III – Stress pattern', ids: B3_DATA.map(q=>q.id) },
+        { name: 'Part B.IV – Choose the correct answer', ids: B4_DATA.map(q=>q.id) },
+        { name: 'Part B.V – Reading comprehension', ids: B5_DATA.map(q=>q.id) },
+        { name: 'Part B.VI – Rearrange the words', ids: B6_DATA.map(q=>q.id) },
+        { name: 'Part B.VII – Write complete sentences', ids: B7_DATA.map(q=>q.id) },
+      ];
+      document.getElementById('res-breakdown-body').innerHTML = groups.map(g => {
+        const c = g.ids.filter(id => gradedResults[id]).length;
+        const pct = Math.round((c / g.ids.length) * 100);
+        return `
+          <tr>
+            <td class="p-2.5 font-semibold text-slate-800">${g.name}</td>
+            <td class="p-2.5 text-center font-bold text-slate-900">${c} / ${g.ids.length}</td>
+            <td class="p-2.5 text-right font-bold ${pct >= 80 ? 'text-emerald-600' : pct >= 50 ? 'text-amber-600' : 'text-red-600'}">${pct}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('results-dashboard').classList.remove('hidden');
+      renderNavigator();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTeacherAnswerKeys() {
+      teacherShowKeys = !teacherShowKeys;
+      const btn = document.getElementById('btn-toggle-teacher-key');
+      btn.textContent = teacherShowKeys ? 'Ẩn đáp án' : 'Hiện đáp án';
+      ALL_QIDS.forEach(id => {
+        const card = document.getElementById(`q-card-${id}`);
+        if (!card) return;
+        const slot = card.querySelector('.feedback-slot');
+        const info = gradeQuestion(id);
+        if (teacherShowKeys) {
+          if (slot) {
+            slot.classList.remove('hidden');
+            slot.innerHTML = `<span class="text-amber-800 font-bold">🔑 Đáp án: ${info.key}</span> <span class="text-slate-600 font-normal">(${info.explain})</span>`;
+          }
+        } else {
+          if (slot && !isSubmitted) slot.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. INIT & EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPart1();
+      bindPart2Inputs();
+      renderCircleSection('sec-b1', B1_DATA);
+      renderCircleSection('sec-b2', B2_DATA);
+      renderCircleSection('sec-b3', B3_DATA);
+      renderMCQSection('sec-b4-p2', B4_DATA.slice(0, 6));
+      renderMCQSection('sec-b4-p3', B4_DATA.slice(6));
+      renderMCQSection('sec-b5-p3', B5_DATA.slice(0, 4));
+      renderMCQSection('sec-b5-p4', B5_DATA.slice(4));
+      renderB6();
+      renderB7();
+      updateProgress();
+
+      // Start Exam
+      document.getElementById('btn-start-exam').addEventListener('click', () => {
+        const name = document.getElementById('input-fullname').value.trim() || 'Học sinh';
+        const cls = document.getElementById('input-class').value.trim() || '5';
+        const date = document.getElementById('input-date').value.trim() || '28/12/2026';
+        document.getElementById('hdr-student-name').textContent = name;
+        document.getElementById('hdr-student-class').textContent = `Class ${cls}`;
+        document.getElementById('paper-fullname').textContent = name;
+        document.getElementById('paper-class').textContent = cls;
+        document.getElementById('paper-date').textContent = date;
+
+        isTeacherMode = false;
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('sticky-header').classList.remove('hidden');
+        document.getElementById('exam-container').classList.remove('hidden');
+        document.getElementById('teacher-banner').classList.add('hidden');
+        document.getElementById('btn-toggle-teacher-key').classList.add('hidden');
+        startTimer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Teacher Mode Entry
+      document.getElementById('btn-teacher-mode-entry').addEventListener('click', () => {
+        showModal(
+          'Chế độ Giáo viên',
+          'Mở toàn bộ đề thi ở chế độ xem trước (không tính giờ đếm ngược) và bật nút xem đáp án mẫu?',
+          true,
+          () => {
+            isTeacherMode = true;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('sticky-header').classList.remove('hidden');
+            document.getElementById('exam-container').classList.remove('hidden');
+            document.getElementById('teacher-banner').classList.remove('hidden');
+            document.getElementById('btn-toggle-teacher-key').classList.remove('hidden');
+            document.getElementById('transcript-p1-wrap').classList.remove('hidden');
+            document.getElementById('transcript-p2-wrap').classList.remove('hidden');
+            document.getElementById('timer-display').textContent = 'GV';
+          }
+        );
+      });
+
+      document.getElementById('btn-toggle-teacher-key').addEventListener('click', toggleTeacherAnswerKeys);
+      document.getElementById('btn-exit-teacher').addEventListener('click', () => location.reload());
+
+      // TTS Full Part 1 & Part 2
+      document.getElementById('btn-play-part1').addEventListener('click', () => {
+        speakText(PART1_QUESTIONS.map(q => q.tts).join(' ... '));
+      });
+      document.getElementById('btn-play-part2').addEventListener('click', () => {
+        const script = "Part two. Listen and write. Example. Hi Peter! Where did you go yesterday? I went to the zoo. It's called World Zoo. W O R L D. ... One. Who did you go with? I went with my Mum. ... Two. What animals did you see? Oh, I saw 5 monkeys! They were really funny. ... Three. What are your favourite animals? My favourite animals are dolphins. ... Four. Could you ride on an animal? Yes! I could ride on a horse. ... Five. Did you want to buy something at the zoo shop? Yes, I wanted to buy a book about animals.";
+        speakText(script);
+      });
+
+      // Navigator Drawer
+      document.getElementById('btn-toggle-nav').addEventListener('click', () => {
+        document.getElementById('navigator-drawer').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-nav').addEventListener('click', () => {
+        document.getElementById('navigator-drawer').classList.add('hidden');
+      });
+
+      // Submit Buttons
+      const handleSubmitClick = () => {
+        if (isSubmitted) return;
+        const unanswered = ALL_QIDS.length - ALL_QIDS.filter(isAnswered).length;
+        const msg = unanswered > 0
+          ? `Em còn <strong>${unanswered} câu chưa trả lời</strong>. Em có chắc chắn muốn nộp bài ngay bây giờ không?`
+          : 'Em đã trả lời đầy đủ tất cả 58 câu hỏi. Em có muốn nộp bài và chấm điểm ngay?';
+        showModal('Xác nhận nộp bài', msg, true, () => submitAndGrade(false));
+      };
+      document.getElementById('btn-submit-exam').addEventListener('click', handleSubmitClick);
+      document.getElementById('btn-submit-bottom').addEventListener('click', handleSubmitClick);
+
+      // Filter buttons
+      document.getElementById('btn-filter-all').addEventListener('click', () => {
+        ALL_QIDS.forEach(id => {
+          const el = document.getElementById(`q-card-${id}`);
+          if (el) el.classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-filter-wrong').addEventListener('click', () => {
+        ALL_QIDS.forEach(id => {
+          const el = document.getElementById(`q-card-${id}`);
+          if (el) el.classList.toggle('hidden', !!gradedResults[id]);
+        });
+      });
+
+      // Retry
+      document.getElementById('btn-retry-exam').addEventListener('click', () => location.reload());
+    });
+  </script>
+</body>
+</html>
