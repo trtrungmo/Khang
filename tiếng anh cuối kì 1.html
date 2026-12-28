@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Môn Tiếng Anh 6 (2026 - 2027) | Interactive Quiz</title>
+  <!-- Google Font: Be Vietnam Pro for crisp Vietnamese diacritics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            primary: '#2563eb',
+            success: '#059669',
+            danger: '#e11d48',
+            warning: '#d97706',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    @keyframes pulseRed {
+      0%, 100% { transform: scale(1); background-color: #e11d48; }
+      50% { transform: scale(1.04); background-color: #be123c; }
+    }
+    .timer-danger {
+      animation: pulseRed 1s infinite;
+      color: #fff !important;
+    }
+    u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+    /* Custom scrollbar for tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .sticky-header {
+        position: static !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-24">
+
+  <!-- Sticky Header Bar -->
+  <header class="sticky-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <!-- Top Row: Title + Timer + Main Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+            TA6
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+              Ôn Tập Môn Tiếng Anh 6 (2026 - 2027)
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate" id="headerModeLabel">
+              Chế độ: Xem trước đáp án 1 lượt
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Timer Badge -->
+          <div id="timerBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm border border-slate-200 tabular-nums">
+            <span>⏱️</span>
+            <span id="timerText">30:00</span>
+          </div>
+
+          <!-- Header Action Buttons (Managed by state) -->
+          <button id="btnHeaderTheory" type="button" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold text-xs sm:text-sm border border-indigo-200 transition cursor-pointer">
+            📚 <span class="hidden sm:inline">Lý thuyết & Speaking</span>
+          </button>
+          <button id="btnHeaderPreviewToggle" type="button" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-xs sm:text-sm border border-emerald-200 transition cursor-pointer">
+            👁️ <span id="btnHeaderPreviewText">Ẩn đáp án</span>
+          </button>
+          <button id="btnHeaderStart" type="button" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            ▶️ Bắt đầu làm bài
+          </button>
+          <button id="btnHeaderSubmit" type="button" class="no-print hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            ✅ Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Row (Visible primarily in ACTIVE mode) -->
+      <div id="progressBarWrap" class="hidden mt-2 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-600 mb-1.5">
+          <div class="flex items-center gap-3">
+            <span id="progressGradedText" class="text-blue-700 font-semibold">Đã làm: 0 / 78 câu tính điểm</span>
+            <span id="progressWritingText" class="text-amber-700 font-semibold">Viết: 0 / 20 câu tự kiểm tra</span>
+          </div>
+          <span id="progressPercentText" class="text-slate-500">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Section Tabs -->
+      <nav id="sectionTabs" class="no-print flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 pb-0.5">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- Auto-submit Time Up Banner -->
+    <div id="timeUpBanner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 text-rose-800 flex items-center gap-3 shadow-sm">
+      <span class="text-2xl">⏰</span>
+      <div>
+        <p class="font-bold">Đã hết 30 phút! Hệ thống đã tự động nộp bài.</p>
+        <p class="text-sm text-rose-700">Xem điểm số và đối chiếu đáp án chi tiết ở bảng kết quả bên dưới.</p>
+      </div>
+    </div>
+
+    <!-- Hero / Welcome Card (Shown in PREVIEW mode) -->
+    <section id="heroPreviewCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+            🎓 Đề Ôn Tập Tiếng Anh 6 • Năm học 2026 - 2027
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            ĐÁP ÁN NỘI DUNG ÔN TẬP MÔN TIẾNG ANH 6
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+            Gồm <strong class="text-blue-700">78 câu trắc nghiệm & đúng/sai CÓ TÍNH ĐIỂM</strong> (tự động quy đổi thang điểm 10)
+            và <strong class="text-amber-700">20 câu viết lại câu / sắp xếp câu KHÔNG TÍNH ĐIỂM</strong> (học sinh tự đối chiếu đáp án mẫu sau khi nộp bài).
+            Thời gian làm bài: <strong class="text-slate-900">30 phút</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-medium">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">I. Listening (8)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">II. Phonetics (10)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">III. Vocab & Grammar (45)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">IV. Reading (15)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">V. Writing (20 - Tự kiểm tra)</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2.5 shrink-0 md:min-w-[230px]">
+          <button id="btnHeroStart" type="button" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+            ▶️ Bắt đầu làm bài (30:00)
+          </button>
+          <button id="btnHeroPreviewToggle" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-sm border border-emerald-200 transition cursor-pointer">
+            👁️ Xem đáp án 1 lượt: <span id="heroToggleStatus">ĐANG HIỆN</span>
+          </button>
+          <button id="btnHeroTheory" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-semibold text-sm border border-indigo-200 transition cursor-pointer">
+            📚 Xem Lý thuyết & Speaking (A–C)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Score Dashboard (Shown in SUBMITTED mode) -->
+    <section id="scoreDashboard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card">
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-blue-100 text-xs font-semibold uppercase tracking-wider">Kết quả bài làm</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">
+              Điểm số: <span id="finalScoreText">0.00</span> / 10
+            </h2>
+            <p class="text-sm text-blue-100 mt-1">
+              Thời gian làm bài: <strong id="elapsedTimeText" class="text-white">00:00</strong>
+            </p>
+          </div>
+          <div id="feedbackBadge" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 text-white font-bold text-sm sm:text-base self-start sm:self-center">
+            <!-- JS filled -->
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Breakdown Counters -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center">
+            <div class="text-2xl font-extrabold text-emerald-700" id="statCorrect">0</div>
+            <div class="text-xs font-semibold text-emerald-800 mt-0.5">Câu đúng</div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-center">
+            <div class="text-2xl font-extrabold text-rose-700" id="statWrong">0</div>
+            <div class="text-xs font-semibold text-rose-800 mt-0.5">Câu sai</div>
+          </div>
+          <div class="rounded-xl bg-slate-100 border border-slate-200 p-3 text-center">
+            <div class="text-2xl font-extrabold text-slate-700" id="statBlank">0</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Bỏ trống</div>
+          </div>
+        </div>
+
+        <!-- Section Breakdown -->
+        <div id="sectionScoresGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Writing Self-check Note -->
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p class="text-sm text-amber-900">
+            <strong>Phần V (20 câu Writing):</strong> Phần trả lời ngắn / viết lại câu <strong>KHÔNG tính điểm tự động</strong> — hãy đối chiếu đáp án mẫu bên dưới để tự kiểm tra.
+          </p>
+          <span id="writingSelfCheckTally" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs shrink-0 border border-amber-300">
+            Tự kiểm tra Writing: 0 / 20 câu đúng ý
+          </span>
+        </div>
+
+        <!-- Result Filters & Action Buttons -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-rfilter="all" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer">
+              Tất cả câu (98)
+            </button>
+            <button type="button" data-rfilter="wrong" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              Câu sai & bỏ trống
+            </button>
+            <button type="button" data-rfilter="writing" class="result-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">
+              Phần V - Tự kiểm tra (20)
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnResultRetry" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              🔄 Làm lại bài mới (30:00)
+            </button>
+            <button id="btnResultPreview" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold cursor-pointer">
+              👁️ Xem lại đáp án 1 lượt
+            </button>
+            <button id="btnPrintResult" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+              🖨️ In kết quả
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Questions Container -->
+    <div id="quizContent" class="space-y-6">
+      <!-- Dynamically rendered by JS -->
+    </div>
+
+    <!-- Bottom Submit Bar (Shown in ACTIVE mode) -->
+    <div id="bottomSubmitBar" class="hidden no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-slate-900">Đã hoàn thành bài làm?</p>
+        <p class="text-sm text-slate-600" id="bottomProgressNote">Hệ thống sẽ chấm điểm 78 câu trắc nghiệm & đúng/sai và hiện đáp án mẫu cho 20 câu Writing.</p>
+      </div>
+      <button id="btnBottomSubmit" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+        ✅ Nộp bài (Submit)
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btnBackToTop" type="button" aria-label="Lên đầu trang" class="no-print fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center font-bold text-lg opacity-0 pointer-events-none transition-all duration-300 cursor-pointer">
+    ↑
+  </button>
+
+  <!-- Confirm Submit Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <span class="text-3xl">⚠️</span>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Xác nhận nộp bài</h3>
+          <p class="text-sm text-slate-600 mt-1" id="confirmModalText">
+            Bạn còn câu hỏi chưa trả lời. Bạn vẫn muốn nộp bài chứ?
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btnCancelSubmit" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm cursor-pointer">
+          Tiếp tục làm bài
+        </button>
+        <button id="btnConfirmSubmit" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
+          Vẫn nộp bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theory & Speaking Reference Modal (Parts A, B, C) -->
+  <div id="theoryModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-indigo-50">
+        <div>
+          <h3 class="text-lg font-extrabold text-indigo-950">📚 Lý thuyết trọng tâm & Speaking (Mục A – B – C)</h3>
+          <p class="text-xs text-indigo-700">Ôn tập nhanh ngữ pháp, từ vựng Units 1–6 và câu hỏi nói Tiếng Anh 6</p>
+        </div>
+        <button id="btnCloseTheory" type="button" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-lg border border-slate-200 cursor-pointer">✕</button>
+      </div>
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-6 text-sm text-slate-700 leading-relaxed">
+        <!-- A. Grammar -->
+        <div class="space-y-3">
+          <h4 class="text-base font-extrabold text-blue-700 border-b border-blue-100 pb-1">A. GRAMMAR (NGỮ PHÁP)</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>1. Present simple</strong> (Thì hiện tại đơn)</li>
+            <li><strong>2. Present continuous</strong> (Thì hiện tại tiếp diễn)</li>
+            <li>
+              <strong>3. Comparative adjectives (Tính từ so sánh hơn):</strong>
+              <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                <li><strong>Short adj (Tính từ ngắn):</strong> 1 âm tiết (long, short, small, big...) hoặc 2 âm tiết tận cùng bằng <em>-et, -ow, -le, -er, -y</em> (quiet, narrow, simple, clever, funny...).<br />
+                  Công thức: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-900">S1 + to be + adj + er + than + S2</code> (VD: China is bigger than India.)</li>
+                <li><strong>Long adj (Tính từ dài):</strong> Từ 2 âm tiết trở lên (trừ ngoại lệ trên).<br />
+                  Công thức: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-900">S1 + to be + more + adj + than + S2</code> (VD: Countryside is more peaceful than city.)</li>
+                <li><strong>Quy tắc thêm -er:</strong> Tận cùng 1 phụ âm → thêm -er (old → older); tận cùng "e" → thêm -r (nice → nicer); 1 âm tiết CVC (nguyên âm + phụ âm) → gấp đôi phụ âm cuối + er (big → bigger); tận cùng "y" → bỏ "y" thêm -ier (funny → funnier).</li>
+              </ul>
+              <div class="mt-2 overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-slate-200 rounded-lg">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-800">
+                      <th class="border border-slate-200 px-3 py-1.5 text-left">Adjective (Đặc biệt)</th>
+                      <th class="border border-slate-200 px-3 py-1.5 text-left">Comparative</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="border border-slate-200 px-3 py-1">good (tốt)</td><td class="border border-slate-200 px-3 py-1 font-bold text-blue-700">better</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1">bad (tệ)</td><td class="border border-slate-200 px-3 py-1 font-bold text-blue-700">worse</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1">far (xa)</td><td class="border border-slate-200 px-3 py-1 font-bold text-blue-700">farther / further</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1">many / much (nhiều)</td><td class="border border-slate-200 px-3 py-1 font-bold text-blue-700">more</td></tr>
+                    <tr><td class="border border-slate-200 px-3 py-1">little (ít)</td><td class="border border-slate-200 px-3 py-1 font-bold text-blue-700">less</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>
+              <strong>4. Indefinite quantifiers (Lượng từ bất định):</strong>
+              <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                <li><strong>Some:</strong> N đếm được số nhiều / N không đếm được — câu khẳng định, lời mời, đề nghị.</li>
+                <li><strong>A few:</strong> N đếm được số nhiều (một vài). | <strong>A little:</strong> N không đếm được (một chút).</li>
+                <li><strong>Many:</strong> N đếm được số nhiều (nhiều). | <strong>Much:</strong> N không đếm được (nhiều).</li>
+                <li><strong>Any:</strong> Dùng trong câu phủ định và nghi vấn.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>5. Modals (Động từ khuyết thiếu):</strong><br />
+              <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-900">S + should / shouldn’t + V</code> (lời khuyên: nên / không nên)<br />
+              <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-900">S + must / mustn’t + V</code> (bắt buộc: phải / không được phép)
+            </li>
+          </ul>
+        </div>
+
+        <!-- B. Vocabulary -->
+        <div class="space-y-2">
+          <h4 class="text-base font-extrabold text-blue-700 border-b border-blue-100 pb-1">B. VOCABULARY (UNITS 1–6)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs font-semibold">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">Unit 1: My new school</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">Unit 2: My house</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">Unit 3: My friends</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">Unit 4: My neighbourhood</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">Unit 5: Natural wonders of Viet Nam</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">Unit 6: Our Tet holiday</div>
+          </div>
+        </div>
+
+        <!-- C. Speaking -->
+        <div class="space-y-3">
+          <h4 class="text-base font-extrabold text-blue-700 border-b border-blue-100 pb-1">C. SPEAKING</h4>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <p class="font-bold text-slate-900">Part 1: Self – introduction</p>
+            <ol class="list-decimal pl-5 space-y-0.5 text-xs sm:text-sm">
+              <li>What's your name and how old are you?</li>
+              <li>Where do you live? Who do you live with?</li>
+              <li>How many people are there in your family?</li>
+              <li>What do you like doing in your free time?</li>
+              <li>What's your favourite subject? Why?</li>
+              <li>What's your favourite food or sport?</li>
+              <li>What do you want to be in the future? Why?</li>
+            </ol>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 space-y-1">
+              <p class="font-bold text-emerald-900">TOPIC 1: Talk about your best friend</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-emerald-900/90">
+                <li>What’s his / her name?</li>
+                <li>What does he / she look like?</li>
+                <li>What’s he / she like?</li>
+                <li>Why do you like him / her?</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3.5 space-y-1">
+              <p class="font-bold text-blue-900">TOPIC 2: Talk about your neighbourhood</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-blue-900/90">
+                <li>Where are you living?</li>
+                <li>What do you like about your neighbourhood?</li>
+                <li>What do you dislike about it?</li>
+                <li>How are the people in your neighbourhood?</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 space-y-1">
+              <p class="font-bold text-amber-900">TOPIC 3: Talk about a travel attraction in Viet Nam</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-amber-900/90">
+                <li>What is it?</li>
+                <li>Where is it?</li>
+                <li>How do you go there?</li>
+                <li>What is special about it?</li>
+                <li>What can you do there?</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5 space-y-1">
+              <p class="font-bold text-rose-900">TOPIC 4: Talk about our Tet holiday</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-rose-900/90">
+                <li>When is it?</li>
+                <li>What do your family often do during Tet holiday?</li>
+                <li>What do you often do to help your family prepare for Tet holiday?</li>
+                <li>What activity do you like the most?</li>
+                <li>Who do you usually visit during Tet holiday?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE QUIZ DATA (78 GRADED + 20 WRITING = 98 QUESTIONS)
+    // =========================================================================
+    const PASSAGES = {
+      reading1: {
+        title: 'New Year and Halloween',
+        text: `New Year is one of the four important traditional (1) ______ in the United States. On New Year’s Eve, most people go to parties. At twelve o’clock at night, everyone says “Happy New Year!” and they (2) ______ their friends and relatives good luck. New Year’s parties usually last a long time. Some people don’t go home (3) ______ morning.
+Another holiday, Halloween, is mainly for children. On this holiday children dress up as witches, ghosts or other characters. Most of the children go from house to house and say “Trick or Treat”. (4) ______ the people at the house do not give them candy, the children (5) ______ play a trick on them. But this rarely happens. Most people give them candy or fruit.`
+      },
+      reading2: {
+        title: 'Reading Passage (Exercise 2)',
+        text: `Every year, my family spends the first two days of Tet at (1) _____ country house. The house is (2) _____ than our flat in Ha Noi, but the garden is large and very peaceful. Before Tet, my cousins and I help clean the rooms and (3) _____ the living room with peach flowers. My grandmother makes special food, and my grandfather prepares red envelopes for the children. On the first morning of Tet, we wear new clothes and say “Happy New Year” to our grandparents. We should (4) _____ politely and help younger children. We shouldn’t argue or break things. In the afternoon, relatives visit the house, so the rooms become quite (5) _____. I like the family gathering because everyone talks, eats and laughs together.`
+      },
+      reading3: {
+        title: 'Ban Gioc Waterfall',
+        text: `Ban Gioc Waterfall is one of the most beautiful waterfalls in Vietnam. It is in Cao Bang Province, in the north of Vietnam. The waterfall is on the border between Vietnam and China. It is famous for its beautiful scenery and clear blue water. The waterfall is very large and has many levels. Around the waterfall, there are green mountains, forests and rice fields. Many tourists visit Ban Gioc Waterfall to enjoy nature and take photos. The best time to visit Ban Gioc Waterfall is from September to October because the water is beautiful and strong. Visitors can take a boat trip near the waterfall and enjoy the scenery. They can also visit Nguom Ngao Cave, which is not far from the waterfall. Ban Gioc Waterfall is a wonderful place for people who love nature. We should keep the area clean and protect its natural beauty.`
+      }
+    };
+
+    const SECTIONS = [
+      { id: 'I', label: 'I. Listening (8)', title: 'I. LISTENING', totalGraded: 8 },
+      { id: 'II', label: 'II. Phonetics (10)', title: 'II. PHONETICS', totalGraded: 10 },
+      { id: 'III', label: 'III. Vocab & Grammar (45)', title: 'III. VOCABULARY AND GRAMMAR', totalGraded: 45 },
+      { id: 'IV', label: 'IV. Reading (15)', title: 'IV. READING', totalGraded: 15 },
+      { id: 'V', label: 'V. Writing (20 - Tự kiểm tra)', title: 'V. WRITING', totalGraded: 0 },
+    ];
+
+    const QUESTIONS = [
+      // ==================== SECTION I: LISTENING (8) ====================
+      { id: 'I_1', section: 'I', badge: 'I.1', group: 'Exercise 1. Listen to the conversation between Khang and Vy and tick True (T) or False (F).', type: 'tf',
+        prompt: '1. Vy lives in the suburbs of Ho Chi Minh City.',
+        options: [{ key: 'T', text: 'True (T)' }, { key: 'F', text: 'False (F)' }],
+        answer: 'T', exp: 'Theo bài nghe Unit 4 Skills 2, Vy sống ở vùng ngoại ô TP. Hồ Chí Minh.' },
+      { id: 'I_2', section: 'I', badge: 'I.2', group: 'Exercise 1. Listen to the conversation between Khang and Vy and tick True (T) or False (F).', type: 'tf',
+        prompt: '2. There are many shops, restaurants and art galleries near her house.',
+        options: [{ key: 'T', text: 'True (T)' }, { key: 'F', text: 'False (F)' }],
+        answer: 'T', exp: 'Gần nhà Vy có chợ lớn, nhiều cửa hàng, nhà hàng và phòng trưng bày nghệ thuật.' },
+      { id: 'I_3', section: 'I', badge: 'I.3', group: 'Exercise 1. Listen to the conversation between Khang and Vy and tick True (T) or False (F).', type: 'tf',
+        prompt: '3. The streets aren’t wide, and people are unfriendly.',
+        options: [{ key: 'T', text: 'True (T)' }, { key: 'F', text: 'False (F)' }],
+        answer: 'F', exp: 'Trong bài nghe, đường phố rộng rãi và người dân thân thiện, hay giúp đỡ.' },
+      { id: 'I_4', section: 'I', badge: 'I.4', group: 'Exercise 1. Listen to the conversation between Khang and Vy and tick True (T) or False (F).', type: 'tf',
+        prompt: '4. Vy likes the air because it is very clean, but she doesn’t like the streets because they are noisy and crowded.',
+        options: [{ key: 'T', text: 'True (T)' }, { key: 'F', text: 'False (F)' }],
+        answer: 'F', exp: 'Vy không thích cả không khí vì không sạch lắm do có nhà máy, và đường phố ồn ào, đông đúc.' },
+
+      { id: 'I_5', section: 'I', badge: 'I.5', group: 'Exercise 2. Listen to the talk then circle the correct answers.', type: 'mcq',
+        prompt: '5. Phu Quoc is a very beautiful island in ……………. province.',
+        options: [{ key: 'A', text: 'Khanh Hoa' }, { key: 'B', text: 'Kien Giang' }, { key: 'C', text: 'Phu Yen' }, { key: 'D', text: 'Soc Trang' }],
+        answer: 'B', exp: 'Theo bài nghe Unit 5 Skills 2, đảo Phú Quốc thuộc tỉnh Kiên Giang.' },
+      { id: 'I_6', section: 'I', badge: 'I.6', group: 'Exercise 2. Listen to the talk then circle the correct answers.', type: 'mcq',
+        prompt: '6. It has beautiful ………………and green forests.',
+        options: [{ key: 'A', text: 'mountains' }, { key: 'B', text: 'lakes' }, { key: 'C', text: 'rivers' }, { key: 'D', text: 'beaches' }],
+        answer: 'D', exp: 'Phú Quốc có những bãi biển đẹp và rừng xanh.' },
+      { id: 'I_7', section: 'I', badge: 'I.7', group: 'Exercise 2. Listen to the talk then circle the correct answers.', type: 'mcq',
+        prompt: '7. Tourists can visit fishing villages, national parks, ………………and temples there.',
+        options: [{ key: 'A', text: 'cathedrals' }, { key: 'B', text: 'pagodas' }, { key: 'C', text: 'museums' }, { key: 'D', text: 'caves' }],
+        answer: 'B', exp: 'Du khách có thể thăm làng chài, vườn quốc gia, chùa chiền (pagodas) và đền.' },
+      { id: 'I_8', section: 'I', badge: 'I.8', group: 'Exercise 2. Listen to the talk then circle the correct answers.', type: 'mcq',
+        prompt: '8. Sailing and fishing are ………….. water sports.',
+        options: [{ key: 'A', text: 'popular' }, { key: 'B', text: 'interesting' }, { key: 'C', text: 'wonderful' }, { key: 'D', text: 'famous' }],
+        answer: 'A', exp: 'Chèo thuyền buồm và câu cá là các môn thể thao dưới nước phổ biến.' },
+
+      // ==================== SECTION II: PHONETICS (10) ====================
+      { id: 'II_1', section: 'II', badge: 'II.Ex1.1', group: 'Exercise 1: Circle the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.', type: 'mcq',
+        prompt: '1. Choose the word with different pronunciation:',
+        options: [{ key: 'A', text: 's<u>i</u>ng' }, { key: 'B', text: 'm<u>i</u>ne' }, { key: 'C', text: 'h<u>i</u>t' }, { key: 'D', text: 's<u>i</u>t' }],
+        answer: 'B', exp: '"mine" phát âm /aɪ/, các từ còn lại phát âm /ɪ/.' },
+      { id: 'II_2', section: 'II', badge: 'II.Ex1.2', group: 'Exercise 1: Circle the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.', type: 'mcq',
+        prompt: '2. Choose the word with different pronunciation:',
+        options: [{ key: 'A', text: 'book<u>s</u>' }, { key: 'B', text: 'room<u>s</u>' }, { key: 'C', text: 'lamp<u>s</u>' }, { key: 'D', text: 'desk<u>s</u>' }],
+        answer: 'B', exp: '"rooms" phát âm /z/, các từ còn lại phát âm /s/.' },
+      { id: 'II_3', section: 'II', badge: 'II.Ex1.3', group: 'Exercise 1: Circle the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.', type: 'mcq',
+        prompt: '3. Choose the word with different pronunciation:',
+        options: [{ key: 'A', text: 'le<u>ss</u>on' }, { key: 'B', text: '<u>sh</u>ort' }, { key: 'C', text: 'wa<u>sh</u>' }, { key: 'D', text: 'fini<u>sh</u>' }],
+        answer: 'A', exp: '"lesson" phát âm /s/, các từ còn lại phát âm /ʃ/.' },
+      { id: 'II_4', section: 'II', badge: 'II.Ex1.4', group: 'Exercise 1: Circle the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.', type: 'mcq',
+        prompt: '4. Choose the word with different pronunciation:',
+        options: [{ key: 'A', text: '<u>s</u>ame' }, { key: 'B', text: '<u>s</u>ee' }, { key: 'C', text: '<u>s</u>ister' }, { key: 'D', text: '<u>s</u>ugar' }],
+        answer: 'D', exp: '"sugar" phát âm /ʃ/, các từ còn lại phát âm /s/.' },
+      { id: 'II_5', section: 'II', badge: 'II.Ex1.5', group: 'Exercise 1: Circle the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.', type: 'mcq',
+        prompt: '5. Choose the word with different pronunciation:',
+        options: [{ key: 'A', text: 'h<u>i</u>ll' }, { key: 'B', text: 'sh<u>i</u>p' }, { key: 'C', text: 'k<u>i</u>te' }, { key: 'D', text: 'ch<u>i</u>p' }],
+        answer: 'C', exp: '"kite" phát âm /aɪ/, các từ còn lại phát âm /ɪ/.' },
+
+      { id: 'II_6', section: 'II', badge: 'II.Ex2.1', group: 'Exercise 2: Circle the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.', type: 'mcq',
+        prompt: '1. Choose the word with different primary stress:',
+        options: [{ key: 'A', text: 'compass' }, { key: 'B', text: 'waterfall' }, { key: 'C', text: 'suncream' }, { key: 'D', text: 'between' }],
+        answer: 'D', exp: '"between" nhấn âm 2, các từ còn lại nhấn âm 1.' },
+      { id: 'II_7', section: 'II', badge: 'II.Ex2.2', group: 'Exercise 2: Circle the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.', type: 'mcq',
+        prompt: '2. Choose the word with different primary stress:',
+        options: [{ key: 'A', text: 'forest' }, { key: 'B', text: 'river' }, { key: 'C', text: 'island' }, { key: 'D', text: 'dessert' }],
+        answer: 'D', exp: '"dessert" nhấn âm 2, các từ còn lại nhấn âm 1.' },
+      { id: 'II_8', section: 'II', badge: 'II.Ex2.3', group: 'Exercise 2: Circle the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.', type: 'mcq',
+        prompt: '3. Choose the word with different primary stress:',
+        options: [{ key: 'A', text: 'around' }, { key: 'B', text: 'begin' }, { key: 'C', text: 'diverse' }, { key: 'D', text: 'summer' }],
+        answer: 'D', exp: '"summer" nhấn âm 1, các từ còn lại nhấn âm 2.' },
+      { id: 'II_9', section: 'II', badge: 'II.Ex2.4', group: 'Exercise 2: Circle the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.', type: 'mcq',
+        prompt: '4. Choose the word with different primary stress:',
+        options: [{ key: 'A', text: 'backpack' }, { key: 'B', text: 'narrow' }, { key: 'C', text: 'famous' }, { key: 'D', text: 'dislike' }],
+        answer: 'D', exp: '"dislike" nhấn âm 2, các từ còn lại nhấn âm 1.' },
+      { id: 'II_10', section: 'II', badge: 'II.Ex2.5', group: 'Exercise 2: Circle the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.', type: 'mcq',
+        prompt: '5. Choose the word with different primary stress:',
+        options: [{ key: 'A', text: 'temple' }, { key: 'B', text: 'enjoy' }, { key: 'C', text: 'lucky' }, { key: 'D', text: 'wonder' }],
+        answer: 'B', exp: '"enjoy" nhấn âm 2, các từ còn lại nhấn âm 1.' },
+
+      // ==================== SECTION III: VOCAB & GRAMMAR (45) ====================
+      // Exercise 1 (30)
+      { id: 'III_1', section: 'III', badge: 'III.Ex1.1', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '1. You can sleep in this sleeping____________ during the trip.',
+        options: [{ key: 'A', text: 'tube' }, { key: 'B', text: 'pack' }, { key: 'C', text: 'bag' }, { key: 'D', text: 'coat' }],
+        answer: 'C', exp: 'sleeping bag = túi ngủ.' },
+      { id: 'III_2', section: 'III', badge: 'III.Ex1.2', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '2. Jack is _______________than John and Gray.',
+        options: [{ key: 'A', text: 'fast' }, { key: 'B', text: 'faster' }, { key: 'C', text: 'fastest' }, { key: 'D', text: 'the faster' }],
+        answer: 'B', exp: 'So sánh hơn tính từ ngắn: adj + er + than.' },
+      { id: 'III_3', section: 'III', badge: 'III.Ex1.3', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '3. London is _______________than Oxford.',
+        options: [{ key: 'A', text: 'noisies' }, { key: 'B', text: 'noisy' }, { key: 'C', text: 'noisied' }, { key: 'D', text: 'noisier' }],
+        answer: 'D', exp: '"noisy" tận cùng bằng "y" → bỏ y thêm ier → noisier.' },
+      { id: 'III_4', section: 'III', badge: 'III.Ex1.4', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '4. Gold is _______________than silver.',
+        options: [{ key: 'A', text: 'more expensive' }, { key: 'B', text: 'expensiver' }, { key: 'C', text: 'than expensive' }, { key: 'D', text: 'expensive' }],
+        answer: 'A', exp: 'So sánh hơn tính từ dài: more + adj + than.' },
+      { id: 'III_5', section: 'III', badge: 'III.Ex1.5', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '5. My dancing is _______________than my singing.',
+        options: [{ key: 'A', text: 'badly' }, { key: 'B', text: 'bader' }, { key: 'C', text: 'worse' }, { key: 'D', text: 'bad' }],
+        answer: 'C', exp: 'So sánh hơn bất quy tắc của "bad" là "worse".' },
+      { id: 'III_6', section: 'III', badge: 'III.Ex1.6', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '6. There isn’t _______________rice in the bowl.',
+        options: [{ key: 'A', text: 'many' }, { key: 'B', text: 'any' }, { key: 'C', text: 'some' }, { key: 'D', text: 'a' }],
+        answer: 'B', exp: 'Câu phủ định với danh từ không đếm được "rice" → any.' },
+      { id: 'III_7', section: 'III', badge: 'III.Ex1.7', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '7. Anna always puts _______________cheese on her pasta.',
+        options: [{ key: 'A', text: 'a little' }, { key: 'B', text: 'a few' }, { key: 'C', text: 'a' }, { key: 'D', text: 'many' }],
+        answer: 'A', exp: '"cheese" không đếm được → a little.' },
+      { id: 'III_8', section: 'III', badge: 'III.Ex1.8', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '8. Helen wants to eat_______________apples.',
+        options: [{ key: 'A', text: 'any' }, { key: 'B', text: 'much' }, { key: 'C', text: 'some' }, { key: 'D', text: 'an' }],
+        answer: 'C', exp: 'Câu khẳng định + danh từ đếm được số nhiều "apples" → some.' },
+      { id: 'III_9', section: 'III', badge: 'III.Ex1.9', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '9. There are _______________people in the park.',
+        options: [{ key: 'A', text: 'a little' }, { key: 'B', text: 'much' }, { key: 'C', text: 'a few' }, { key: 'D', text: 'a' }],
+        answer: 'C', exp: '"people" đếm được số nhiều → a few.' },
+      { id: 'III_10', section: 'III', badge: 'III.Ex1.10', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '10. I love my neighbourhood because it is _______________. There are not many cars.',
+        options: [{ key: 'A', text: 'peaceful' }, { key: 'B', text: 'crowded' }, { key: 'C', text: 'expensive' }, { key: 'D', text: 'noisy' }],
+        answer: 'A', exp: 'Ít xe cộ → yên bình (peaceful).' },
+      { id: 'III_11', section: 'III', badge: 'III.Ex1.11', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '11. The food here is more_______________and cheaper than the food in my hometown.',
+        options: [{ key: 'A', text: 'convenient' }, { key: 'B', text: 'delicious' }, { key: 'C', text: 'modern' }, { key: 'D', text: 'boring' }],
+        answer: 'B', exp: 'Thức ăn ngon hơn → delicious.' },
+      { id: 'III_12', section: 'III', badge: 'III.Ex1.12', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '12. Can you tell us the_______________to Tan Ky house?',
+        options: [{ key: 'A', text: 'road' }, { key: 'B', text: 'street' }, { key: 'C', text: 'way' }, { key: 'D', text: 'instruction' }],
+        answer: 'C', exp: 'tell sb the way to...: chỉ đường tới...' },
+      { id: 'III_13', section: 'III', badge: 'III.Ex1.13', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '13. We won\'t cut anything, so these ____________ are not necessary.',
+        options: [{ key: 'A', text: 'walking boots' }, { key: 'B', text: 'scissors' }, { key: 'C', text: 'travel items' }, { key: 'D', text: 'plasters' }],
+        answer: 'B', exp: 'cut → kéo (scissors).' },
+      { id: 'III_14', section: 'III', badge: 'III.Ex1.14', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '14. Bring some ____________ in case you have a headache or so.',
+        options: [{ key: 'A', text: 'backpack' }, { key: 'B', text: 'map' }, { key: 'C', text: 'compass' }, { key: 'D', text: 'painkillers' }],
+        answer: 'D', exp: 'headache → thuốc giảm đau (painkillers).' },
+      { id: 'III_15', section: 'III', badge: 'III.Ex1.15', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '15. A ____________ helps you see things at night.',
+        options: [{ key: 'A', text: 'sleeping bag' }, { key: 'B', text: 'sun cream' }, { key: 'C', text: 'torch' }, { key: 'D', text: 'sun hat' }],
+        answer: 'C', exp: 'Đèn pin (torch) giúp nhìn trong bóng tối.' },
+      { id: 'III_16', section: 'III', badge: 'III.Ex1.16', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '16. You must ____________ your room now.',
+        options: [{ key: 'A', text: 'clean' }, { key: 'B', text: 'cleaning' }, { key: 'C', text: 'to clean' }, { key: 'D', text: 'is cleaning' }],
+        answer: 'A', exp: 'must + V nguyên thể.' },
+      { id: 'III_17', section: 'III', badge: 'III.Ex1.17', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '17. You ____________ tell him about this now because it\'s very important.',
+        options: [{ key: 'A', text: 'to mustn’t' }, { key: 'B', text: 'mustn\'t' }, { key: 'C', text: 'to must' }, { key: 'D', text: 'must' }],
+        answer: 'D', exp: 'Rất quan trọng → phải nói (must).' },
+      { id: 'III_18', section: 'III', badge: 'III.Ex1.18', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '18. Tuan Chau is one ____________ the largest islands.',
+        options: [{ key: 'A', text: 'of' }, { key: 'B', text: 'to' }, { key: 'C', text: 'at' }, { key: 'D', text: 'in' }],
+        answer: 'A', exp: 'Cấu trúc: one of the + so sánh nhất + N số nhiều.' },
+      { id: 'III_19', section: 'III', badge: 'III.Ex1.19', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '19. The city centre is ______ than the suburb.',
+        options: [{ key: 'A', text: 'crowded' }, { key: 'B', text: 'most crowded' }, { key: 'C', text: 'more crowded' }, { key: 'D', text: 'crowdeder' }],
+        answer: 'C', exp: '"crowded" là tính từ dài → more crowded.' },
+      { id: 'III_20', section: 'III', badge: 'III.Ex1.20', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '20. Visitors can join ____________ activities in Ha Long Bay.',
+        options: [{ key: 'A', text: 'excitement' }, { key: 'B', text: 'excitingly' }, { key: 'C', text: 'excite' }, { key: 'D', text: 'exciting' }],
+        answer: 'D', exp: 'Trước danh từ "activities" cần tính từ "exciting".' },
+      { id: 'III_21', section: 'III', badge: 'III.Ex1.21', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '21. At Tet, children often get ______ in red envelopes.',
+        options: [{ key: 'A', text: 'notebooks' }, { key: 'B', text: 'postcards' }, { key: 'C', text: 'lucky money' }, { key: 'D', text: 'flowers' }],
+        answer: 'C', exp: 'Bao lì xì đựng tiền mừng tuổi (lucky money).' },
+      { id: 'III_22', section: 'III', badge: 'III.Ex1.22', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '22. Let’s go to Cuc Phuong National Park this Sunday.',
+        options: [{ key: 'A', text: 'That’s a good idea!' }, { key: 'B', text: 'I usually go there.' }, { key: 'C', text: 'I know it' }, { key: 'D', text: 'What can I do?' }],
+        answer: 'A', exp: 'Đáp lại lời đề nghị "Let\'s..." → That\'s a good idea!' },
+      { id: 'III_23', section: 'III', badge: 'III.Ex1.23', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '23. What time can we meet?',
+        options: [{ key: 'A', text: 'I don’t want to' }, { key: 'B', text: 'Let’s go out' }, { key: 'C', text: 'How about 8 a.m?' }, { key: 'D', text: 'That’s fine' }],
+        answer: 'C', exp: 'Hỏi giờ gặp → đề xuất giờ "How about 8 a.m?".' },
+      { id: 'III_24', section: 'III', badge: 'III.Ex1.24', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '24. We should __________ our grandparents at Tet.',
+        options: [{ key: 'A', text: 'to visit' }, { key: 'B', text: 'visit' }, { key: 'C', text: 'visiting' }, { key: 'D', text: 'visited' }],
+        answer: 'B', exp: 'should + V nguyên thể.' },
+      { id: 'III_25', section: 'III', badge: 'III.Ex1.25', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '25. A: Hi, Betty. Happy New Year! - B: Hi, Lan. __________ .',
+        options: [{ key: 'A', text: 'You, too' }, { key: 'B', text: 'You’re the same' }, { key: 'C', text: 'Same to you' }, { key: 'D', text: 'welcome' }],
+        answer: 'C', exp: '"Same to you" là câu đáp thông dụng trong SGK cho lời chúc năm mới; "You, too" cũng tự nhiên trong giao tiếp hàng ngày.' },
+      { id: 'III_26', section: 'III', badge: 'III.Ex1.26', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '26. You_________ mountain climbing alone. You_______ in a group.',
+        options: [{ key: 'A', text: 'must to go/ mustn\'t go' }, { key: 'B', text: 'mustn\'t go/ must go' }, { key: 'C', text: 'mustn’t go/ must to go' }, { key: 'D', text: 'must go/ mustn’t go' }],
+        answer: 'B', exp: 'Không được leo núi một mình / phải đi theo nhóm + V nguyên thể.' },
+      { id: 'III_27', section: 'III', badge: 'III.Ex1.27', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '27. Trang An in Ninh Binh is a popular tourist ________ of North Viet Nam.',
+        options: [{ key: 'A', text: 'attraction' }, { key: 'B', text: 'beauty' }, { key: 'C', text: 'attention' }, { key: 'D', text: 'attentively' }],
+        answer: 'A', exp: 'tourist attraction = điểm thu hút khách du lịch.' },
+      { id: 'III_28', section: 'III', badge: 'III.Ex1.28', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '28. __________ is very useful when you go camping overnight.',
+        options: [{ key: 'A', text: 'sleeping bag' }, { key: 'B', text: 'A compass' }, { key: 'C', text: 'Suncream' }, { key: 'D', text: 'Medicine' }],
+        answer: 'A', exp: 'sleeping bag = túi ngủ dùng khi cắm trại qua đêm. (Lưu ý: đề gốc thiếu mạo từ "A" ở đáp án A; về ngữ pháp "A compass" cũng đúng.)' },
+      { id: 'III_29', section: 'III', badge: 'III.Ex1.29', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '29. At night, the streets look ________ with colorful lights.',
+        options: [{ key: 'A', text: 'more wonderful' }, { key: 'B', text: 'wonderful more' }, { key: 'C', text: 'more wonderful than' }, { key: 'D', text: 'wonderful than' }],
+        answer: 'A', exp: 'Không có tân ngữ so sánh nên không dùng "than" → more wonderful.' },
+      { id: 'III_30', section: 'III', badge: 'III.Ex1.30', group: 'Exercise 1: Mark the letter A, B, C or D to indicate the correct answer to each of the following questions.', type: 'mcq',
+        prompt: '30. My grandma will cook banh chung- our special _________ at Tet.',
+        options: [{ key: 'A', text: 'flower' }, { key: 'B', text: 'meal' }, { key: 'C', text: 'food' }, { key: 'D', text: 'sweets' }],
+        answer: 'C', exp: 'Bánh chưng là món ăn đặc biệt (special food).' },
+
+      // Exercise 2: CLOSEST (5)
+      { id: 'III_31', section: 'III', badge: 'III.Ex2.1', group: 'Exercise 2: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning (tìm từ ĐỒNG NGHĨA).', type: 'mcq',
+        prompt: '1. This park is more <u>beautiful</u> than that park.',
+        options: [{ key: 'A', text: 'kind' }, { key: 'B', text: 'nice' }, { key: 'C', text: 'big' }, { key: 'D', text: 'small' }],
+        answer: 'B', exp: 'beautiful ≈ nice (đẹp).' },
+      { id: 'III_32', section: 'III', badge: 'III.Ex2.2', group: 'Exercise 2: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning (tìm từ ĐỒNG NGHĨA).', type: 'mcq',
+        prompt: '2. This city is very <u>historic</u>.',
+        options: [{ key: 'A', text: 'old' }, { key: 'B', text: 'quiet' }, { key: 'C', text: 'peaceful' }, { key: 'D', text: 'boring' }],
+        answer: 'A', exp: 'historic ≈ old (cổ kính, lâu đời).' },
+      { id: 'III_33', section: 'III', badge: 'III.Ex2.3', group: 'Exercise 2: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning (tìm từ ĐỒNG NGHĨA).', type: 'mcq',
+        prompt: '3. The streets are very <u>busy</u> with a lot of traffic.',
+        options: [{ key: 'A', text: 'modern' }, { key: 'B', text: 'peaceful' }, { key: 'C', text: 'noisy' }, { key: 'D', text: 'crowded' }],
+        answer: 'D', exp: 'busy ≈ crowded (đông đúc).' },
+      { id: 'III_34', section: 'III', badge: 'III.Ex2.4', group: 'Exercise 2: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning (tìm từ ĐỒNG NGHĨA).', type: 'mcq',
+        prompt: '4. I think living in the countryside is <u>peaceful</u>.',
+        options: [{ key: 'A', text: 'old' }, { key: 'B', text: 'quiet' }, { key: 'C', text: 'fresh' }, { key: 'D', text: 'boring' }],
+        answer: 'B', exp: 'peaceful ≈ quiet (yên bình, yên tĩnh).' },
+      { id: 'III_35', section: 'III', badge: 'III.Ex2.5', group: 'Exercise 2: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning (tìm từ ĐỒNG NGHĨA).', type: 'mcq',
+        prompt: '5. I like my bedroom very much because it’s a <u>wide</u> room.',
+        options: [{ key: 'A', text: 'larger' }, { key: 'B', text: 'big' }, { key: 'C', text: 'great' }, { key: 'D', text: 'convenient' }],
+        answer: 'B', exp: 'wide ≈ big (rộng lớn); "larger" là dạng so sánh hơn nên không phù hợp.' },
+
+      // Exercise 3: OPPOSITE (5)
+      { id: 'III_36', section: 'III', badge: 'III.Ex3.1', group: 'Exercise 3: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning (tìm từ TRÁI NGHĨA).', type: 'mcq',
+        prompt: '1. Is a house in the city more <u>expensive</u> than a house in the countryside?',
+        options: [{ key: 'A', text: 'cheap' }, { key: 'B', text: 'convenient' }, { key: 'C', text: 'beautiful' }, { key: 'D', text: 'interesting' }],
+        answer: 'A', exp: 'expensive ≠ cheap (đắt ≠ rẻ).' },
+      { id: 'III_37', section: 'III', badge: 'III.Ex3.2', group: 'Exercise 3: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning (tìm từ TRÁI NGHĨA).', type: 'mcq',
+        prompt: '2. The weather here in very <u>hot</u> in the summer.',
+        options: [{ key: 'A', text: 'cool' }, { key: 'B', text: 'warm' }, { key: 'C', text: 'cold' }, { key: 'D', text: 'fresh' }],
+        answer: 'C', exp: 'hot ≠ cold (nóng ≠ lạnh).' },
+      { id: 'III_38', section: 'III', badge: 'III.Ex3.3', group: 'Exercise 3: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning (tìm từ TRÁI NGHĨA).', type: 'mcq',
+        prompt: '3. She likes travelling to the <u>historic</u> places.',
+        options: [{ key: 'A', text: 'quiet' }, { key: 'B', text: 'noisy' }, { key: 'C', text: 'beautiful' }, { key: 'D', text: 'modern' }],
+        answer: 'D', exp: 'historic ≠ modern (cổ kính ≠ hiện đại).' },
+      { id: 'III_39', section: 'III', badge: 'III.Ex3.4', group: 'Exercise 3: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning (tìm từ TRÁI NGHĨA).', type: 'mcq',
+        prompt: '4. Living in the city is more <u>interesting</u> than living in the country.',
+        options: [{ key: 'A', text: 'boring' }, { key: 'B', text: 'happy' }, { key: 'C', text: 'exciting' }, { key: 'D', text: 'inconvenient' }],
+        answer: 'A', exp: 'interesting ≠ boring (thú vị ≠ nhàm chán).' },
+      { id: 'III_40', section: 'III', badge: 'III.Ex3.5', group: 'Exercise 3: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning (tìm từ TRÁI NGHĨA).', type: 'mcq',
+        prompt: '5. It’s too <u>polluted</u> for me to live in this area.',
+        options: [{ key: 'A', text: 'interesting' }, { key: 'B', text: 'fresh' }, { key: 'C', text: 'convenient' }, { key: 'D', text: 'comfortable' }],
+        answer: 'B', exp: 'polluted ≠ fresh (ô nhiễm ≠ trong lành).' },
+
+      // Exercise 4: Find the mistakes (5)
+      { id: 'III_41', section: 'III', badge: 'III.Ex4.1', group: 'Exercise 4: Find the mistakes (Tìm lỗi sai).', type: 'mcq',
+        prompt: '1. <u>There are</u> (A) <u>an</u> (B) apples <u>in</u> (C) the basket <u>on</u> (D) the table.',
+        options: [{ key: 'A', text: 'There are' }, { key: 'B', text: 'an' }, { key: 'C', text: 'in' }, { key: 'D', text: 'on' }],
+        answer: 'B', exp: '"apples" là danh từ số nhiều, không dùng "an" → sửa thành "some".' },
+      { id: 'III_42', section: 'III', badge: 'III.Ex4.2', group: 'Exercise 4: Find the mistakes (Tìm lỗi sai).', type: 'mcq',
+        prompt: '2. <u>Are</u> (A) <u>there</u> (B) <u>some</u> (C) tomatoes in the <u>salad</u> (D)?',
+        options: [{ key: 'A', text: 'Are' }, { key: 'B', text: 'there' }, { key: 'C', text: 'some' }, { key: 'D', text: 'salad' }],
+        answer: 'C', exp: 'Câu nghi vấn phải dùng "any" thay cho "some".' },
+      { id: 'III_43', section: 'III', badge: 'III.Ex4.3', group: 'Exercise 4: Find the mistakes (Tìm lỗi sai).', type: 'mcq',
+        prompt: '3. I can <u>speak</u> (A) <u>many</u> (B) Chinese, but <u>not</u> (C) <u>much</u> (D).',
+        options: [{ key: 'A', text: 'speak' }, { key: 'B', text: 'many' }, { key: 'C', text: 'not' }, { key: 'D', text: 'much' }],
+        answer: 'B', exp: '"Chinese" chỉ ngôn ngữ không đếm được → sửa thành "a little" / "much".' },
+      { id: 'III_44', section: 'III', badge: 'III.Ex4.4', group: 'Exercise 4: Find the mistakes (Tìm lỗi sai).', type: 'mcq',
+        prompt: '4. There <u>is</u> (A) <u>many</u> (B) girls <u>in</u> (C) my <u>chess club</u> (D).',
+        options: [{ key: 'A', text: 'is' }, { key: 'B', text: 'many' }, { key: 'C', text: 'in' }, { key: 'D', text: 'chess club' }],
+        answer: 'A', exp: '"many girls" số nhiều → sửa thành "are".' },
+      { id: 'III_45', section: 'III', badge: 'III.Ex4.5', group: 'Exercise 4: Find the mistakes (Tìm lỗi sai).', type: 'mcq',
+        prompt: '5. <u>Staying</u> (A) in a hotel <u>is</u> (B) often <u>more good</u> (C) than in <u>a</u> (D) guest house.',
+        options: [{ key: 'A', text: 'Staying' }, { key: 'B', text: 'is' }, { key: 'C', text: 'more good' }, { key: 'D', text: 'a' }],
+        answer: 'C', exp: 'So sánh hơn của "good" là "better".' },
+
+      // ==================== SECTION IV: READING (15) ====================
+      // Exercise 1 (5)
+      { id: 'IV_1', section: 'IV', badge: 'IV.Ex1.1', passage: 'reading1', group: 'Exercise 1: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '1. Blank (1):',
+        options: [{ key: 'A', text: 'activities' }, { key: 'B', text: 'festivals' }, { key: 'C', text: 'subjects' }, { key: 'D', text: 'lessons' }],
+        answer: 'B', exp: 'traditional festivals = lễ hội truyền thống.' },
+      { id: 'IV_2', section: 'IV', badge: 'IV.Ex1.2', passage: 'reading1', group: 'Exercise 1: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '2. Blank (2):',
+        options: [{ key: 'A', text: 'tell' }, { key: 'B', text: 'say' }, { key: 'C', text: 'wish' }, { key: 'D', text: 'speak' }],
+        answer: 'C', exp: 'wish someone good luck = chúc ai đó may mắn.' },
+      { id: 'IV_3', section: 'IV', badge: 'IV.Ex1.3', passage: 'reading1', group: 'Exercise 1: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '3. Blank (3):',
+        options: [{ key: 'A', text: 'at' }, { key: 'B', text: 'in' }, { key: 'C', text: 'on' }, { key: 'D', text: 'until' }],
+        answer: 'D', exp: 'until morning = cho đến tận sáng.' },
+      { id: 'IV_4', section: 'IV', badge: 'IV.Ex1.4', passage: 'reading1', group: 'Exercise 1: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '4. Blank (4):',
+        options: [{ key: 'A', text: 'Because' }, { key: 'B', text: 'If' }, { key: 'C', text: 'Although' }, { key: 'D', text: 'So' }],
+        answer: 'B', exp: 'If = nếu — câu điều kiện loại 1.' },
+      { id: 'IV_5', section: 'IV', badge: 'IV.Ex1.5', passage: 'reading1', group: 'Exercise 1: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '5. Blank (5):',
+        options: [{ key: 'A', text: 'are' }, { key: 'B', text: 'will' }, { key: 'C', text: 'do' }, { key: 'D', text: 'have' }],
+        answer: 'B', exp: 'Mệnh đề chính câu điều kiện loại 1: will + V.' },
+
+      // Exercise 2 (5)
+      { id: 'IV_6', section: 'IV', badge: 'IV.Ex2.1', passage: 'reading2', group: 'Exercise 2: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '1. Blank (1):',
+        options: [{ key: 'A', text: 'my grandparents' }, { key: 'B', text: 'my grandparent’s' }, { key: 'C', text: 'my grandparents’s' }, { key: 'D', text: 'my grandparents’' }],
+        answer: 'D', exp: 'Sở hữu cách với danh từ số nhiều tận cùng bằng -s → thêm dấu phẩy: grandparents’.' },
+      { id: 'IV_7', section: 'IV', badge: 'IV.Ex2.2', passage: 'reading2', group: 'Exercise 2: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '2. Blank (2):',
+        options: [{ key: 'A', text: 'small' }, { key: 'B', text: 'smaller' }, { key: 'C', text: 'more small' }, { key: 'D', text: 'more smaller' }],
+        answer: 'B', exp: 'So sánh hơn tính từ ngắn → smaller.' },
+      { id: 'IV_8', section: 'IV', badge: 'IV.Ex2.3', passage: 'reading2', group: 'Exercise 2: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '3. Blank (3):',
+        options: [{ key: 'A', text: 'celebrate' }, { key: 'B', text: 'behave' }, { key: 'C', text: 'decorate' }, { key: 'D', text: 'cheer' }],
+        answer: 'C', exp: 'decorate the living room with...: trang trí phòng khách bằng...' },
+      { id: 'IV_9', section: 'IV', badge: 'IV.Ex2.4', passage: 'reading2', group: 'Exercise 2: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '4. Blank (4):',
+        options: [{ key: 'A', text: 'speak' }, { key: 'B', text: 'speaking' }, { key: 'C', text: 'to speak' }, { key: 'D', text: 'speaks' }],
+        answer: 'A', exp: 'should + V nguyên thể.' },
+      { id: 'IV_10', section: 'IV', badge: 'IV.Ex2.5', passage: 'reading2', group: 'Exercise 2: Read the following passage and choose A, B, C, or D for each blank.', type: 'mcq',
+        prompt: '5. Blank (5):',
+        options: [{ key: 'A', text: 'faraway' }, { key: 'B', text: 'famous' }, { key: 'C', text: 'creative' }, { key: 'D', text: 'crowded' }],
+        answer: 'D', exp: 'Họ hàng đến chơi nhiều → căn phòng trở nên đông đúc (crowded).' },
+
+      // Exercise 3 (5)
+      { id: 'IV_11', section: 'IV', badge: 'IV.Ex3.1', passage: 'reading3', group: 'Exercise 3: Read the following passage and circle the letter A, B, C or D to indicate the correct answer.', type: 'mcq',
+        prompt: '1. The passage is mainly about _______.',
+        options: [{ key: 'A', text: 'Cao Bang’s history.' }, { key: 'B', text: 'Ban Gioc waterfall.' }, { key: 'C', text: 'Local people near the waterfall.' }, { key: 'D', text: 'Caves in Vietnam.' }],
+        answer: 'B', exp: 'Ý chính cả đoạn nói về thác Bản Giốc.' },
+      { id: 'IV_12', section: 'IV', badge: 'IV.Ex3.2', passage: 'reading3', group: 'Exercise 3: Read the following passage and circle the letter A, B, C or D to indicate the correct answer.', type: 'mcq',
+        prompt: '2. What can visitors do at Ban Gioc Waterfall?',
+        options: [{ key: 'A', text: 'Go fishing.' }, { key: 'B', text: 'Take a boat trip.' }, { key: 'C', text: 'Climb mountains.' }, { key: 'D', text: 'Go shopping.' }],
+        answer: 'B', exp: 'Đoạn văn có câu: "Visitors can take a boat trip near the waterfall..."' },
+      { id: 'IV_13', section: 'IV', badge: 'IV.Ex3.3', passage: 'reading3', group: 'Exercise 3: Read the following passage and circle the letter A, B, C or D to indicate the correct answer.', type: 'mcq',
+        prompt: '3. Why is September to October a good time to visit the waterfall?',
+        options: [{ key: 'A', text: 'The weather is cold.' }, { key: 'B', text: 'There are few tourists.' }, { key: 'C', text: 'The water is beautiful and strong.' }, { key: 'D', text: 'There are many animals.' }],
+        answer: 'C', exp: '"...because the water is beautiful and strong."' },
+      { id: 'IV_14', section: 'IV', badge: 'IV.Ex3.4', passage: 'reading3', group: 'Exercise 3: Read the following passage and circle the letter A, B, C or D to indicate the correct answer.', type: 'mcq',
+        prompt: '4. Which of the following is NOT TRUE according to the passage?',
+        options: [{ key: 'A', text: 'Ban Gioc Waterfall is on the border between Vietnam and China.' }, { key: 'B', text: 'Visitors can take photos at the waterfall.' }, { key: 'C', text: 'Nguom Ngao Cave is far from the waterfall.' }, { key: 'D', text: 'There are green mountains and forests around the waterfall.' }],
+        answer: 'C', exp: 'Đoạn văn nói "not far from the waterfall", không phải "far".' },
+      { id: 'IV_15', section: 'IV', badge: 'IV.Ex3.5', passage: 'reading3', group: 'Exercise 3: Read the following passage and circle the letter A, B, C or D to indicate the correct answer.', type: 'mcq',
+        prompt: '5. The word "They" refers to _______.',
+        options: [{ key: 'A', text: 'the mountains' }, { key: 'B', text: 'the visitors' }, { key: 'C', text: 'the rice fields' }, { key: 'D', text: 'the forests' }],
+        answer: 'B', exp: '"They" thay thế cho "Visitors" ở câu trước.' },
+
+      // ==================== SECTION V: WRITING (20 - SELF CHECK) ====================
+      // Exercise 1 (10)
+      { id: 'V_1', section: 'V', badge: 'V.Ex1.1', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '1. My house is smaller than your house.',
+        modelAnswer: 'Your house is bigger than my house.' },
+      { id: 'V_2', section: 'V', badge: 'V.Ex1.2', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '2. The museum is bigger than the art gallery.',
+        modelAnswer: 'The art gallery is smaller than the museum.' },
+      { id: 'V_3', section: 'V', badge: 'V.Ex1.3', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '3. A town house is more modern than a country house.',
+        modelAnswer: 'A country house is older than a town house.' },
+      { id: 'V_4', section: 'V', badge: 'V.Ex1.4', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '4. Life in the city is noisier than life in the countryside.',
+        modelAnswer: 'Life in the countryside is quieter than life in the city.' },
+      { id: 'V_5', section: 'V', badge: 'V.Ex1.5', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '5. Could you show me the way to the post office?',
+        modelAnswer: 'Could you tell me how to get to the post office?' },
+      { id: 'V_6', section: 'V', badge: 'V.Ex1.6', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '6. Let\'s go out and have ice-cream!',
+        modelAnswer: 'What about going out and having ice-cream?' },
+      { id: 'V_7', section: 'V', badge: 'V.Ex1.7', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '7. It is not good to pick up flowers.',
+        modelAnswer: 'We shouldn’t pick up flowers.' },
+      { id: 'V_8', section: 'V', badge: 'V.Ex1.8', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '8. Don’t forget to do your homework before going to class.',
+        modelAnswer: 'You must do your homework before going to class.' },
+      { id: 'V_9', section: 'V', badge: 'V.Ex1.9', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '9. Getting up early every day is good for your health.',
+        modelAnswer: 'You should get up early every day.' },
+      { id: 'V_10', section: 'V', badge: 'V.Ex1.10', group: 'Exercise 1: Rewrite each sentence so that it is closest in meaning to the original one.', type: 'writing',
+        prompt: '10. They don\'t allow children to travel alone.',
+        modelAnswer: 'Children mustn’t travel alone.' },
+
+      // Exercise 2 (10)
+      { id: 'V_11', section: 'V', badge: 'V.Ex2.1', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '1. mustn’t / You / forget / to do / your homework / before going to school /.',
+        modelAnswer: 'You mustn’t forget to do your homework before going to school.' },
+      { id: 'V_12', section: 'V', badge: 'V.Ex2.2', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '2. books / are / on / there / bookshelf / many / the.',
+        modelAnswer: 'There are many books on the bookshelf.' },
+      { id: 'V_13', section: 'V', badge: 'V.Ex2.3', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '3. are / There / some pictures / on / the wall /.',
+        modelAnswer: 'There are some pictures on the wall.' },
+      { id: 'V_14', section: 'V', badge: 'V.Ex2.4', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '4. living room / tables / in / There / the / are / two /.',
+        modelAnswer: 'There are two tables in the living room.' },
+      { id: 'V_15', section: 'V', badge: 'V.Ex2.5', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '5. usually / My mother / special food / cooks / at Tet /.',
+        modelAnswer: 'My mother usually cooks special food at Tet.' },
+      { id: 'V_16', section: 'V', badge: 'V.Ex2.6', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '6. should not / Children / eat / lots of / sweets /.',
+        modelAnswer: 'Children should not eat lots of sweets.' },
+      { id: 'V_17', section: 'V', badge: 'V.Ex2.7', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '7. some apples / There / are / on / the table /.',
+        modelAnswer: 'There are some apples on the table.' },
+      { id: 'V_18', section: 'V', badge: 'V.Ex2.8', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '8. isn\'t / There / any milk / in / the fridge /.',
+        modelAnswer: 'There isn\'t any milk in the fridge.' },
+      { id: 'V_19', section: 'V', badge: 'V.Ex2.9', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '9. should / You / do / your homework / going to bed / before /.',
+        modelAnswer: 'You should do your homework before going to bed.' },
+      { id: 'V_20', section: 'V', badge: 'V.Ex2.10', group: 'Exercise 2: Reorder these words and phrases to make completed sentences.', type: 'writing',
+        prompt: '10. mustn\'t / Students / eat / in / or drink / the library /.',
+        modelAnswer: 'Students mustn\'t eat or drink in the library.' },
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const TOTAL_SECONDS = 30 * 60;
+    const TOTAL_GRADED = 78;
+    const TOTAL_WRITING = 20;
+
+    let appState = 'PREVIEW'; // 'PREVIEW' | 'ACTIVE' | 'SUBMITTED'
+    let showPreviewAnswers = true;
+    let activeSection = 'ALL'; // 'ALL' | 'I' | 'II' | 'III' | 'IV' | 'V'
+    let resultFilter = 'all'; // 'all' | 'wrong' | 'writing'
+    let userAnswers = {}; // { qId: 'A' | 'B' | ... | 'text' }
+    let writingSelfCheck = {}; // { qId: 'correct' | 'review' }
+    let audioObjectUrl = null;
+
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    // Helpers
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getGradedQuestions() {
+      return QUESTIONS.filter(q => q.type !== 'writing');
+    }
+
+    function getWritingQuestions() {
+      return QUESTIONS.filter(q => q.type === 'writing');
+    }
+
+    // =========================================================================
+    // 3. TIMER & STATE TRANSITIONS
+    // =========================================================================
+    function updateTimerUI() {
+      const textEl = document.getElementById('timerText');
+      const badgeEl = document.getElementById('timerBadge');
+      textEl.textContent = formatTime(remainingSeconds);
+
+      badgeEl.classList.remove('bg-slate-100', 'text-slate-800', 'border-slate-200', 'bg-amber-100', 'text-amber-900', 'border-amber-300', 'timer-danger');
+      if (appState === 'ACTIVE' && remainingSeconds <= 60) {
+        badgeEl.classList.add('timer-danger', 'border-rose-600');
+      } else if (appState === 'ACTIVE' && remainingSeconds <= 300) {
+        badgeEl.classList.add('bg-amber-100', 'text-amber-900', 'border-amber-300');
+      } else {
+        badgeEl.classList.add('bg-slate-100', 'text-slate-800', 'border-slate-200');
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      remainingSeconds = TOTAL_SECONDS;
+      elapsedSeconds = 0;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        elapsedSeconds += 1;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          updateTimerUI();
+          stopTimer();
+          doSubmit(true);
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function enterPreviewMode(showAns = true) {
+      stopTimer();
+      appState = 'PREVIEW';
+      showPreviewAnswers = showAns;
+      remainingSeconds = TOTAL_SECONDS;
+      activeSection = 'ALL';
+      document.getElementById('timeUpBanner').classList.add('hidden');
+      updateTimerUI();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startActiveTest() {
+      appState = 'ACTIVE';
+      userAnswers = {};
+      writingSelfCheck = {};
+      activeSection = 'ALL';
+      resultFilter = 'all';
+      document.getElementById('timeUpBanner').classList.add('hidden');
+      document.getElementById('theoryModal').classList.add('hidden');
+      startTimer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleAttemptSubmit() {
+      const graded = getGradedQuestions();
+      const unanswered = graded.filter(q => !userAnswers[q.id]).length;
+      if (unanswered > 0) {
+        document.getElementById('confirmModalText').textContent =
+          `Bạn còn ${unanswered} câu tính điểm chưa trả lời. Bạn vẫn muốn nộp bài chứ?`;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      } else {
+        doSubmit(false);
+      }
+    }
+
+    function doSubmit(isAuto = false) {
+      stopTimer();
+      document.getElementById('confirmModal').classList.add('hidden');
+      appState = 'SUBMITTED';
+      resultFilter = 'all';
+      activeSection = 'ALL';
+      if (isAuto) {
+        document.getElementById('timeUpBanner').classList.remove('hidden');
+      }
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. PROGRESS & SCORE COMPUTATION
+    // =========================================================================
+    function updateProgressUI() {
+      const gradedAnswered = getGradedQuestions().filter(q => Boolean(userAnswers[q.id])).length;
+      const writingAnswered = getWritingQuestions().filter(q => (userAnswers[q.id] || '').trim().length > 0).length;
+      const pct = Math.round((gradedAnswered / TOTAL_GRADED) * 100);
+
+      document.getElementById('progressGradedText').textContent = `Đã làm: ${gradedAnswered} / ${TOTAL_GRADED} câu tính điểm`;
+      document.getElementById('progressWritingText').textContent = `Viết: ${writingAnswered} / ${TOTAL_WRITING} câu tự kiểm tra`;
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+    }
+
+    function updateWritingSelfCheckTally() {
+      const correctCount = getWritingQuestions().filter(q => writingSelfCheck[q.id] === 'correct').length;
+      document.getElementById('writingSelfCheckTally').textContent =
+        `Tự kiểm tra Writing: ${correctCount} / ${TOTAL_WRITING} câu đúng ý`;
+    }
+
+    function computeAndRenderDashboard() {
+      const graded = getGradedQuestions();
+      let correct = 0, wrong = 0, blank = 0;
+      const secStats = {
+        I: { label: 'I. Listening', correct: 0, total: 8 },
+        II: { label: 'II. Phonetics', correct: 0, total: 10 },
+        III: { label: 'III. Vocab & Grammar', correct: 0, total: 45 },
+        IV: { label: 'IV. Reading', correct: 0, total: 15 },
+      };
+
+      graded.forEach(q => {
+        const ua = userAnswers[q.id];
+        if (!ua) {
+          blank++;
+        } else if (ua === q.answer) {
+          correct++;
+          secStats[q.section].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score10 = (correct / TOTAL_GRADED) * 10;
+      document.getElementById('finalScoreText').textContent = score10.toFixed(2);
+      document.getElementById('elapsedTimeText').textContent = formatTime(elapsedSeconds);
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statBlank').textContent = blank;
+
+      let feedback = '💪 Cần ôn tập thêm';
+      if (score10 >= 9.0) feedback = '🏆 Xuất sắc!';
+      else if (score10 >= 8.0) feedback = '🌟 Giỏi / Rất tốt!';
+      else if (score10 >= 6.5) feedback = '👍 Khá';
+      else if (score10 >= 5.0) feedback = '✅ Đạt yêu cầu';
+      document.getElementById('feedbackBadge').textContent = feedback;
+
+      const grid = document.getElementById('sectionScoresGrid');
+      grid.innerHTML = Object.values(secStats).map(s => {
+        const pct = Math.round((s.correct / s.total) * 100);
+        return `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>${s.label}</span>
+              <span class="text-blue-700">${s.correct}/${s.total}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateWritingSelfCheckTally();
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderSectionTabs() {
+      const wrap = document.getElementById('sectionTabs');
+      const items = [{ id: 'ALL', label: 'Tất cả (98)' }, ...SECTIONS.map(s => ({ id: s.id, label: s.label }))];
+      wrap.innerHTML = items.map(item => {
+        const active = activeSection === item.id;
+        return `
+          <button type="button" data-sec="${item.id}"
+            class="sec-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+              active
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.sec-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSection = btn.dataset.sec;
+          renderSectionTabs();
+          renderQuestions();
+          window.scrollTo({ top: appState === 'SUBMITTED' ? 300 : 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderHeaderControls() {
+      const modeLabel = document.getElementById('headerModeLabel');
+      const btnTheory = document.getElementById('btnHeaderTheory');
+      const btnPrevToggle = document.getElementById('btnHeaderPreviewToggle');
+      const btnPrevText = document.getElementById('btnHeaderPreviewText');
+      const btnStart = document.getElementById('btnHeaderStart');
+      const btnSubmit = document.getElementById('btnHeaderSubmit');
+      const progWrap = document.getElementById('progressBarWrap');
+      const heroCard = document.getElementById('heroPreviewCard');
+      const scoreDash = document.getElementById('scoreDashboard');
+      const bottomBar = document.getElementById('bottomSubmitBar');
+
+      if (appState === 'PREVIEW') {
+        modeLabel.textContent = showPreviewAnswers
+          ? 'Chế độ: Xem đáp án 1 lượt (Đang hiện đáp án)'
+          : 'Chế độ: Xem trước đề (Đang ẩn đáp án)';
+        btnTheory.classList.remove('hidden');
+        btnPrevToggle.classList.remove('hidden');
+        btnPrevText.textContent = showPreviewAnswers ? 'Ẩn đáp án' : 'Xem đáp án 1 lượt';
+        document.getElementById('heroToggleStatus').textContent = showPreviewAnswers ? 'ĐANG HIỆN' : 'ĐANG ẨN';
+        btnStart.classList.remove('hidden');
+        btnSubmit.classList.add('hidden');
+        progWrap.classList.add('hidden');
+        heroCard.classList.remove('hidden');
+        scoreDash.classList.add('hidden');
+        bottomBar.classList.add('hidden');
+      } else if (appState === 'ACTIVE') {
+        modeLabel.textContent = 'Chế độ: Đang làm bài (Đã ẩn toàn bộ đáp án)';
+        btnTheory.classList.add('hidden');
+        btnPrevToggle.classList.add('hidden');
+        btnStart.classList.add('hidden');
+        btnSubmit.classList.remove('hidden');
+        progWrap.classList.remove('hidden');
+        heroCard.classList.add('hidden');
+        scoreDash.classList.add('hidden');
+        bottomBar.classList.remove('hidden');
+        updateProgressUI();
+      } else if (appState === 'SUBMITTED') {
+        modeLabel.textContent = 'Chế độ: Đã nộp bài & Xem kết quả chi tiết';
+        btnTheory.classList.remove('hidden');
+        btnPrevToggle.classList.add('hidden');
+        btnStart.classList.remove('hidden');
+        btnStart.textContent = '🔄 Làm lại';
+        btnSubmit.classList.add('hidden');
+        progWrap.classList.add('hidden');
+        heroCard.classList.add('hidden');
+        scoreDash.classList.remove('hidden');
+        bottomBar.classList.add('hidden');
+        computeAndRenderDashboard();
+      }
+
+      // Reset start button text in PREVIEW mode
+      if (appState === 'PREVIEW') {
+        btnStart.textContent = '▶️ Bắt đầu làm bài';
+      }
+
+      // Result filter active styling
+      document.querySelectorAll('.result-filter-btn').forEach(btn => {
+        const f = btn.dataset.rfilter;
+        btn.classList.remove('bg-blue-600', 'text-white', 'bg-slate-100', 'text-slate-700', 'bg-amber-600');
+        if (f === resultFilter) {
+          btn.classList.add(f === 'writing' ? 'bg-amber-600' : 'bg-blue-600', 'text-white');
+        } else {
+          btn.classList.add(f === 'writing' ? 'bg-amber-50' : 'bg-slate-100', f === 'writing' ? 'text-amber-800' : 'text-slate-700');
+        }
+      });
+    }
+
+    function shouldShowAnswers() {
+      return (appState === 'PREVIEW' && showPreviewAnswers) || appState === 'SUBMITTED';
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('quizContent');
+      const showAns = shouldShowAnswers();
+
+      let html = '';
+      SECTIONS.forEach(sec => {
+        if (activeSection !== 'ALL' && activeSection !== sec.id) return;
+
+        let secQuestions = QUESTIONS.filter(q => q.section === sec.id);
+        if (appState === 'SUBMITTED') {
+          if (resultFilter === 'wrong') {
+            secQuestions = secQuestions.filter(q => q.type !== 'writing' && userAnswers[q.id] !== q.answer);
+          } else if (resultFilter === 'writing') {
+            secQuestions = secQuestions.filter(q => q.type === 'writing');
+          }
+        }
+        if (secQuestions.length === 0) return;
+
+        // Section Header
+        html += `<section class="space-y-4">`;
+        html += `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-sm">
+            <h2 class="text-base sm:text-lg font-extrabold tracking-tight">${sec.title}</h2>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${sec.id === 'V' ? 'bg-amber-500 text-white' : 'bg-white/15 text-white'}">
+              ${sec.id === 'V' ? '20 câu • Tự kiểm tra (Không tính điểm)' : `${sec.totalGraded} câu • Có tính điểm`}
+            </span>
+          </div>
+        `;
+
+        // Section I: Audio upload helper banner
+        if (sec.id === 'I') {
+          html += `
+            <div class="no-print rounded-2xl bg-blue-50 border border-blue-200 p-4 space-y-2.5">
+              <p class="text-sm text-blue-900 font-medium">
+                🎧 <strong>Lưu ý:</strong> Tải tệp âm thanh MP3 (nếu giáo viên cung cấp) để nghe trực tiếp trong trình duyệt.
+                Đáp án Listening Ex 1/2 bám sát chương trình Tiếng Anh 6 Global Success (Unit 4 & Unit 5 Skills 2).
+              </p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <input id="audioFileInput" type="file" accept="audio/*" class="text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" />
+                <audio id="listeningAudioPlayer" controls class="w-full sm:w-80 h-9 ${audioObjectUrl ? '' : 'hidden'}"></audio>
+              </div>
+            </div>
+          `;
+        }
+
+        // Section V: Amber non-graded notice banner
+        if (sec.id === 'V') {
+          html += `
+            <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 text-sm text-amber-900 shadow-sm">
+              ⚠️ <strong>Lưu ý:</strong> Phần V gồm 20 câu trả lời ngắn / viết lại câu — <strong>KHÔNG tính vào điểm tự động (thang 10)</strong>. Sau khi nộp bài, đáp án mẫu sẽ hiển thị để em tự kiểm tra và chấm điểm.
+            </div>
+          `;
+        }
+
+        let lastGroup = '';
+        let lastPassage = '';
+
+        secQuestions.forEach(q => {
+          // Group heading
+          if (q.group && q.group !== lastGroup) {
+            lastGroup = q.group;
+            html += `<h3 class="text-sm sm:text-base font-bold text-slate-800 pt-2 pl-1">${q.group}</h3>`;
+          }
+
+          // Reading passage box
+          if (q.passage && q.passage !== lastPassage) {
+            lastPassage = q.passage;
+            const p = PASSAGES[q.passage];
+            html += `
+              <div class="rounded-2xl bg-indigo-50/60 border border-indigo-200 p-4 sm:p-5 space-y-2 print-card">
+                <h4 class="text-sm font-extrabold text-indigo-900 uppercase tracking-wide">📖 ${p.title}</h4>
+                <p class="text-sm text-slate-800 leading-relaxed whitespace-pre-line">${p.text}</p>
+              </div>
+            `;
+          }
+
+          // Render individual Question Card
+          if (q.type === 'writing') {
+            const typed = userAnswers[q.id] || '';
+            const sc = writingSelfCheck[q.id] || '';
+            html += `
+              <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-4 sm:p-5 space-y-3 print-card">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2.5">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold shrink-0 mt-0.5">${q.badge}</span>
+                    <p class="text-sm sm:text-base font-semibold text-slate-900">${q.prompt}</p>
+                  </div>
+                  <span class="text-[11px] font-semibold text-amber-700 shrink-0">Tự kiểm tra</span>
+                </div>
+
+                ${appState === 'ACTIVE' ? `
+                  <input type="text" data-qid="${q.id}" value="${escapeHtml(typed)}"
+                    placeholder="Nhập câu trả lời của em..."
+                    class="writing-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm text-slate-900 transition" />
+                ` : appState === 'SUBMITTED' ? `
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Bài làm của em:</span>
+                    <p class="text-slate-900 font-medium mt-0.5">${typed.trim() ? escapeHtml(typed) : '<em class="text-slate-400">(Chưa nhập câu trả lời)</em>'}</p>
+                  </div>
+                ` : ''}
+
+                ${showAns ? `
+                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-sm">
+                    <span class="text-xs font-bold text-emerald-700 uppercase">Đáp án mẫu:</span>
+                    <p class="text-emerald-950 font-bold mt-0.5">${escapeHtml(q.modelAnswer)}</p>
+                  </div>
+                ` : ''}
+
+                ${appState === 'SUBMITTED' ? `
+                  <div class="no-print flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" data-scqid="${q.id}" data-scval="correct"
+                      class="selfcheck-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                        sc === 'correct'
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'
+                      }">✓ Đúng ý</button>
+                    <button type="button" data-scqid="${q.id}" data-scval="review"
+                      class="selfcheck-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                        sc === 'review'
+                          ? 'bg-rose-600 text-white border-rose-600'
+                          : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50'
+                      }">✗ Cần sửa lại</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else {
+            // Graded MCQ / True-False card
+            const ua = userAnswers[q.id];
+            let statusBadge = '';
+            if (appState === 'SUBMITTED') {
+              if (!ua) statusBadge = '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold shrink-0">Chưa làm</span>';
+              else if (ua === q.answer) statusBadge = '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">Đúng</span>';
+              else statusBadge = '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold shrink-0">Sai</span>';
+            }
+
+            html += `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3 print-card">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2.5">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-extrabold shrink-0 mt-0.5">${q.badge}</span>
+                    <p class="text-sm sm:text-base font-semibold text-slate-900">${q.prompt}</p>
+                  </div>
+                  ${statusBadge}
+                </div>
+
+                <div class="grid ${q.type === 'tf' ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'} gap-2">
+                  ${q.options.map(opt => {
+                    const isSelected = ua === opt.key;
+                    const isCorrect = opt.key === q.answer;
+                    let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-300';
+                    let keyBadge = 'bg-white text-slate-700 border-slate-300';
+
+                    if (appState === 'ACTIVE' && isSelected) {
+                      cls = 'bg-blue-50 border-blue-500 text-blue-950 ring-1 ring-blue-500';
+                      keyBadge = 'bg-blue-600 text-white border-blue-600';
+                    } else if (showAns) {
+                      if (isCorrect) {
+                        cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                        keyBadge = 'bg-emerald-600 text-white border-emerald-600';
+                      } else if (appState === 'SUBMITTED' && isSelected && !isCorrect) {
+                        cls = 'bg-rose-50 border-rose-500 text-rose-950';
+                        keyBadge = 'bg-rose-600 text-white border-rose-600';
+                      } else {
+                        cls = 'bg-slate-50/70 border-slate-200 text-slate-600';
+                      }
+                    }
+
+                    const disabledAttr = appState === 'ACTIVE' ? '' : 'disabled';
+                    return `
+                      <button type="button" data-qid="${q.id}" data-opt="${opt.key}" ${disabledAttr}
+                        class="option-btn flex items-center gap-2.5 text-left px-3 py-2.5 rounded-xl border text-sm transition ${cls} ${appState === 'ACTIVE' ? 'cursor-pointer' : 'cursor-default'}">
+                        <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 ${keyBadge}">${opt.key}</span>
+                        <span>${opt.text}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${showAns && q.exp ? `
+                  <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 px-3.5 py-2 text-xs sm:text-sm text-emerald-900">
+                    <strong>Giải thích:</strong> ${q.exp}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }
+        });
+
+        html += `</section>`;
+      });
+
+      if (!html) {
+        html = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-600">
+            <p class="font-bold text-slate-800">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      // Bind Audio File Upload
+      const audioInput = document.getElementById('audioFileInput');
+      const audioPlayer = document.getElementById('listeningAudioPlayer');
+      if (audioInput && audioPlayer) {
+        if (audioObjectUrl) audioPlayer.src = audioObjectUrl;
+        audioInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+          audioObjectUrl = URL.createObjectURL(file);
+          audioPlayer.src = audioObjectUrl;
+          audioPlayer.classList.remove('hidden');
+        });
+      }
+
+      // Bind Option Clicks (ACTIVE mode only)
+      if (appState === 'ACTIVE') {
+        container.querySelectorAll('.option-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.dataset.qid;
+            const opt = btn.dataset.opt;
+            userAnswers[qid] = opt;
+            // Fast local UI update without full scroll jump
+            const siblingBtns = btn.parentElement.querySelectorAll('.option-btn');
+            siblingBtns.forEach(sb => {
+              const selected = sb.dataset.opt === opt;
+              sb.classList.toggle('bg-blue-50', selected);
+              sb.classList.toggle('border-blue-500', selected);
+              sb.classList.toggle('text-blue-950', selected);
+              sb.classList.toggle('ring-1', selected);
+              sb.classList.toggle('ring-blue-500', selected);
+              sb.classList.toggle('bg-slate-50', !selected);
+              sb.classList.toggle('border-slate-200', !selected);
+              const badge = sb.querySelector('span:first-child');
+              badge.classList.toggle('bg-blue-600', selected);
+              badge.classList.toggle('text-white', selected);
+              badge.classList.toggle('border-blue-600', selected);
+              badge.classList.toggle('bg-white', !selected);
+              badge.classList.toggle('text-slate-700', !selected);
+              badge.classList.toggle('border-slate-300', !selected);
+            });
+            updateProgressUI();
+          });
+        });
+
+        container.querySelectorAll('.writing-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            userAnswers[inp.dataset.qid] = inp.value;
+            updateProgressUI();
+          });
+        });
+      }
+
+      // Bind Self-check buttons (SUBMITTED mode)
+      if (appState === 'SUBMITTED') {
+        container.querySelectorAll('.selfcheck-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.dataset.scqid;
+            const val = btn.dataset.scval;
+            writingSelfCheck[qid] = val;
+            updateWritingSelfCheckTally();
+            renderQuestions();
+          });
+        });
+      }
+    }
+
+    function renderAll() {
+      renderHeaderControls();
+      renderSectionTabs();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // 6. GLOBAL EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('btnHeaderStart').addEventListener('click', startActiveTest);
+    document.getElementById('btnHeroStart').addEventListener('click', startActiveTest);
+    document.getElementById('btnResultRetry').addEventListener('click', startActiveTest);
+
+    document.getElementById('btnHeaderPreviewToggle').addEventListener('click', () => {
+      showPreviewAnswers = !showPreviewAnswers;
+      renderAll();
+    });
+    document.getElementById('btnHeroPreviewToggle').addEventListener('click', () => {
+      showPreviewAnswers = !showPreviewAnswers;
+      renderAll();
+    });
+    document.getElementById('btnResultPreview').addEventListener('click', () => enterPreviewMode(true));
+
+    document.getElementById('btnHeaderSubmit').addEventListener('click', handleAttemptSubmit);
+    document.getElementById('btnBottomSubmit').addEventListener('click', handleAttemptSubmit);
+    document.getElementById('btnCancelSubmit').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+    });
+    document.getElementById('btnConfirmSubmit').addEventListener('click', () => doSubmit(false));
+
+    document.getElementById('btnPrintResult').addEventListener('click', () => window.print());
+
+    // Theory Modal
+    const theoryModal = document.getElementById('theoryModal');
+    document.getElementById('btnHeaderTheory').addEventListener('click', () => theoryModal.classList.remove('hidden'));
+    document.getElementById('btnHeroTheory').addEventListener('click', () => theoryModal.classList.remove('hidden'));
+    document.getElementById('btnCloseTheory').addEventListener('click', () => theoryModal.classList.add('hidden'));
+    theoryModal.addEventListener('click', (e) => {
+      if (e.target === theoryModal) theoryModal.classList.add('hidden');
+    });
+
+    // Result Filter Buttons
+    document.querySelectorAll('.result-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        resultFilter = btn.dataset.rfilter;
+        activeSection = resultFilter === 'writing' ? 'V' : 'ALL';
+        renderHeaderControls();
+        renderSectionTabs();
+        renderQuestions();
+      });
+    });
+
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('btnBackToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 350) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', () => {
+      enterPreviewMode(true);
+    });
+  </script>
+</body>
+</html>
