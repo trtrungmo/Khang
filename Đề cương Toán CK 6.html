@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề cương ôn tập cuối HKI – Toán 6 | Trường THCS Hoàng Quế</title>
+  <style>
+    /* Reset & Biến màu học đường */
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --navy: #1e3a5f;
+      --navy-light: #2b4f7e;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --border: #d8e0ec;
+      --border-soft: #e6ebf2;
+      --warn-bg: #fff7ed;
+      --warn-border: #f59e0b;
+      --warn-text: #9a3412;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow: 0 6px 24px rgba(30, 58, 95, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Thanh tiến độ dính (Sticky Progress Bar) */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(30, 58, 95, 0.06);
+    }
+
+    .sticky-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .progress-pill {
+      background: var(--blue-soft);
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 120px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--blue));
+      transition: width 0.25s ease;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .quick-nav a:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Khung phiếu đề chính */
+    .container {
+      max-width: 1040px;
+      margin: 22px auto 48px;
+      padding: 0 14px;
+    }
+
+    .paper {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-soft);
+      padding: 32px 36px;
+    }
+
+    @media (max-width: 720px) {
+      .paper {
+        padding: 20px 16px;
+      }
+      .progress-track {
+        display: none;
+      }
+    }
+
+    /* Header đề thi */
+    .exam-header {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 16px;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .exam-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .header-left {
+      text-align: center;
+      font-family: "Times New Roman", Times, Georgia, serif;
+    }
+
+    .school-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+      margin: 0;
+    }
+
+    .school-line {
+      width: 120px;
+      height: 1.5px;
+      background: var(--navy);
+      margin: 6px auto 0;
+    }
+
+    .header-right {
+      text-align: center;
+      font-family: "Times New Roman", Times, Georgia, serif;
+    }
+
+    .exam-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .exam-subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+      margin: 0;
+    }
+
+    .teacher-note {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      color: var(--navy);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+
+    /* Hộp thông tin học sinh */
+    .student-box {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .student-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-field label {
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      font-size: 14.5px;
+    }
+
+    .student-field input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .student-field input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Bảng kết quả sau khi nộp */
+    #result-banner {
+      display: none;
+      margin-bottom: 24px;
+      padding: 20px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid var(--blue);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+    }
+
+    #result-banner h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .result-stat .label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .result-stat .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .teacher-comment {
+      background: #fff;
+      border-left: 4px solid var(--navy);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* Hộp nhắc nhở khi thiếu bài */
+    #validation-alert {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 14.5px;
+    }
+
+    #validation-alert strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    #validation-alert ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    /* Tiêu đề phần */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+      margin: 28px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      scroll-margin-top: 78px;
+    }
+
+    .subsection-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border-left: 4px solid var(--navy);
+      margin: 20px 0 14px;
+      scroll-margin-top: 78px;
+    }
+
+    /* Lý thuyết */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .theory-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theory-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .theory-card h4 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 15.5px;
+    }
+
+    .theory-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 14.5px;
+    }
+
+    .theory-card li {
+      margin-bottom: 4px;
+    }
+
+    /* Phân số HTML/CSS thuần */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.92em;
+      line-height: 1.1;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    /* Câu hỏi trắc nghiệm */
+    .mcq-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fff;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+      scroll-margin-top: 84px;
+    }
+
+    .mcq-card.missing {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    .mcq-card.graded-correct {
+      border-color: var(--ok-border);
+      background: #f6fef9;
+    }
+
+    .mcq-card.graded-wrong {
+      border-color: var(--err-border);
+      background: #fffafa;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+    }
+
+    @media (max-width: 620px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      font-size: 14.5px;
+      user-select: none;
+    }
+
+    .option-label:hover {
+      background: var(--blue-soft);
+      border-color: #93c5fd;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-label.selected {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    /* Khi đã chấm */
+    .option-label.opt-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-label.opt-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* Khối hình minh họa SVG hàng ngang cho câu 20, 21 */
+    .svg-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 12px 0 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .svg-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .svg-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .svg-item svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      font-style: italic;
+    }
+
+    /* Khối đáp án / giải thích (chỉ tạo & gắn vào DOM sau khi nộp bài) */
+    .answer-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .answer-box.correct {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .answer-box.wrong {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .answer-box.essay-sol {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .answer-box strong.sol-title {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* Tự luận */
+    .essay-problem {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      background: #fff;
+      scroll-margin-top: 84px;
+    }
+
+    .essay-problem-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+
+    .essay-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 16px;
+    }
+
+    @media (max-width: 720px) {
+      .essay-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .essay-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafcff;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+      scroll-margin-top: 84px;
+    }
+
+    .essay-item.missing {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    .essay-prompt {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+
+    .essay-input,
+    .essay-textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .essay-textarea {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .essay-input:focus,
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .essay-input:disabled,
+    .essay-textarea:disabled {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: not-allowed;
+    }
+
+    /* Layout kèm hình vẽ cho Bài 10, 11 */
+    .geo-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .geo-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .geo-svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .geo-svg-box svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+    }
+
+    .sub-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Thanh nút hành động cuối đề */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 28px 0 18px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: #b91c1c;
+      border: 1.5px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fef2f2;
+      border-color: #f87171;
+    }
+
+    /* Footer kết thúc đề */
+    .exam-footer {
+      text-align: center;
+      margin-top: 24px;
+      color: #475569;
+      font-family: "Times New Roman", Times, Georgia, serif;
+    }
+
+    .exam-footer .end-mark {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .exam-footer .page-num {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* Hộp thoại xác nhận tùy chỉnh (không dùng confirm() trình duyệt) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* In ấn / Lưu PDF */
+    @media print {
+      body {
+        background: #fff;
+        font-size: 12.5pt;
+      }
+      .sticky-bar,
+      .actions-bar,
+      #validation-alert,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .paper {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .mcq-card,
+      .essay-problem,
+      .theory-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .option-label {
+        background: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh tiến độ dính & Điều hướng nhanh -->
+  <header class="sticky-bar" aria-label="Thanh tiến độ làm bài">
+    <div class="sticky-inner">
+      <div class="progress-info">
+        <span class="progress-pill" id="prog-mcq">Trắc nghiệm: 0/22 câu</span>
+        <span class="progress-pill" id="prog-essay">Tự luận: 0/38 mục</span>
+        <span class="progress-pill" id="prog-total">Tổng: 0/60</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <nav class="quick-nav" aria-label="Chuyển nhanh đến phần">
+        <a href="#section-theory">Lý thuyết</a>
+        <a href="#section-mcq">Phần A (Trắc nghiệm)</a>
+        <a href="#section-essay">Phần B (Tự luận)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="paper">
+
+      <!-- Header phiếu đề -->
+      <div class="exam-header">
+        <div class="header-left">
+          <p class="school-name">TRƯỜNG THCS HOÀNG QUẾ</p>
+          <div class="school-line"></div>
+        </div>
+        <div class="header-right">
+          <h1 class="exam-title">ĐỀ CƯƠNG ÔN TẬP CUỐI HKI – TOÁN 6</h1>
+          <p class="exam-subtitle">NĂM HỌC 2026–2027</p>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Lời dặn của giáo viên:</strong> Các em hoàn thành đầy đủ tất cả câu hỏi trắc nghiệm và tự luận bên dưới rồi bấm <strong>Nộp bài &amp; Xem đáp án</strong> để xem đáp án và lời giải chi tiết.
+      </div>
+
+      <!-- Hộp thông tin học sinh (tùy chọn) -->
+      <div class="student-box" aria-label="Thông tin học sinh">
+        <div class="student-field">
+          <label for="student-name">Họ và tên:</label>
+          <input type="text" id="student-name" placeholder="Nhập họ và tên học sinh (không bắt buộc)">
+        </div>
+        <div class="student-field">
+          <label for="student-class">Lớp:</label>
+          <input type="text" id="student-class" placeholder="Ví dụ: 6A">
+        </div>
+      </div>
+
+      <!-- Bảng kết quả & nhận xét giáo viên (ẩn trước khi nộp) -->
+      <section id="result-banner" aria-live="polite"></section>
+
+      <!-- Hộp thông báo nhắc nhở nếu còn câu chưa làm -->
+      <div id="validation-alert" role="alert" aria-live="assertive"></div>
+
+      <!-- I/ LÝ THUYẾT -->
+      <h2 class="section-title" id="section-theory">I/ LÝ THUYẾT</h2>
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h4>1/ Số tự nhiên</h4>
+          <ul>
+            <li>Số tự nhiên và tập hợp các số tự nhiên. Thứ tự trong tập hợp các số tự nhiên</li>
+            <li>Các phép tính với số tự nhiên. Phép tính luỹ thừa với số mũ tự nhiên</li>
+            <li>Tính chia hết trong tập hợp các số tự nhiên. Số nguyên tố. Ước chung và bội chung</li>
+          </ul>
+        </div>
+        <div class="theory-card">
+          <h4>2/ Các hình phẳng trong thực tiễn</h4>
+          <ul>
+            <li>Tam giác đều, hình vuông, lục giác đều</li>
+            <li>Hình chữ nhật, hình thoi, hình bình hành, hình thang cân</li>
+          </ul>
+        </div>
+        <div class="theory-card">
+          <h4>3/ Số nguyên</h4>
+          <ul>
+            <li>Số nguyên âm và tập hợp các số nguyên. Thứ tự trong tập hợp các số nguyên</li>
+            <li>Các phép tính với số nguyên. Tính chia hết trong tập hợp các số nguyên</li>
+          </ul>
+        </div>
+        <div class="theory-card">
+          <h4>4/ Tính đối xứng của hình phẳng trong thế giới tự nhiên</h4>
+          <ul>
+            <li>Hình có trục đối xứng</li>
+            <li>Hình có tâm đối xứng</li>
+            <li>Vai trò của đối xứng trong thế giới tự nhiên</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- II/ BÀI TẬP -->
+      <h2 class="section-title">II/ BÀI TẬP</h2>
+      <p style="margin: 0 0 10px; color: #334155;">
+        Các dạng bài tập cụ thể: Xem lại các bài tập trong sách giáo khoa và sách bài tập.
+      </p>
+
+      <!-- III/ CÁC BÀI TẬP THAM KHẢO -->
+      <h2 class="section-title">III/ CÁC BÀI TẬP THAM KHẢO</h2>
+
+      <!-- A/ TRẮC NGHIỆM -->
+      <h3 class="subsection-title" id="section-mcq">A/ Trắc nghiệm: Chọn phương án trả lời đúng trong mỗi câu sau (22 câu)</h3>
+      <div id="mcq-container"></div>
+
+      <!-- B/ TỰ LUẬN -->
+      <h3 class="subsection-title" id="section-essay">B/ Tự luận (11 bài – 38 mục trả lời)</h3>
+
+      <!-- Bài 1 -->
+      <section class="essay-problem" id="problem-1">
+        <h4 class="essay-problem-title">Bài 1: Tính một cách hợp lí (16 ý)</h4>
+        <div class="essay-grid-2" id="bai1-container"></div>
+      </section>
+
+      <!-- Bài 2 -->
+      <section class="essay-problem" id="problem-2">
+        <h4 class="essay-problem-title">Bài 2: Tìm số nguyên x, biết (6 ý)</h4>
+        <div class="essay-grid-2" id="bai2-container"></div>
+      </section>
+
+      <!-- Bài 3 -->
+      <section class="essay-problem" id="problem-3">
+        <h4 class="essay-problem-title">Bài 3: (3 ý)</h4>
+        <div class="sub-stack" id="bai3-container"></div>
+      </section>
+
+      <!-- Bài 4 -->
+      <section class="essay-problem" id="problem-4">
+        <h4 class="essay-problem-title">Bài 4: Tính giá trị biểu thức P = (-35) · x − (-15) · 37 trong mỗi trường hợp sau (2 ý)</h4>
+        <div class="essay-grid-2" id="bai4-container"></div>
+      </section>
+
+      <!-- Bài 5 -->
+      <section class="essay-problem" id="problem-5">
+        <h4 class="essay-problem-title">Bài 5:</h4>
+        <div id="bai5-container"></div>
+      </section>
+
+      <!-- Bài 6 -->
+      <section class="essay-problem" id="problem-6">
+        <h4 class="essay-problem-title">Bài 6:</h4>
+        <div id="bai6-container"></div>
+      </section>
+
+      <!-- Bài 7 -->
+      <section class="essay-problem" id="problem-7">
+        <h4 class="essay-problem-title">Bài 7:</h4>
+        <div id="bai7-container"></div>
+      </section>
+
+      <!-- Bài 8 -->
+      <section class="essay-problem" id="problem-8">
+        <h4 class="essay-problem-title">Bài 8:</h4>
+        <div id="bai8-container"></div>
+      </section>
+
+      <!-- Bài 9 -->
+      <section class="essay-problem" id="problem-9">
+        <h4 class="essay-problem-title">Bài 9:</h4>
+        <p style="margin: 0 0 10px; font-size: 14.8px;">
+          Nền của một căn phòng nhà bác Ngọc có dạng hình chữ nhật với chiều dài là 7 m và chiều rộng là 4 m. Bác muốn mua gạch hình vuông có cạnh là 50 cm để lát nền căn phòng đó. Biết rằng gạch chỉ bán từng thùng, mỗi thùng 5 viên, mà không bán lẻ.
+        </p>
+        <div class="sub-stack" id="bai9-container"></div>
+      </section>
+
+      <!-- Bài 10 -->
+      <section class="essay-problem" id="problem-10">
+        <h4 class="essay-problem-title">Bài 10:</h4>
+        <div class="geo-layout">
+          <div>
+            <p style="margin: 0 0 8px; font-size: 14.8px;">
+              Một mảnh đất hình chữ nhật, kích thước như hình vẽ. Người ta dành phần đất ở giữa hình thang BEFC để trồng hoa, biết đáy bé hình thang là EF = 12 m. Phần đất còn lại để trồng rau.
+            </p>
+            <p style="margin: 0 0 4px; font-size: 14.5px;">a. Tính diện tích phần đất trồng rau?</p>
+            <p style="margin: 0; font-size: 14.5px;">b. Biết rằng cứ mỗi mét vuông đất thu hoạch được 5 kg rau và giá bán rau là 10 000 đồng/kg. Tính số tiền bán rau thu được.</p>
+          </div>
+          <div class="geo-svg-box">
+            <!-- Hình minh họa Bài 10: HCN ABCD (20m x 10m), hình thang BEFC (EF = 12m) -->
+            <svg viewBox="0 0 360 220" role="img" aria-label="Hình chữ nhật ABCD chiều rộng 10m, chiều dài BC bằng 20m, hình thang BEFC trồng hoa với đáy bé EF bằng 12m">
+              <rect x="0" y="0" width="360" height="220" fill="#f8fafc"/>
+              <!-- Hai tam giác vuông trồng rau -->
+              <polygon points="50,45 104,45 50,175" fill="#e0f2fe" stroke="#334155" stroke-width="1.5"/>
+              <polygon points="256,45 310,45 310,175" fill="#e0f2fe" stroke="#334155" stroke-width="1.5"/>
+              <!-- Hình thang BEFC trồng hoa ở giữa -->
+              <polygon points="104,45 256,45 310,175 50,175" fill="#fef3c7" stroke="#1e3a5f" stroke-width="2"/>
+              <!-- Đường kích thước & góc vuông -->
+              <path d="M 50,57 L 62,57 L 62,45" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+              <path d="M 50,163 L 62,163 L 62,175" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+              <path d="M 298,45 L 298,57 L 310,57" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+              <path d="M 298,175 L 298,163 L 310,163" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+              <!-- Nhãn đỉnh -->
+              <text x="40" y="38" font-size="14" font-weight="700" fill="#1e3a5f">A</text>
+              <text x="99" y="38" font-size="14" font-weight="700" fill="#1e3a5f">E</text>
+              <text x="252" y="38" font-size="14" font-weight="700" fill="#1e3a5f">F</text>
+              <text x="310" y="38" font-size="14" font-weight="700" fill="#1e3a5f">D</text>
+              <text x="40" y="193" font-size="14" font-weight="700" fill="#1e3a5f">B</text>
+              <text x="310" y="193" font-size="14" font-weight="700" fill="#1e3a5f">C</text>
+              <!-- Kích thước -->
+              <text x="180" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">12 m</text>
+              <text x="180" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a5f">20 m</text>
+              <text x="26" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a5f" transform="rotate(-90 26 114)">10 m</text>
+              <!-- Chú thích trong hình -->
+              <text x="180" y="116" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">Trồng hoa</text>
+              <text x="72" y="92" text-anchor="middle" font-size="11" fill="#0369a1">Rau</text>
+              <text x="288" y="92" text-anchor="middle" font-size="11" fill="#0369a1">Rau</text>
+            </svg>
+          </div>
+        </div>
+        <div class="sub-stack" id="bai10-container"></div>
+      </section>
+
+      <!-- Bài 11 -->
+      <section class="essay-problem" id="problem-11">
+        <h4 class="essay-problem-title">Bài 11:</h4>
+        <div class="geo-layout">
+          <div>
+            <p style="margin: 0 0 8px; font-size: 14.8px;">
+              Một khu đất hình thang cân ABEF (hình bên) với các kích thước như hình vẽ và chiều dài đáy EF của khu đất dài hơn đáy AB là 14 m.
+            </p>
+            <p style="margin: 0 0 4px; font-size: 14.5px;">a) Tính chiều dài đáy EF của khu đất hình thang cân.</p>
+            <p style="margin: 0 0 4px; font-size: 14.5px;">b) Tính diện tích khu đất.</p>
+            <p style="margin: 0; font-size: 14.5px;">c) Người ta rào phần đất hình chữ nhật ABCD, phần còn lại hai bên (phần tô đậm) trồng hoa hướng dương. Nếu mỗi túi hạt giống hoa gieo vừa đủ trên 56 m² đất thì cần bao nhiêu túi hạt giống để gieo hết phần đất đó?</p>
+          </div>
+          <div class="geo-svg-box">
+            <!-- Hình minh họa Bài 11: Hình thang cân ABEF (AB = 30m, đường cao BC = 24m, tô đậm 2 tam giác AFD & BCE) -->
+            <svg viewBox="0 0 360 220" role="img" aria-label="Hình thang cân ABEF có đáy bé AB bằng 30m, đường cao AD và BC bằng 24m, hai tam giác bên AFD và BCE được tô đậm">
+              <rect x="0" y="0" width="360" height="220" fill="#f8fafc"/>
+              <!-- Hai tam giác vuông tô đậm -->
+              <polygon points="40,175 100,175 100,45" fill="#888e96" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="260,45 260,175 320,175" fill="#888e96" stroke="#1e3a5f" stroke-width="1.8"/>
+              <!-- Hình chữ nhật ABCD ở giữa -->
+              <rect x="100" y="45" width="160" height="130" fill="#ffffff" stroke="#1e3a5f" stroke-width="2"/>
+              <!-- Ký hiệu góc vuông tại D và C -->
+              <path d="M 89,175 L 89,164 L 100,164" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+              <path d="M 260,164 L 271,164 L 271,175" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+              <!-- Nhãn đỉnh -->
+              <text x="93" y="37" font-size="14" font-weight="700" fill="#1e3a5f">A</text>
+              <text x="256" y="37" font-size="14" font-weight="700" fill="#1e3a5f">B</text>
+              <text x="30" y="195" font-size="14" font-weight="700" fill="#1e3a5f">F</text>
+              <text x="95" y="195" font-size="14" font-weight="700" fill="#1e3a5f">D</text>
+              <text x="255" y="195" font-size="14" font-weight="700" fill="#1e3a5f">C</text>
+              <text x="318" y="195" font-size="14" font-weight="700" fill="#1e3a5f">E</text>
+              <!-- Kích thước -->
+              <text x="180" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a5f">30 m</text>
+              <text x="242" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a5f" transform="rotate(-90 242 114)">24 m</text>
+            </svg>
+          </div>
+        </div>
+        <div class="sub-stack" id="bai11-container"></div>
+      </section>
+
+      <!-- Các nút hành động -->
+      <div class="actions-bar">
+        <button type="button" class="btn btn-primary" id="btn-submit">
+          Nộp bài &amp; Xem đáp án
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset">
+          Làm lại từ đầu
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-print">
+          In đề / Lưu PDF
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <footer class="exam-footer">
+        <div class="end-mark">……………… Hết ………………</div>
+        <div class="page-num">3</div>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Hộp thoại xác nhận Làm lại từ đầu -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <h3 id="reset-modal-title">Làm lại từ đầu?</h3>
+      <p>Toàn bộ bài làm hiện tại sẽ bị xóa và tất cả đáp án, lời giải sẽ được ẩn lại. Em có chắc chắn muốn làm lại không?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-cancel">Hủy</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm">Đồng ý làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         DỮ LIỆU ĐỀ & ĐÁP ÁN (Ẩn hoàn toàn cho đến khi nộp đủ bài)
+         ========================================================= */
+
+      const svgQ20 = `
+        <div class="svg-row" aria-label="4 hình minh họa cho câu 20">
+          <div class="svg-item">
+            <svg viewBox="0 0 110 84" width="110" height="84" role="img" aria-label="Hình a: Ngôi sao 5 cánh màu trắng trên nền xám đậm">
+              <rect x="4" y="6" width="102" height="72" rx="4" fill="#3d4045"/>
+              <polygon points="55,15 62,34 82,34 66,46 72,65 55,54 38,65 44,46 28,34 48,34" fill="#ffffff"/>
+            </svg>
+            <div class="svg-caption">a)</div>
+          </div>
+          <div class="svg-item">
+            <svg viewBox="0 0 110 84" width="110" height="84" role="img" aria-label="Hình b: Chữ cái P in hoa màu đen">
+              <rect x="4" y="6" width="102" height="72" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+              <text x="55" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="62" font-weight="900" fill="#111827">P</text>
+            </svg>
+            <div class="svg-caption">b)</div>
+          </div>
+          <div class="svg-item">
+            <svg viewBox="0 0 110 84" width="110" height="84" role="img" aria-label="Hình c: Cỏ 3 lá đối xứng dọc">
+              <rect x="4" y="6" width="102" height="72" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+              <circle cx="55" cy="28" r="13" fill="#55585e"/>
+              <circle cx="40" cy="43" r="13" fill="#55585e"/>
+              <circle cx="70" cy="43" r="13" fill="#55585e"/>
+              <path d="M51,48 L59,48 L57,70 L53,70 Z" fill="#55585e"/>
+            </svg>
+            <div class="svg-caption">c)</div>
+          </div>
+          <div class="svg-item">
+            <svg viewBox="0 0 110 84" width="110" height="84" role="img" aria-label="Hình d: Biểu tượng hình tròn có gạch chéo">
+              <rect x="4" y="6" width="102" height="72" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+              <circle cx="55" cy="42" r="26" fill="none" stroke="#111827" stroke-width="6"/>
+              <line x1="36.6" y1="23.6" x2="73.4" y2="60.4" stroke="#111827" stroke-width="6"/>
+            </svg>
+            <div class="svg-caption">d)</div>
+          </div>
+        </div>
+      `;
+
+      const svgQ21 = `
+        <div class="svg-row" aria-label="4 hình minh họa cho câu 21">
+          <div class="svg-item">
+            <svg viewBox="0 0 110 92" width="110" height="92" role="img" aria-label="Hình 1: Cánh diều">
+              <polygon points="55,10 82,34 55,74 28,34" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+              <line x1="55" y1="10" x2="55" y2="74" stroke="#334155" stroke-width="1.5"/>
+              <line x1="28" y1="34" x2="82" y2="34" stroke="#334155" stroke-width="1.5"/>
+              <path d="M55,74 Q60,80 54,86" fill="none" stroke="#334155" stroke-width="1.8"/>
+            </svg>
+            <div class="svg-caption">Cánh diều</div>
+          </div>
+          <div class="svg-item">
+            <svg viewBox="0 0 110 92" width="110" height="92" role="img" aria-label="Hình 2: Cánh quạt 4 cánh đều">
+              <g transform="translate(55,44)">
+                <rect x="-7" y="-34" width="14" height="28" rx="6" fill="#4b5563"/>
+                <rect x="-7" y="6" width="14" height="28" rx="6" fill="#4b5563"/>
+                <rect x="6" y="-7" width="28" height="14" rx="6" fill="#4b5563"/>
+                <rect x="-34" y="-7" width="28" height="14" rx="6" fill="#4b5563"/>
+                <circle cx="0" cy="0" r="9" fill="#1f2937"/>
+                <circle cx="0" cy="0" r="3.5" fill="#e5e7eb"/>
+              </g>
+            </svg>
+            <div class="svg-caption">Cánh quạt</div>
+          </div>
+          <div class="svg-item">
+            <svg viewBox="0 0 110 92" width="110" height="92" role="img" aria-label="Hình 3: Trái tim có ngôi sao trắng ở giữa">
+              <path d="M55,78 C55,78 20,54 20,31 C20,18 30,10 42,10 C48,10 53,13 55,18 C57,13 62,10 68,10 C80,10 90,18 90,31 C90,54 55,78 55,78 Z" fill="#4b5563"/>
+              <polygon points="55,27 59.5,39 72,39 62,46.5 65.5,58.5 55,51.5 44.5,58.5 48,46.5 38,39 50.5,39" fill="#ffffff"/>
+            </svg>
+            <div class="svg-caption">Trái tim</div>
+          </div>
+          <div class="svg-item">
+            <svg viewBox="0 0 110 92" width="110" height="92" role="img" aria-label="Hình 4: Tam giác đều">
+              <polygon points="55,12 91,74 19,74" fill="#d1d5db" stroke="#1f2937" stroke-width="2.2"/>
+            </svg>
+            <div class="svg-caption">Tam giác đều</div>
+          </div>
+        </div>
+      `;
+
+      const mcqData = [
+        {
+          id: 1,
+          question: "Khẳng định đúng là:",
+          options: { A: "-6 ∈ ℕ", B: "9 ∉ ℤ", C: "0 ∉ ℤ", D: "-10 ∈ ℤ" },
+          answer: "D",
+          explanation: "Tập hợp số nguyên ℤ gồm các số nguyên âm, số 0 và các số nguyên dương; -10 là số nguyên âm nên -10 ∈ ℤ. (Các ý khác sai vì -6 không phải số tự nhiên, 9 và 0 đều là số nguyên.)"
+        },
+        {
+          id: 2,
+          question: "Khẳng định sai là:",
+          options: { A: "6 > 5", B: "-6 < -5", C: "6 > -5", D: "-6 > -5" },
+          answer: "D",
+          explanation: "Trên trục số, điểm -6 nằm bên trái điểm -5 nên -6 < -5. Do đó khẳng định -6 > -5 là sai."
+        },
+        {
+          id: 3,
+          question: "Tập hợp M = {x ∈ ℤ | -3 ≤ x < 2} được viết dưới dạng liệt kê các phần tử là:",
+          options: {
+            A: "M = {-3; -2; -1; 1}",
+            B: "M = {-2; -1; 0; 1}",
+            C: "M = {-3; -2; -1; 0; 1}",
+            D: "M = {-3; -2; -1; 0; 1; 2}"
+          },
+          answer: "C",
+          explanation: "x là số nguyên lấy từ -3 (có dấu ≤) đến nhỏ hơn 2 (không lấy 2), gồm các phần tử: -3; -2; -1; 0; 1."
+        },
+        {
+          id: 4,
+          question: "Tập hợp M các số nguyên lớn hơn -5 và nhỏ hơn hoặc bằng 0 ta viết được là:",
+          options: {
+            A: "M = {x ∈ ℕ* | -5 < x ≤ 0}",
+            B: "M = {x ∈ ℤ | -5 < x ≤ 0}",
+            C: "M = {x ∈ ℕ | -5 < x ≤ 0}",
+            D: "M = {x ∈ ℤ | -5 < x < 0}"
+          },
+          answer: "B",
+          explanation: "“Số nguyên” ký hiệu là x ∈ ℤ; “lớn hơn -5 và nhỏ hơn hoặc bằng 0” viết là -5 < x ≤ 0. (Lưu ý tránh nhầm với ℕ hoặc ℕ* vì đề hỏi số nguyên.)"
+        },
+        {
+          id: 5,
+          question: "Số đối của số 2021 là:",
+          options: { A: "2021", B: "-2021", C: "0", D: "-(-2021)" },
+          answer: "B",
+          explanation: "Hai số đối nhau có tổng bằng 0. Số đối của số dương 2021 là -2021 (còn -(-2021) = 2021)."
+        },
+        {
+          id: 6,
+          question: "Kết quả sắp xếp các số: -4; -98; 5; -100; 12; 0 theo thứ tự giảm dần là:",
+          options: {
+            A: "-100; -98; -4; 0; 5; 12",
+            B: "12; 5; -4; -98; -100",
+            C: "12; 5; 0; -4; -98; -100",
+            D: "-100; -98; -4; 5; 12"
+          },
+          answer: "C",
+          explanation: "Thứ tự giảm dần là từ lớn đến bé: số dương (12 > 5) > 0 > số âm (-4 > -98 > -100). (Phương án B bị thiếu số 0.)"
+        },
+        {
+          id: 7,
+          question: "Kết quả sắp xếp các số: -3; -99; 3; -5; 12; -18 theo thứ tự tăng dần là:",
+          options: {
+            A: "-99; -18; -5; -3; 12",
+            B: "-99; -18; -5; 3; 12",
+            C: "12; 3; -3; -5; -18; -99",
+            D: "-99; -18; -5; -3; 3; 12"
+          },
+          answer: "D",
+          explanation: "Đề có đủ 6 số. Sắp xếp từ bé đến lớn: -99 < -18 < -5 < -3 < 3 < 12. (A thiếu số 3, B thiếu số -3, C là thứ tự giảm dần.)"
+        },
+        {
+          id: 8,
+          question: "Chiếc kính có mắt ghi -2 điốp dùng cho người",
+          options: { A: "bị cận thị", B: "bị viễn thị", C: "bị loạn thị", D: "mắt bình thường" },
+          answer: "A",
+          explanation: "Số điốp âm (như -2 điốp) biểu thị thấu kính phân kì dùng để điều chỉnh tật cận thị."
+        },
+        {
+          id: 9,
+          question: "Có bao nhiêu số nguyên nằm giữa -3 và 4?",
+          options: { A: "3", B: "5", C: "6", D: "7" },
+          answer: "C",
+          explanation: "Các số nguyên nằm giữa -3 và 4 (không tính hai đầu mút -3 và 4) gồm: -2; -1; 0; 1; 2; 3. Đếm được tất cả 6 số."
+        },
+        {
+          id: 10,
+          question: "Cho tập hợp A = {-2; 0; 3; 6}. Tập hợp gồm các phần tử lần lượt là số đối của các phần tử trong tập hợp A là:",
+          options: {
+            A: "{6; 3; 0; -2}",
+            B: "{2; 0; 3; 6}",
+            C: "{2; 0; -3; -6}",
+            D: "{-6; -3; 0; 2}"
+          },
+          answer: "C",
+          explanation: "Tìm số đối theo đúng thứ tự (“lần lượt”): số đối của -2 là 2; của 0 là 0; của 3 là -3; của 6 là -6. Vậy tập hợp cần tìm là {2; 0; -3; -6}."
+        },
+        {
+          id: 11,
+          question: "Tổng các số nguyên x thoả mãn -10 ≤ x < 11 là:",
+          options: { A: "11", B: "0", C: "1", D: "-10" },
+          answer: "B",
+          explanation: "x ∈ {-10; -9; ...; -1; 0; 1; ...; 9; 10}. Nhóm từng cặp số đối nhau: (-10 + 10) + (-9 + 9) + ... + (-1 + 1) + 0 = 0."
+        },
+        {
+          id: 12,
+          question: "Số nguyên x thỏa mãn: x − (-199) = -1",
+          options: { A: "x = 198", B: "x = -200", C: "x = 200", D: "x = -198" },
+          answer: "B",
+          explanation: "x − (-199) = -1 ⇒ x + 199 = -1 ⇒ x = -1 − 199 = -200."
+        },
+        {
+          id: 13,
+          question: "Cho bốn số nguyên a, b, c, d. Khẳng định nào dưới đây là đúng?",
+          options: {
+            A: "(a + b) − (c − d) = a + b + c − d",
+            B: "(a + b) − (c − d) = a + b − c + d",
+            C: "(a + b) − (c − d) = a + b − c − d",
+            D: "(a + b) − (c − d) = -a + b + c + d"
+          },
+          answer: "B",
+          explanation: "Áp dụng quy tắc bỏ dấu ngoặc: trước (a + b) không có dấu nên giữ nguyên thành a + b; trước (c − d) có dấu “−” nên đổi dấu thành -c + d. Kết quả: a + b − c + d."
+        },
+        {
+          id: 14,
+          question: "Một tòa nhà có 12 tầng và 3 tầng hầm (tầng trệt được đánh số là tầng 0). Một thang máy đang ở tầng số 3, sau đó đi lên 7 tầng rồi đi xuống 12 tầng. Hỏi cuối cùng thang máy dừng lại ở tầng mấy?",
+          options: { A: "Tầng hầm 2", B: "Tầng 2", C: "Tầng trệt", D: "Tầng 10" },
+          answer: "A",
+          explanation: "Biểu diễn bằng phép tính số nguyên: 3 + 7 − 12 = 10 − 12 = -2. Tầng -2 chính là tầng hầm 2."
+        },
+        {
+          id: 15,
+          question: "Kết quả phép tính (-46) + 72 − 172 + (-54) là:",
+          options: { A: "-200", B: "0", C: "100", D: "200" },
+          answer: "A",
+          explanation: "Nhóm hợp lí: [(-46) + (-54)] + (72 − 172) = (-100) + (-100) = -200."
+        },
+        {
+          id: 16,
+          question: "Nhiệt độ hiện tại của phòng đông lạnh là -2°C. Nếu nhiệt độ giảm 7°C, nhiệt độ tại phòng đông lạnh sẽ là bao nhiêu?",
+          options: { A: "5°C", B: "-9°C", C: "-5°C", D: "9°C" },
+          answer: "B",
+          explanation: "Giảm 7°C nghĩa là trừ đi 7: (-2) − 7 = -9°C."
+        },
+        {
+          id: 17,
+          question: "Khẳng định đúng là:",
+          options: {
+            A: "(-8) + 7 = 8 + (-7)",
+            B: "(-10) + (-5) < -16",
+            C: "(-150) + 150 = 300",
+            D: "10 − (-5) = 10 + 5"
+          },
+          answer: "D",
+          explanation: "Trừ đi số đối (-5) bằng cộng với 5: 10 − (-5) = 10 + 5 = 15. (A sai vì -1 ≠ 1; B sai vì -15 > -16; C sai vì tổng bằng 0.)"
+        },
+        {
+          id: 18,
+          question: "Kết quả của (-5) · 125 · (-8) · 20 · (-1) là:",
+          options: { A: "-10 000", B: "10 000", C: "-100 000", D: "100 000" },
+          answer: "C",
+          explanation: "Có 3 thừa số âm (số lẻ) nên tích mang dấu âm. Tính nhanh: −[(5 · 20) · (125 · 8) · 1] = −(100 · 1 000) = -100 000."
+        },
+        {
+          id: 19,
+          question: "Tập hợp các ước số nguyên của -8 là:",
+          options: {
+            A: "{-8; -4; -2; -1; 1; 2; 4; 8}",
+            B: "{1; 2; 4; 8}",
+            C: "{-1; -2; -4; -8}",
+            D: "{...; -40; -32; -24; -16; -8; 0; 8; 16; 24; 32; 40; ...}"
+          },
+          answer: "A",
+          explanation: "Ước số nguyên của -8 gồm cả ước nguyên dương và ước nguyên âm: ±1; ±2; ±4; ±8. (Phương án D là tập hợp các bội của 8.)"
+        },
+        {
+          id: 20,
+          question: "Trong các hình sau, hình có trục đối xứng là:",
+          extraHtml: svgQ20,
+          options: {
+            A: "hình a), b), c)",
+            B: "hình a), c), d)",
+            C: "hình b), c), d)",
+            D: "hình a), b), d)"
+          },
+          answer: "B",
+          explanation: "Hình a) có 1 trục đối xứng thẳng đứng đi qua đỉnh trên của ngôi sao; hình c) có 1 trục đối xứng thẳng đứng đi qua giữa lá trên và cuống; hình d) có 2 trục đối xứng (một trục trùng đường gạch chéo và một trục vuông góc với nó). Riêng chữ P ở hình b) không có trục đối xứng."
+        },
+        {
+          id: 21,
+          question: "Trong các hình sau, số hình có tâm đối xứng là:",
+          extraHtml: svgQ21,
+          options: { A: "1", B: "2", C: "3", D: "4" },
+          answer: "A",
+          explanation: "Khi quay nửa vòng (180°) quanh điểm trung tâm: chỉ có <em>Cánh quạt</em> đều 4 cánh chồng khít lên chính nó (có tâm đối xứng tại trục quạt). <em>Cánh diều</em>, <em>Trái tim</em> và <em>Tam giác đều</em> không có tâm đối xứng."
+        },
+        {
+          id: 22,
+          question: "Hình thang cân có số trục đối xứng là:",
+          options: { A: "1", B: "2", C: "3", D: "4" },
+          answer: "A",
+          explanation: "Hình thang cân chỉ có duy nhất 1 trục đối xứng, là đường thẳng đi qua trung điểm hai đáy."
+        }
+      ];
+
+      /* 38 mục tự luận */
+      const essayItems = [
+        // Bài 1 (16 ý)
+        { id: "b1_1", group: "bai1", label: "Bài 1.1", prompt: "1/ (-2) · 5<sup>2</sup> · 7 · (-4) · (-5)", type: "input", placeholder: "Nhập kết quả...", solution: "= [(-2) · (-5)] · [25 · (-4)] · 7 = 10 · (-100) · 7 = <strong>-7 000</strong>. <em>(Lưu ý nhỏ của giáo viên: do ảnh chụp gốc có nét hơi mờ ở số mũ của 5; nếu đề in là 5<sup>3</sup> thì kết quả là -35 000.)</em>" },
+        { id: "b1_2", group: "bai1", label: "Bài 1.2", prompt: "2/ 15 · (-321) + 15 · 221", type: "input", placeholder: "Nhập kết quả...", solution: "= 15 · (-321 + 221) = 15 · (-100) = <strong>-1 500</strong>." },
+        { id: "b1_3", group: "bai1", label: "Bài 1.3", prompt: "3/ 41 · (-18) + 41 · (-81) − 41", type: "input", placeholder: "Nhập kết quả...", solution: "= 41 · (-18 − 81 − 1) = 41 · (-100) = <strong>-4 100</strong>." },
+        { id: "b1_4", group: "bai1", label: "Bài 1.4", prompt: "4/ (-16) + (-309) + (-14) + 309", type: "input", placeholder: "Nhập kết quả...", solution: "= [(-16) + (-14)] + [(-309) + 309] = -30 + 0 = <strong>-30</strong>." },
+        { id: "b1_5", group: "bai1", label: "Bài 1.5", prompt: "5/ 136 · (-47) + 6<sup>2</sup> · 47", type: "input", placeholder: "Nhập kết quả...", solution: "= 136 · (-47) + 36 · 47 = 47 · (-136 + 36) = 47 · (-100) = <strong>-4 700</strong>." },
+        { id: "b1_6", group: "bai1", label: "Bài 1.6", prompt: "6/ 35 · 28 − (-5) · (-7) · 128", type: "input", placeholder: "Nhập kết quả...", solution: "= 35 · 28 − 35 · 128 = 35 · (28 − 128) = 35 · (-100) = <strong>-3 500</strong>." },
+        { id: "b1_7", group: "bai1", label: "Bài 1.7", prompt: "7/ 2<sup>3</sup> + {240 − [280 − (80 + 2<sup>3</sup> · 5)]}", type: "input", placeholder: "Nhập kết quả...", solution: "= 8 + {240 − [280 − (80 + 8 · 5)]} = 8 + {240 − [280 − 120]} = 8 + (240 − 160) = 8 + 80 = <strong>88</strong>. <em>(Lưu ý nhỏ của giáo viên: ở ảnh đề gốc, dấu phép tính giữa 2<sup>3</sup> và { bị lóa sáng mờ; theo cách đọc dấu “+” là 88. Nếu là “−” thì kết quả là -72, còn nếu là “·” thì kết quả là 640.)</em>" },
+        { id: "b1_8", group: "bai1", label: "Bài 1.8", prompt: "8/ 50 : {2 · [52 − (3 · 5 − 2<sup>2</sup> · 3)<sup>3</sup>]}", type: "input", placeholder: "Nhập kết quả...", solution: "= 50 : {2 · [52 − (15 − 4 · 3)<sup>3</sup>]} = 50 : {2 · [52 − 3<sup>3</sup>]} = 50 : {2 · [52 − 27]} = 50 : (2 · 25) = 50 : 50 = <strong>1</strong>." },
+        { id: "b1_9", group: "bai1", label: "Bài 1.9", prompt: "9/ -(27 − 56) + (129 + 27 − 56)", type: "input", placeholder: "Nhập kết quả...", solution: "= -27 + 56 + 129 + 27 − 56 = (-27 + 27) + (56 − 56) + 129 = <strong>129</strong>." },
+        { id: "b1_10", group: "bai1", label: "Bài 1.10", prompt: "10/ (-76 − 89 + 34) − (34 − 76)", type: "input", placeholder: "Nhập kết quả...", solution: "= -76 − 89 + 34 − 34 + 76 = (-76 + 76) + (34 − 34) − 89 = <strong>-89</strong>." },
+        { id: "b1_11", group: "bai1", label: "Bài 1.11", prompt: "11/ (38 − 76) − (99 − 76 + 38)", type: "input", placeholder: "Nhập kết quả...", solution: "= 38 − 76 − 99 + 76 − 38 = (38 − 38) + (-76 + 76) − 99 = <strong>-99</strong>." },
+        { id: "b1_12", group: "bai1", label: "Bài 1.12", prompt: "12/ 115 − (-85) + 53 − (-500 + 53)", type: "input", placeholder: "Nhập kết quả...", solution: "= 115 + 85 + 53 + 500 − 53 = (115 + 85) + (53 − 53) + 500 = 200 + 500 = <strong>700</strong>." },
+        { id: "b1_13", group: "bai1", label: "Bài 1.13", prompt: "13/ [461 + (-78) + 40] + (-461)", type: "input", placeholder: "Nhập kết quả...", solution: "= [461 + (-461)] + (-78 + 40) = 0 + (-38) = <strong>-38</strong>." },
+        { id: "b1_14", group: "bai1", label: "Bài 1.14", prompt: "14/ [53 + (-76)] − [-76 − (-53)]", type: "input", placeholder: "Nhập kết quả...", solution: "= 53 − 76 − (-76 + 53) = 53 − 76 + 76 − 53 = (53 − 53) + (-76 + 76) = <strong>0</strong>." },
+        { id: "b1_15", group: "bai1", label: "Bài 1.15", prompt: "15/ -564 + [(-724) + 564 + 224]", type: "input", placeholder: "Nhập kết quả...", solution: "= (-564 + 564) + (-724 + 224) = 0 + (-500) = <strong>-500</strong>." },
+        { id: "b1_16", group: "bai1", label: "Bài 1.16", prompt: "16/ 1152 − (374 + 1152) + (-65 + 374)", type: "input", placeholder: "Nhập kết quả...", solution: "= 1152 − 374 − 1152 − 65 + 374 = (1152 − 1152) + (-374 + 374) − 65 = <strong>-65</strong>." },
+
+        // Bài 2 (6 ý)
+        { id: "b2_1", group: "bai2", label: "Bài 2.1", prompt: "1/ 18 − (4 − x) = 6", type: "input", placeholder: "Nhập giá trị x...", solution: "4 − x = 18 − 6 = 12 ⇒ x = 4 − 12 = <strong>-8</strong>." },
+        { id: "b2_2", group: "bai2", label: "Bài 2.2", prompt: "2/ -20 + (25 − x) = -2", type: "input", placeholder: "Nhập giá trị x...", solution: "25 − x = -2 − (-20) = 18 ⇒ x = 25 − 18 = <strong>7</strong>." },
+        { id: "b2_3", group: "bai2", label: "Bài 2.3", prompt: "3/ x − (12 − 25) = -10", type: "input", placeholder: "Nhập giá trị x...", solution: "x − (-13) = -10 ⇒ x + 13 = -10 ⇒ x = -10 − 13 = <strong>-23</strong>." },
+        { id: "b2_4", group: "bai2", label: "Bài 2.4", prompt: "4/ (2x − 5) + 18 = 8", type: "input", placeholder: "Nhập giá trị x (hoặc kết luận)...", solution: "2x − 5 = 8 − 18 = -10 ⇒ 2x = -10 + 5 = -5 ⇒ <strong>không có số nguyên x nào thỏa mãn</strong> (vì -5 không chia hết cho 2, x = <span class=\"frac\"><span class=\"num\">-5</span><span class=\"den\">2</span></span> ∉ ℤ). <em>(Lưu ý của giáo viên: nếu vế phải đề in là 9 thì 2x = -4 ⇒ x = -2 ∈ ℤ.)</em>" },
+        { id: "b2_5", group: "bai2", label: "Bài 2.5", prompt: "5/ 172 − 2 · (x − 12) = 94", type: "input", placeholder: "Nhập giá trị x...", solution: "2 · (x − 12) = 172 − 94 = 78 ⇒ x − 12 = 78 : 2 = 39 ⇒ x = 39 + 12 = <strong>51</strong>." },
+        { id: "b2_6", group: "bai2", label: "Bài 2.6", prompt: "6/ -12 + 3 · (-x + 7) = -21", type: "input", placeholder: "Nhập giá trị x...", solution: "3 · (-x + 7) = -21 − (-12) = -9 ⇒ -x + 7 = -3 ⇒ -x = -10 ⇒ x = <strong>10</strong>." },
+
+        // Bài 3 (3 ý)
+        { id: "b3_a", group: "bai3", label: "Bài 3a", prompt: "a) Tìm tất cả các ước của các số nguyên sau: 12; 20; -36; 42; 56", type: "textarea", placeholder: "Trình bày các ước của từng số...", solution: "<ul style=\"margin:4px 0 0;padding-left:20px;\"><li>Ư(12) = {±1; ±2; ±3; ±4; ±6; ±12}</li><li>Ư(20) = {±1; ±2; ±4; ±5; ±10; ±20}</li><li>Ư(-36) = {±1; ±2; ±3; ±4; ±6; ±9; ±12; ±18; ±36}</li><li>Ư(42) = {±1; ±2; ±3; ±6; ±7; ±14; ±21; ±42}</li><li>Ư(56) = {±1; ±2; ±4; ±7; ±8; ±14; ±28; ±56}</li></ul>" },
+        { id: "b3_b", group: "bai3", label: "Bài 3b", prompt: "b) Tìm các bội của 6 lớn hơn -19 và nhỏ hơn 18", type: "input", placeholder: "Nhập các bội của 6...", solution: "Các bội của 6 thoả mãn -19 &lt; x &lt; 18 là: <strong>-18; -12; -6; 0; 6; 12</strong>." },
+        { id: "b3_c", group: "bai3", label: "Bài 3c", prompt: "c) Liệt kê các phần tử của tập hợp sau rồi tính tổng của chúng: S = {x ∈ ℤ | x ⋮ 3 và -12 &lt; x ≤ 12}", type: "textarea", placeholder: "Liệt kê các phần tử của S và tính tổng...", solution: "S = {-9; -6; -3; 0; 3; 6; 9; 12}. Tổng: (-9 + 9) + (-6 + 6) + (-3 + 3) + 0 + 12 = <strong>12</strong>." },
+
+        // Bài 4 (2 ý)
+        { id: "b4_a", group: "bai4", label: "Bài 4a", prompt: "a) x = 15", type: "input", placeholder: "Nhập giá trị P...", solution: "P = (-35) · 15 + 15 · 37 = 15 · (-35 + 37) = 15 · 2 = <strong>30</strong>." },
+        { id: "b4_b", group: "bai4", label: "Bài 4b", prompt: "b) x = -37", type: "input", placeholder: "Nhập giá trị P...", solution: "P = (-35) · (-37) + 15 · 37 = 35 · 37 + 15 · 37 = 37 · (35 + 15) = 37 · 50 = <strong>1 850</strong>." },
+
+        // Bài 5
+        { id: "b5", group: "bai5", label: "Bài 5", prompt: "Học sinh lớp 6A khi xếp hàng 2, hàng 3, hàng 4, hàng 6 đều vừa đủ hàng. Biết số học sinh lớp đó trong khoảng từ 45 đến 50. Tính số học sinh lớp 6A.", type: "textarea", placeholder: "Trình bày lời giải của em...", solution: "Gọi x là số học sinh lớp 6A (x ∈ ℕ*, 45 ≤ x ≤ 50). x ∈ BC(2, 3, 4, 6). BCNN(2, 3, 4, 6) = 12 ⇒ BC = {0; 12; 24; 36; 48; 60; ...}. Do 45 ≤ x ≤ 50 nên x = 48. <strong>Đáp số: 48 học sinh.</strong>" },
+
+        // Bài 6
+        { id: "b6", group: "bai6", label: "Bài 6", prompt: "Bạn Tùng có một số quyển sách nếu xếp thành từng bó 12 quyển, 16 và 18 quyển đều không dư quyển nào. Tính số sách của Tùng, biết số sách trong khoảng từ 270 đến 300 quyển.", type: "textarea", placeholder: "Trình bày lời giải của em...", solution: "Gọi x là số sách của Tùng (x ∈ ℕ*, 270 ≤ x ≤ 300). x ∈ BC(12, 16, 18). Ta có 12 = 2<sup>2</sup> · 3; 16 = 2<sup>4</sup>; 18 = 2 · 3<sup>2</sup> ⇒ BCNN(12, 16, 18) = 2<sup>4</sup> · 3<sup>2</sup> = 144 ⇒ BC = {0; 144; 288; 432; ...}. Do 270 ≤ x ≤ 300 nên x = 288. <strong>Đáp số: 288 quyển sách.</strong>" },
+
+        // Bài 7
+        { id: "b7", group: "bai7", label: "Bài 7", prompt: "Số học sinh khối 6 của một trường trong khoảng từ 300 đến 400. Biết rằng nếu xếp hàng 5, 8, 12 thì thiếu 1 em. Tính số học sinh khối 6 của trường.", type: "textarea", placeholder: "Trình bày lời giải của em...", solution: "Gọi x là số học sinh khối 6 (x ∈ ℕ*, 300 ≤ x ≤ 400). Vì xếp hàng 5, 8, 12 đều thiếu 1 em nên (x + 1) ∈ BC(5, 8, 12). Ta có 5 = 5; 8 = 2<sup>3</sup>; 12 = 2<sup>2</sup> · 3 ⇒ BCNN(5, 8, 12) = 2<sup>3</sup> · 3 · 5 = 120 ⇒ x + 1 ∈ {0; 120; 240; 360; 480; ...}. Vì 301 ≤ x + 1 ≤ 401 nên x + 1 = 360 ⇒ x = 359. <strong>Đáp số: 359 học sinh.</strong>" },
+
+        // Bài 8
+        { id: "b8", group: "bai8", label: "Bài 8", prompt: "Tìm số tự nhiên n sao cho n + 6 chia hết cho n + 1.", type: "textarea", placeholder: "Trình bày lời giải của em...", solution: "Ta có n + 6 = (n + 1) + 5. Để (n + 6) ⋮ (n + 1) thì 5 ⋮ (n + 1), hay n + 1 ∈ Ư(5). Vì n ∈ ℕ nên n + 1 ≥ 1 ⇒ n + 1 ∈ {1; 5}. Với n + 1 = 1 ⇒ n = 0; với n + 1 = 5 ⇒ n = 4. <strong>Đáp số: n ∈ {0; 4}.</strong>" },
+
+        // Bài 9 (2 ý)
+        { id: "b9_a", group: "bai9", label: "Bài 9a", prompt: "a) Hỏi bác cần mua bao nhiêu thùng gạch?", type: "textarea", placeholder: "Trình bày lời giải câu a...", solution: "Diện tích nền: 7 · 4 = 28 (m<sup>2</sup>). Đổi 50 cm = 0,5 m. Diện tích 1 viên gạch: 0,5 · 0,5 = 0,25 (m<sup>2</sup>). Số viên gạch cần lát: 28 : 0,25 = 112 (viên). Ta có 112 : 5 = 22 dư 2. Vì không bán lẻ nên cần mua 22 + 1 = <strong>23 (thùng gạch)</strong>." },
+        { id: "b9_b", group: "bai9", label: "Bài 9b", prompt: "b) Mỗi thùng gạch có giá 210 nghìn đồng. Hỏi bác phải chi ra bao nhiêu tiền để mua số gạch đó?", type: "textarea", placeholder: "Trình bày lời giải câu b...", solution: "Số tiền phải chi: 23 · 210 000 = <strong>4 830 000 (đồng)</strong> (= 4 830 nghìn đồng)." },
+
+        // Bài 10 (2 ý)
+        { id: "b10_a", group: "bai10", label: "Bài 10a", prompt: "a. Tính diện tích phần đất trồng rau?", type: "textarea", placeholder: "Trình bày lời giải câu a...", solution: "Diện tích hình chữ nhật ABCD: 20 · 10 = 200 (m<sup>2</sup>). Chiều cao hình thang BEFC bằng chiều rộng hình chữ nhật là 10 m. Diện tích phần đất trồng hoa (hình thang BEFC): <span class=\"frac\"><span class=\"num\">(12 + 20) · 10</span><span class=\"den\">2</span></span> = 160 (m<sup>2</sup>). Diện tích phần đất trồng rau: 200 − 160 = <strong>40 (m<sup>2</sup>)</strong>. <em>(Cách 2: tổng đáy hai tam giác AE + FD = 20 − 12 = 8 m ⇒ diện tích hai tam giác = <span class=\"frac\"><span class=\"num\">8 · 10</span><span class=\"den\">2</span></span> = 40 m<sup>2</sup>.)</em>" },
+        { id: "b10_b", group: "bai10", label: "Bài 10b", prompt: "b. Tính số tiền bán rau thu được.", type: "textarea", placeholder: "Trình bày lời giải câu b...", solution: "Khối lượng rau thu hoạch: 40 · 5 = 200 (kg). Số tiền bán rau thu được: 200 · 10 000 = <strong>2 000 000 (đồng)</strong>." },
+
+        // Bài 11 (3 ý)
+        { id: "b11_a", group: "bai11", label: "Bài 11a", prompt: "a) Tính chiều dài đáy EF của khu đất hình thang cân.", type: "textarea", placeholder: "Trình bày lời giải câu a...", solution: "Chiều dài đáy EF của khu đất hình thang cân là: EF = 30 + 14 = <strong>44 (m)</strong>." },
+        { id: "b11_b", group: "bai11", label: "Bài 11b", prompt: "b) Tính diện tích khu đất.", type: "textarea", placeholder: "Trình bày lời giải câu b...", solution: "Chiều cao của khu đất hình thang cân bằng độ dài BC = 24 m. Diện tích khu đất ABEF là: <span class=\"frac\"><span class=\"num\">(30 + 44) · 24</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">74 · 24</span><span class=\"den\">2</span></span> = <strong>888 (m<sup>2</sup>)</strong>." },
+        { id: "b11_c", group: "bai11", label: "Bài 11c", prompt: "c) Cần bao nhiêu túi hạt giống để gieo hết phần đất đó?", type: "textarea", placeholder: "Trình bày lời giải câu c...", solution: "Diện tích phần đất hình chữ nhật ABCD là: 30 · 24 = 720 (m<sup>2</sup>). Diện tích phần đất trồng hoa hướng dương (phần tô đậm hai bên) là: 888 − 720 = 168 (m<sup>2</sup>). Số túi hạt giống hoa cần dùng là: 168 : 56 = <strong>3 (túi)</strong>." }
+      ];
+
+      let isSubmitted = false;
+
+      /* =========================================================
+         RENDER GIAO DIỆN (KHÔNG CHỨA ĐÁP ÁN TRONG DOM)
+         ========================================================= */
+      function renderMCQ() {
+        const container = document.getElementById("mcq-container");
+        container.innerHTML = "";
+
+        mcqData.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "mcq-card";
+          card.id = `mcq-card-${item.id}`;
+
+          let optionsHtml = "";
+          ["A", "B", "C", "D"].forEach((key) => {
+            optionsHtml += `
+              <label class="option-label" id="opt-${item.id}-${key}">
+                <input type="radio" name="mcq_${item.id}" value="${key}">
+                <span><strong>${key}.</strong> ${item.options[key]}</span>
+              </label>
+            `;
+          });
+
+          card.innerHTML = `
+            <div class="q-stem"><span class="q-num">${item.id}/</span> ${item.question}</div>
+            ${item.extraHtml || ""}
+            <div class="options-grid">${optionsHtml}</div>
+          `;
+
+          container.appendChild(card);
+        });
+
+        // Gắn sự kiện thay đổi radio
+        container.addEventListener("change", (e) => {
+          if (e.target && e.target.type === "radio") {
+            const name = e.target.name;
+            const qId = name.replace("mcq_", "");
+            const card = document.getElementById(`mcq-card-${qId}`);
+            if (card) {
+              card.classList.remove("missing");
+              card.querySelectorAll(".option-label").forEach((lbl) => lbl.classList.remove("selected"));
+              e.target.closest(".option-label").classList.add("selected");
+            }
+            updateProgress();
+          }
+        });
+      }
+
+      function renderEssay() {
+        essayItems.forEach((item) => {
+          const target = document.getElementById(`${item.group}-container`);
+          if (!target) return;
+
+          const wrapper = document.createElement("div");
+          wrapper.className = "essay-item";
+          wrapper.id = `essay-item-${item.id}`;
+
+          const fieldHtml = item.type === "textarea"
+            ? `<textarea class="essay-textarea" id="input-${item.id}" placeholder="${item.placeholder}"></textarea>`
+            : `<input type="text" class="essay-input" id="input-${item.id}" placeholder="${item.placeholder}">`;
+
+          wrapper.innerHTML = `
+            <div class="essay-prompt">${item.prompt}</div>
+            ${fieldHtml}
+          `;
+
+          target.appendChild(wrapper);
+
+          const field = wrapper.querySelector("input, textarea");
+          field.addEventListener("input", () => {
+            if (field.value.trim().length > 0) {
+              wrapper.classList.remove("missing");
+            }
+            updateProgress();
+          });
+        });
+      }
+
+      /* =========================================================
+         TIẾN ĐỘ LÀM BÀI
+         ========================================================= */
+      function getCompletion() {
+        const missingMcq = [];
+        const missingEssay = [];
+
+        mcqData.forEach((q) => {
+          const checked = document.querySelector(`input[name="mcq_${q.id}"]:checked`);
+          if (!checked) missingMcq.push(q);
+        });
+
+        essayItems.forEach((item) => {
+          const el = document.getElementById(`input-${item.id}`);
+          if (!el || el.value.trim() === "") missingEssay.push(item);
+        });
+
+        return {
+          mcqDone: mcqData.length - missingMcq.length,
+          essayDone: essayItems.length - missingEssay.length,
+          missingMcq,
+          missingEssay
+        };
+      }
+
+      function updateProgress() {
+        const { mcqDone, essayDone } = getCompletion();
+        const totalDone = mcqDone + essayDone;
+        const totalAll = mcqData.length + essayItems.length;
+        const percent = Math.round((totalDone / totalAll) * 100);
+
+        document.getElementById("prog-mcq").textContent = `Trắc nghiệm: ${mcqDone}/${mcqData.length} câu`;
+        document.getElementById("prog-essay").textContent = `Tự luận: ${essayDone}/${essayItems.length} mục`;
+        document.getElementById("prog-total").textContent = `Tổng: ${totalDone}/${totalAll}`;
+        document.getElementById("progress-fill").style.width = `${percent}%`;
+      }
+
+      /* =========================================================
+         KIỂM TRA HOÀN THÀNH & CHẤM BÀI
+         ========================================================= */
+      function clearMissingHighlights() {
+        document.querySelectorAll(".missing").forEach((el) => el.classList.remove("missing"));
+      }
+
+      function handleSubmit() {
+        if (isSubmitted) return;
+
+        clearMissingHighlights();
+        const alertBox = document.getElementById("validation-alert");
+        const { missingMcq, missingEssay } = getCompletion();
+
+        // Nếu còn thiếu bất kỳ câu trắc nghiệm hoặc ô tự luận nào -> KHÔNG mở đáp án
+        if (missingMcq.length > 0 || missingEssay.length > 0) {
+          let listHtml = "";
+          if (missingMcq.length > 0) {
+            const mcqList = missingMcq.map((q) => `Câu ${q.id}`).join(", ");
+            listHtml += `<li><strong>Trắc nghiệm chưa chọn (${missingMcq.length} câu):</strong> ${mcqList}</li>`;
+            missingMcq.forEach((q) => {
+              document.getElementById(`mcq-card-${q.id}`).classList.add("missing");
+            });
+          }
+          if (missingEssay.length > 0) {
+            const essayList = missingEssay.map((i) => i.label).join(", ");
+            listHtml += `<li><strong>Tự luận chưa làm (${missingEssay.length} mục):</strong> ${essayList}</li>`;
+            missingEssay.forEach((i) => {
+              document.getElementById(`essay-item-${i.id}`).classList.add("missing");
+            });
+          }
+
+          alertBox.innerHTML = `
+            <strong>Cô/thầy nhắc nhẹ: Em chưa hoàn thành đủ bài làm nên chưa thể xem đáp án nhé!</strong>
+            Các em hãy bổ sung những mục còn thiếu được tô viền vàng cam sau đây rồi bấm nộp lại:
+            <ul>${listHtml}</ul>
+          `;
+          alertBox.style.display = "block";
+
+          // Tự động cuộn tới câu đầu tiên chưa làm
+          const firstMissing = missingMcq.length > 0
+            ? document.getElementById(`mcq-card-${missingMcq[0].id}`)
+            : document.getElementById(`essay-item-${missingEssay[0].id}`);
+          if (firstMissing) {
+            firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+
+        // Đã hoàn thành đủ 22/22 trắc nghiệm và 38/38 tự luận -> Chấm & mở đáp án
+        alertBox.style.display = "none";
+        isSubmitted = true;
+
+        let correctCount = 0;
+
+        // Khóa & chấm trắc nghiệm
+        mcqData.forEach((q) => {
+          const card = document.getElementById(`mcq-card-${q.id}`);
+          const selected = document.querySelector(`input[name="mcq_${q.id}"]:checked`);
+          const userAns = selected ? selected.value : "";
+
+          card.querySelectorAll('input[type="radio"]').forEach((r) => { r.disabled = true; });
+          const correctLabel = document.getElementById(`opt-${q.id}-${q.answer}`);
+          if (correctLabel) correctLabel.classList.add("opt-correct");
+
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) {
+            correctCount++;
+            card.classList.add("graded-correct");
+          } else {
+            card.classList.add("graded-wrong");
+            const wrongLabel = document.getElementById(`opt-${q.id}-${userAns}`);
+            if (wrongLabel) wrongLabel.classList.add("opt-wrong");
+          }
+
+          const solBox = document.createElement("div");
+          solBox.className = `answer-box ${isCorrect ? "correct" : "wrong"}`;
+          solBox.innerHTML = isCorrect
+            ? `<strong class="sol-title">✓ Chính xác! Đáp án đúng là ${q.answer}.</strong> ${q.explanation}`
+            : `<strong class="sol-title">✗ Chưa đúng (em chọn ${userAns}). Đáp án đúng là ${q.answer}.</strong> ${q.explanation}`;
+          card.appendChild(solBox);
+        });
+
+        // Khóa & mở lời giải tự luận
+        essayItems.forEach((item) => {
+          const field = document.getElementById(`input-${item.id}`);
+          if (field) field.disabled = true;
+
+          const wrapper = document.getElementById(`essay-item-${item.id}`);
+          const solBox = document.createElement("div");
+          solBox.className = "answer-box essay-sol";
+          solBox.innerHTML = `<strong class="sol-title">Đáp án &amp; lời giải:</strong> ${item.solution}`;
+          wrapper.appendChild(solBox);
+        });
+
+        // Quy đổi điểm thang 10 và lời nhận xét giáo viên
+        const score10 = ((correctCount / mcqData.length) * 10).toFixed(2).replace(".", ",");
+        const studentName = document.getElementById("student-name").value.trim();
+        const studentClass = document.getElementById("student-class").value.trim();
+        const who = studentName
+          ? `<strong>${escapeHtml(studentName)}</strong>${studentClass ? ` (lớp ${escapeHtml(studentClass)})` : ""}`
+          : "em";
+
+        let comment = "";
+        if (correctCount >= 20) {
+          comment = `Xuất sắc lắm ${who}! Em nắm rất vững kiến thức Toán 6 học kì I. Hãy tiếp tục đối chiếu kỹ từng bước trình bày ở phần Tự luận để giữ phong độ tốt nhất khi vào phòng thi nhé!`;
+        } else if (correctCount >= 16) {
+          comment = `Rất tốt ${who}! Em đã làm đúng phần lớn câu hỏi trắc nghiệm. Hãy xem lại lời giải chi tiết của một vài câu còn nhầm lẫn và tự chấm kỹ các bước ở phần Tự luận để đạt điểm tối đa nhé!`;
+        } else if (correctCount >= 11) {
+          comment = `Khá tốt rồi ${who}! Em có tinh thần tự học rất chăm chỉ khi hoàn thành đủ cả đề cương. Hãy đọc kỹ phần giải thích ở những câu sai và luyện lại phần số nguyên, quy tắc dấu ngoặc để tự tin hơn nhé!`;
+        } else {
+          comment = `Cố gắng lên ${who}! Điều đáng khen là em đã kiên trì làm xong toàn bộ đề cương. Em đừng nản nhé — hãy đọc kỹ từng lời giải chi tiết bên dưới và làm lại một lần nữa để nhớ chắc kiến thức.`;
+        }
+
+        const banner = document.getElementById("result-banner");
+        banner.innerHTML = `
+          <h2>Kết quả bài làm &amp; Nhận xét của giáo viên Toán 6</h2>
+          <div class="result-grid">
+            <div class="result-stat">
+              <div class="label">Trắc nghiệm đúng</div>
+              <div class="val">${correctCount}/${mcqData.length} câu</div>
+            </div>
+            <div class="result-stat">
+              <div class="label">Điểm Trắc nghiệm (thang 10)</div>
+              <div class="val">${score10} / 10</div>
+            </div>
+            <div class="result-stat">
+              <div class="label">Tự luận đã nộp</div>
+              <div class="val">${essayItems.length}/${essayItems.length} mục</div>
+            </div>
+          </div>
+          <div class="teacher-comment">${comment}</div>
+        `;
+        banner.style.display = "block";
+
+        const submitBtn = document.getElementById("btn-submit");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đã nộp bài & Mở đáp án";
+
+        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      /* =========================================================
+         LÀM LẠI TỪ ĐẦU (RESET & ẨN LẠI ĐÁP ÁN)
+         ========================================================= */
+      function resetAll() {
+        isSubmitted = false;
+
+        document.getElementById("result-banner").style.display = "none";
+        document.getElementById("result-banner").innerHTML = "";
+        document.getElementById("validation-alert").style.display = "none";
+        document.getElementById("validation-alert").innerHTML = "";
+
+        renderMCQ();
+
+        // Xóa nội dung và lời giải tự luận
+        essayItems.forEach((item) => {
+          const field = document.getElementById(`input-${item.id}`);
+          if (field) {
+            field.value = "";
+            field.disabled = false;
+          }
+          const wrapper = document.getElementById(`essay-item-${item.id}`);
+          if (wrapper) {
+            wrapper.classList.remove("missing");
+            wrapper.querySelectorAll(".answer-box").forEach((b) => b.remove());
+          }
+        });
+
+        const submitBtn = document.getElementById("btn-submit");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp bài & Xem đáp án";
+
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* =========================================================
+         KHỞI TẠO
+         ========================================================= */
+      renderMCQ();
+      renderEssay();
+      updateProgress();
+
+      document.getElementById("btn-submit").addEventListener("click", handleSubmit);
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      const modal = document.getElementById("reset-modal");
+      document.getElementById("btn-reset").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("modal-cancel").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("modal-confirm").addEventListener("click", () => {
+        modal.classList.remove("open");
+        resetAll();
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>
